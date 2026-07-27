@@ -75,7 +75,8 @@ cp -R dist/keysay.app /Applications/
 
 - **ASR:** Qwen3-ASR via `mlx-qwen3-asr` (MLX)
 - **VLM:** Qwen3.5 via `mlx-vlm` (MLX). Uses base models, not instruct. 0.8B loops in thinking, 2B without thinking works best.
-- **Correction:** Fine-tuned Qwen3.5-0.8B via `mlx_lm`
+- **Correction:** Fine-tuned Qwen3.5-0.8B via `mlx_lm` (`Enriqueag26/keysay-transcription-cleaner-0.8B-v2`). Deletion-only; see
+  `docs/corrector-report.md` for eval sets and results.
 
 ## Training
 
@@ -88,6 +89,12 @@ cp -R dist/keysay.app /Applications/
 - Don't use Shift keys as hotkey — causes double paste due to text selection interference
 - `_patches.py` must be applied before importing any mlx-vlm or transformers model loading code
 - mlx-vlm LoRA on Qwen3.5 corrupts generation (3 bugs filed: images discarded, wrong alpha scaling, DeltaRNN gate instability). Use PEFT instead.
+- `mlx_lm lora --mask-prompt` corrupts MiniCPM5 generation: training reports an
+  excellent val loss (0.012, better than Qwen's 0.050) while output is pure token
+  soup. Drop the flag for non-Qwen models. A suspiciously LOW loss is the warning
+  sign. Always generate 2-3 samples from a new adapter before trusting a loss curve.
+- `enable_thinking=False` is Qwen-specific. Hardcoding it silently produces
+  out-of-distribution prompts for other model families.
 
 ## Corrector data quality
 

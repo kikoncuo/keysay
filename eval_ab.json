@@ -430,5 +430,53 @@
         "under": 14
       }
     }
+  },
+  {
+    "label": "FUSED 0.8B v2",
+    "model": "./keysay-cleaner-08b-v2",
+    "adapter": null,
+    "n": 124,
+    "exact_match": 0.7338709677419355,
+    "word_match": 0.8709677419354839,
+    "casing_only_errors": 17,
+    "deletion_only_rate": 0.9838709677419355,
+    "delete_precision": 0.8333333333333334,
+    "delete_recall": 0.7522123893805309,
+    "delete_f1": 0.7906976744186047,
+    "over_deleted_words": 17,
+    "under_deleted_words": 28,
+    "hallucinated_words": 2,
+    "passthrough_n": 76,
+    "passthrough_left_alone": 0.9736842105263158,
+    "edit_n": 48,
+    "edit_exact_match": 0.3541666666666667,
+    "load_s": 0.9083429580787197,
+    "latency_p50_s": 0.14188699994701892,
+    "latency_p90_s": 0.1649181250249967,
+    "latency_mean_s": 0.1493848131541463,
+    "gen_tokens_mean": 13.959677419354838,
+    "tokens_per_s": 93.4477683815838,
+    "by_language": {
+      "es": {
+        "n": 40,
+        "exact": 0.7,
+        "word": 0.875,
+        "f1": 0.72,
+        "precision": 0.675,
+        "recall": 0.7714285714285715,
+        "over": 13,
+        "under": 8
+      },
+      "en": {
+        "n": 84,
+        "exact": 0.75,
+        "word": 0.8690476190476191,
+        "f1": 0.8285714285714285,
+        "precision": 0.9354838709677419,
+        "recall": 0.7435897435897436,
+        "over": 4,
+        "under": 20
+      }
+    }
   }
 ]

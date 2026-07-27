@@ -85,7 +85,7 @@ class Config:
     pill_y: int = -1
     vlm_enabled: bool = False
     vlm_model: str = "Enriqueag26/keysay-vlm-context-0.8B-8bit"
-    correction_model: str = "Enriqueag26/keysay-transcription-cleaner-0.8B-8bit"
+    correction_model: str = "Enriqueag26/keysay-transcription-cleaner-0.8B-v2"
     correction_preset: str = "none"
     # Skip the correction model when no filler or self-correction cue is found.
     # Off by default: it saves ~22% of model calls but misses ~10% of real
