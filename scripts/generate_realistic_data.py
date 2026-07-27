@@ -72,9 +72,16 @@ FAILURE_MODES = [
      "'no sé si si me cuadra', 'mention that that training', \"Madrid's Madrid's primary\". "
      "Output deletes exactly one copy. No other change."),
     ("cueless_false_start", 1,
-     "A false start with NO correction cue — the speaker just switches mid-phrase: "
-     "'acabo de tomar pulsar el botón', 'voy a mandar te lo envío luego'. "
-     "Output deletes the abandoned fragment only."),
+     "A false start with NO correction cue. The abandoned part must be an "
+     "INCOMPLETE fragment or an immediate restatement of the same idea — never a "
+     "second complete clause carrying its own information.\n"
+     "GOOD: 'acabo de tomar pulsar el botón' -> delete 'tomar' (abandoned verb).\n"
+     "GOOD: 'te lo mando te lo envío esta tarde' -> delete 'te lo mando' (restated).\n"
+     "BAD (never generate): 'the weather is nice let's go for a walk' — two valid "
+     "clauses, nothing to delete.\n"
+     "BAD (never generate): 'mañana tengo dentista voy el viernes' — both clauses "
+     "informative.\n"
+     "The deleted span must be UNGRAMMATICAL or REDUNDANT on its own."),
     ("retraction_numeric", 1,
      "The speaker states a value then corrects it, sometimes twice, with cues "
      "(no, perdón, espera, mejor, actually, make it). Output keeps ONLY the final value. "
@@ -88,11 +95,18 @@ FAILURE_MODES = [
      "Completely fluent. Output IDENTICAL to input. Half should be lowercase-initial "
      "or lack final punctuation so 'messy-looking' is not a cue to edit."),
     ("passthrough_trap", 2,
-     "Completely fluent BUT contains a word the cleaner might wrongly treat as a filler, "
-     "used in its literal sense: 'no' as negation, 'vale' meaning costs/worth, 'bueno' "
-     "as an adjective, 'mira/espera/oye' as real imperatives, 'like' as a verb, 'well' "
-     "as an adverb, 'actually/instead/or maybe' as genuine content. "
-     "Output MUST equal input exactly."),
+     "Completely fluent BUT contains a cue word used in its LITERAL grammatical role "
+     "— as a verb, adjective or noun, never as a discourse marker:\n"
+     "  'La entrada vale veinte euros' (vale = costs)\n"
+     "  'Es un restaurante muy bueno' (bueno = adjective)\n"
+     "  'Oye los consejos de tu madre' (oye = imperative *listen to*)\n"
+     "  'No puedo ir mañana' (no = negation)\n"
+     "  'I like the second design' (like = verb)\n"
+     "CRITICAL: the cue word must NOT be a removable discourse marker. If deleting "
+     "the leading word would still leave a complete grammatical sentence with the "
+     "same meaning, it is a FILLER and does NOT belong in this category. "
+     "Never generate 'oye acuérdate de...' or 'bueno pues entonces...' here — those "
+     "are fillers, not traps. Output MUST equal input exactly."),
 ]
 
 SCHEMA = {

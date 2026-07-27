@@ -121,12 +121,23 @@ def main():
     model, tokenizer = load(args.model, adapter_path=args.adapter)
     load_s = time.perf_counter() - t0
 
+    def build_prompt(raw):
+        msgs = [{"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": raw}]
+        # enable_thinking is a Qwen-ism that some templates reject outright.
+        # Falling back keeps the harness usable across model families instead
+        # of silently producing an out-of-distribution prompt.
+        try:
+            return tokenizer.apply_chat_template(
+                msgs, tokenize=False, add_generation_prompt=True, enable_thinking=False,
+            )
+        except (TypeError, ValueError):
+            return tokenizer.apply_chat_template(
+                msgs, tokenize=False, add_generation_prompt=True,
+            )
+
     def run(raw):
-        prompt = tokenizer.apply_chat_template(
-            [{"role": "system", "content": SYSTEM_PROMPT},
-             {"role": "user", "content": raw}],
-            tokenize=False, add_generation_prompt=True, enable_thinking=False,
-        )
+        prompt = build_prompt(raw)
         t = time.perf_counter()
         text, n_gen = "", 0
         for resp in stream_generate(model, tokenizer, prompt=prompt, max_tokens=args.max_tokens):
@@ -206,6 +217,35 @@ def main():
     print(f"  p50 / p90                  : {summary['latency_p50_s']:.2f} s / {summary['latency_p90_s']:.2f} s")
     print(f"  mean gen tokens            : {summary['gen_tokens_mean']:.1f}")
     print(f"  throughput                 : {summary['tokens_per_s']:.1f} tok/s")
+
+    # Split by language. A model can look fine overall while being much weaker
+    # in one language, which matters here because usage is roughly half Spanish.
+    import re as _re
+    def _metrics(subset):
+        if not subset:
+            return None
+        t = sum(r["tp"] for r in subset)
+        f_p = sum(r["over_deleted"] for r in subset)
+        f_n = sum(r["under_deleted"] for r in subset)
+        p = t / (t + f_p) if t + f_p else 1.0
+        rc = t / (t + f_n) if t + f_n else 1.0
+        return {
+            "n": len(subset),
+            "exact": sum(r["exact"] for r in subset) / len(subset),
+            "word": sum(r["same_words"] for r in subset) / len(subset),
+            "f1": 2 * p * rc / (p + rc) if p + rc else 0.0,
+            "precision": p, "recall": rc,
+            "over": f_p, "under": f_n,
+        }
+
+    es = _metrics([r for r in rows if _re.search(r"[áéíóúñ¿¡]", r["raw"])])
+    en = _metrics([r for r in rows if not _re.search(r"[áéíóúñ¿¡]", r["raw"])])
+    summary["by_language"] = {"es": es, "en": en}
+    print("BY LANGUAGE")
+    for tag, m in (("Spanish", es), ("other/English", en)):
+        if m:
+            print(f"  {tag:14} n={m['n']:>3}  exact={m['exact']:.1%}  words={m['word']:.1%}  "
+                  f"F1={m['f1']:.1%}  P={m['precision']:.1%}  R={m['recall']:.1%}")
 
     worst = [r for r in rows if not r["exact"]]
     if worst and args.show_errors:
