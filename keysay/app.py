@@ -9,6 +9,7 @@ from PyQt6.QtCore import QObject, QTimer, pyqtSignal, pyqtSlot
 from PyQt6.QtWidgets import QApplication
 
 from keysay.config import Config
+from keysay.llm.gate import needs_correction
 
 logger = logging.getLogger(__name__)
 
@@ -533,12 +534,28 @@ class KeysayApp(QObject):
                                 correction_preset, preset["system"]
                             )
                             logger.info("Correcting with preset: %s", correction_preset)
+                            deletion_only = preset.get("deletion_only", False)
+                            before = text
+                            gated = deletion_only and not needs_correction(text)
                             with self._gpu_lock:
                                 text = self._corrector.correct(
                                     text, system_prompt,
-                                    skip_if_clean=preset.get("deletion_only", False),
+                                    skip_if_clean=deletion_only,
                                 )
                             logger.info("Corrected: %s", text)
+
+                            # Capture the pair for retraining. Only meaningful
+                            # for deletion-style presets — the rewriting ones
+                            # produce a different task's labels.
+                            if deletion_only:
+                                try:
+                                    from keysay.history import append_correction_pair
+                                    append_correction_pair(
+                                        before, text, gated,
+                                        self._config.correction_model,
+                                    )
+                                except Exception as exc:
+                                    logger.debug("Pair capture failed: %s", exc)
 
                 self._dbg(f"TRANSCRIBE: emitting done signal, text='{text[:80] if text else ''}'")
                 self._sig_transcription_done.emit(text)
