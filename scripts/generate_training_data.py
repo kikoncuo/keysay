@@ -13,19 +13,33 @@ import subprocess
 import sys
 import time
 
+from label_invariants import added_words, is_deletion_only
+
 SYSTEM_PROMPT = """You clean speech-to-text transcriptions into ready-to-send chat messages.
+
+You may ONLY delete words. You may never add, replace, or reorder them. The
+cleaned message must be the input with some spans removed — nothing else.
 
 Two operations:
 
-1. Self-corrections: when the speaker says X then corrects to Y (signals: "no", "no no", "perdón", "wait", "actually"), ONLY replace X with Y. Keep everything before and after the correction unchanged.
+1. Self-corrections: when the speaker says X then corrects to Y (signals: "no", "no no", "perdón", "wait", "actually"), delete X and the correction signal, keeping Y. Keep everything before and after the correction unchanged.
    - This can cross sentence boundaries: "X. No, Y" or "X. No no, Y" means Y replaces X.
+   - If deleting X leaves an elliptical phrase ("Use the GET method, no, use POST." -> "Use POST."), that is correct. Do NOT reach back for earlier words to make it read more fully.
 
 2. Fillers: delete um, uh, eh, vale (at start only), pues, mira, you know, like, basically
 
 "bueno" or "o sea" before a rephrasing = correction signal.
 
-Never rephrase. Never add words. Keep original language.
+Re-capitalising the first word after a deletion and dropping now-orphaned
+punctuation is allowed. Everything else must be verbatim.
 Output the cleaned message only."""
+
+# Appended when a first pass violates the deletion-only invariant.
+RETRY_SUFFIX = """
+
+Your previous answer broke the rule: {reason}.
+Produce the cleaned message using DELETIONS ONLY. Every word you output must
+already appear in the input, in the same order."""
 
 GENERATION_CATEGORIES = [
     ("filler_removal", "FILLER WORD REMOVAL — Spanish and English fillers at start, middle, end of sentences. Include passthrough cases."),
@@ -89,13 +103,12 @@ Format each as {{"input": "...", "output": "..."}}"""
     return json.loads(data["choices"][0]["message"]["content"])["examples"]
 
 
-def validate_example(example: dict, api_key: str) -> dict:
-    """Validate an example through Gemini teacher."""
+def _ask_teacher(raw: str, system_prompt: str, api_key: str) -> str:
     payload = {
         "model": "google/gemini-3-flash-preview",
         "messages": [
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": example["input"]},
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": raw},
         ],
         "temperature": 0.3,
         "max_tokens": 2000,
@@ -122,8 +135,31 @@ def validate_example(example: dict, api_key: str) -> dict:
         capture_output=True, text=True, timeout=30,
     )
     resp = json.loads(r.stdout)
-    teacher_out = json.loads(resp["choices"][0]["message"]["content"])["cleaned_text"]
-    return {"input": example["input"], "output": teacher_out}
+    return json.loads(resp["choices"][0]["message"]["content"])["cleaned_text"]
+
+
+def validate_example(example: dict, api_key: str) -> dict | None:
+    """Relabel an example with the teacher, enforcing the deletion-only invariant.
+
+    The teacher paraphrases if left unconstrained — that is how labels
+    contradicting "Never rephrase. Never add words." entered earlier datasets.
+    One corrective retry, then drop the pair rather than ship a bad label.
+    """
+    raw = example["input"]
+    cleaned = _ask_teacher(raw, SYSTEM_PROMPT, api_key)
+    if is_deletion_only(raw, cleaned):
+        return {"input": raw, "output": cleaned}
+
+    extra = added_words(raw, cleaned)
+    reason = (
+        f"it introduced words that are not in the input ({', '.join(extra)})"
+        if extra
+        else "it reordered words from the input"
+    )
+    cleaned = _ask_teacher(raw, SYSTEM_PROMPT + RETRY_SUFFIX.format(reason=reason), api_key)
+    if is_deletion_only(raw, cleaned):
+        return {"input": raw, "output": cleaned}
+    return None
 
 
 def main():
@@ -150,13 +186,27 @@ def main():
 
     print(f"\nValidating {len(all_examples)} examples through Gemini teacher...")
     validated = []
+    dropped = []
     for i, ex in enumerate(all_examples):
         try:
-            validated.append(validate_example(ex, args.api_key))
+            result = validate_example(ex, args.api_key)
         except Exception:
-            validated.append(ex)
+            # Network/parse failure: fall back to the generator's own label, but
+            # only if it already satisfies the invariant.
+            result = ex if is_deletion_only(ex["input"], ex["output"]) else None
+        if result is None:
+            dropped.append(ex["input"])
+        else:
+            validated.append(result)
         if (i + 1) % 50 == 0:
-            print(f"  Validated {i+1}/{len(all_examples)}")
+            print(f"  Validated {i+1}/{len(all_examples)} ({len(dropped)} dropped)")
+
+    if dropped:
+        print(f"\nDropped {len(dropped)} pairs that could not be labelled by deletion alone:")
+        for raw in dropped[:10]:
+            print(f"  - {raw[:100]}")
+        if len(dropped) > 10:
+            print(f"  ... and {len(dropped) - 10} more")
 
     # Merge if requested
     if args.merge_with and os.path.exists(args.merge_with):
@@ -172,6 +222,16 @@ def main():
         if key not in seen and ex["input"].strip() and ex["output"].strip():
             seen.add(key)
             final.append(ex)
+
+    # Safety net: merged-in data may predate the invariant.
+    offenders = [ex for ex in final if not is_deletion_only(ex["input"], ex["output"])]
+    if offenders:
+        print(f"\nERROR: {len(offenders)} pairs violate the deletion-only invariant:")
+        for ex in offenders[:10]:
+            print(f"  IN : {ex['input'][:100]}")
+            print(f"  OUT: {ex['output'][:100]}")
+        print("\nRun scripts/audit_dataset.py on the merged file and repair them first.")
+        sys.exit(1)
 
     with open(args.output, "w") as f:
         json.dump(final, f, indent=2, ensure_ascii=False)
