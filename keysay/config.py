@@ -87,6 +87,10 @@ class Config:
     vlm_model: str = "Enriqueag26/keysay-vlm-context-0.8B-8bit"
     correction_model: str = "Enriqueag26/keysay-transcription-cleaner-0.8B-8bit"
     correction_preset: str = "none"
+    # Skip the correction model when no filler or self-correction cue is found.
+    # Off by default: it saves ~22% of model calls but misses ~10% of real
+    # disfluencies, which no regex can catch (cue-less false starts).
+    correction_gate: bool = False
     custom_prompts: dict[str, str] = field(default_factory=dict)  # preset_key → custom system prompt
     mic_device: int = -1  # -1 = system default
     clipboard_fallback: bool = True  # Copy to clipboard instead of Cmd+V when not in text field

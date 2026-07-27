@@ -128,5 +128,31 @@
     "latency_mean_s": 0.22574438307828343,
     "gen_tokens_mean": 12.26923076923077,
     "tokens_per_s": 54.350104316775216
+  },
+  {
+    "label": "v6 @ old synthetic",
+    "model": "mlx-community/Qwen3.5-0.8B-8bit",
+    "adapter": "transcription-cleaner-lora-v6",
+    "n": 26,
+    "exact_match": 0.7307692307692307,
+    "word_match": 0.7307692307692307,
+    "casing_only_errors": 0,
+    "deletion_only_rate": 1.0,
+    "delete_precision": 0.9444444444444444,
+    "delete_recall": 0.8095238095238095,
+    "delete_f1": 0.8717948717948718,
+    "over_deleted_words": 7,
+    "under_deleted_words": 28,
+    "hallucinated_words": 0,
+    "passthrough_n": 3,
+    "passthrough_left_alone": 1.0,
+    "edit_n": 23,
+    "edit_exact_match": 0.6956521739130435,
+    "load_s": 1.0810915000038221,
+    "latency_p50_s": 0.18740383395925164,
+    "latency_p90_s": 0.25754533300641924,
+    "latency_mean_s": 0.1963569069540916,
+    "gen_tokens_mean": 13.576923076923077,
+    "tokens_per_s": 69.14410747006404
   }
 ]

@@ -25,6 +25,7 @@ _AMBIGUOUS_CUES = [
     # Spanish
     "no", "bueno", "vale", "pues", "mira", "claro", "perdón", "perdon",
     "perdona", "espera", "espérate", "esperate", "mejor", "digo",
+    "venga", "oye", "oyes",
     # English
     "like", "well", "actually", "wait", "sorry", "basically", "rather",
     "literally", "anyway",
@@ -36,8 +37,13 @@ _MULTIWORD_CUES = [
     # Retractions that carry no filler word, only a hedge or a substitution
     # marker. Multiword so they cost little precision on fluent speech.
     "or maybe", "or rather", "make it", "instead", "más bien", "mas bien",
-    "o quizás", "o quizas", "en vez de", "en lugar de",
+    "o quizás", "o quizas", "en vez de", "en lugar de", "a ver", "en fin",
 ]
+
+# Cues that are fillers only at the very start of an utterance. Matching these
+# anywhere would fire on most sentences ("the server was down, so we waited"),
+# so they are anchored.
+_LEADING_ONLY_RE = re.compile(r"^\s*(so|well|right|anyway|entonces)\b", re.IGNORECASE)
 
 _FILLER_RE = re.compile(
     r"\b(" + "|".join(_UNAMBIGUOUS_FILLERS + _AMBIGUOUS_CUES) + r")\b",
@@ -48,6 +54,11 @@ _MULTIWORD_RE = re.compile(
 )
 # Trailing "..." or a stray dash often marks a truncated false start.
 _TRAILING_BREAK_RE = re.compile(r"(\.{3}|…|\s-\s|\s--\s)")
+
+# An adjacent repeated word ("no sé si si me cuadra", "mention that that
+# training") is a disfluency carrying no cue word at all. Without this the gate
+# silently skips the entire word-doubling class.
+_DOUBLED_WORD_RE = re.compile(r"\b(\w+)\s+\1\b", re.IGNORECASE | re.UNICODE)
 
 
 def needs_correction(text: str) -> bool:
@@ -62,5 +73,7 @@ def needs_correction(text: str) -> bool:
     return bool(
         _FILLER_RE.search(text)
         or _MULTIWORD_RE.search(text)
+        or _DOUBLED_WORD_RE.search(text)
+        or _LEADING_ONLY_RE.search(text)
         or _TRAILING_BREAK_RE.search(text)
     )

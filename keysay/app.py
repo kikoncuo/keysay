@@ -536,11 +536,23 @@ class KeysayApp(QObject):
                             logger.info("Correcting with preset: %s", correction_preset)
                             deletion_only = preset.get("deletion_only", False)
                             before = text
-                            gated = deletion_only and not needs_correction(text)
+                            # The regex gate skips the model when no filler or
+                            # correction cue is present. It looked lossless on
+                            # cue-only synthetic data (100% recall) but reaches
+                            # just 90% on realistic input, because false starts
+                            # like "acabo de tomar pulsar el botón" carry no cue
+                            # any regex can match. Skipping ~22% of calls saves
+                            # ~185 ms each — a fraction of the ASR pass — while
+                            # letting 1 in 10 disfluencies through uncorrected.
+                            # The corrector now leaves 98.7% of clean text
+                            # untouched anyway, so running it always costs
+                            # little and protects more. Opt in via config.
+                            use_gate = getattr(self._config, "correction_gate", False)
+                            gated = deletion_only and use_gate and not needs_correction(text)
                             with self._gpu_lock:
                                 text = self._corrector.correct(
                                     text, system_prompt,
-                                    skip_if_clean=deletion_only,
+                                    skip_if_clean=deletion_only and use_gate,
                                 )
                             logger.info("Corrected: %s", text)
 
