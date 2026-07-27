@@ -534,7 +534,10 @@ class KeysayApp(QObject):
                             )
                             logger.info("Correcting with preset: %s", correction_preset)
                             with self._gpu_lock:
-                                text = self._corrector.correct(text, system_prompt)
+                                text = self._corrector.correct(
+                                    text, system_prompt,
+                                    skip_if_clean=preset.get("deletion_only", False),
+                                )
                             logger.info("Corrected: %s", text)
 
                 self._dbg(f"TRANSCRIBE: emitting done signal, text='{text[:80] if text else ''}'")

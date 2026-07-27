@@ -12,6 +12,10 @@ CORRECTION_PRESETS: dict[str, dict] = {
     "clean_utterances": {
         "label": "Clean utterances",
         "description": "Removes filler words, self-corrections, false starts",
+        # Deletion-only: output is the input with spans removed. Safe to skip
+        # entirely when no filler or correction cue is present. Every other
+        # preset rewrites the text, so it must always run the model.
+        "deletion_only": True,
         "system": (
             _CORRECTION_PREAMBLE
             + "Clean up the transcribed speech while preserving the speaker's "

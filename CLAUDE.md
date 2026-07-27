@@ -88,3 +88,33 @@ cp -R dist/keysay.app /Applications/
 - Don't use Shift keys as hotkey — causes double paste due to text selection interference
 - `_patches.py` must be applied before importing any mlx-vlm or transformers model loading code
 - mlx-vlm LoRA on Qwen3.5 corrupts generation (3 bugs filed: images discarded, wrong alpha scaling, DeltaRNN gate instability). Use PEFT instead.
+
+## Corrector data quality
+
+Training labels must be **deletion-only**: the cleaned output has to be
+obtainable from the raw input by deleting words. This is what the corrector's
+system prompt promises ("Never rephrase. Never add words."), so a label that
+reorders or introduces words trains against the instruction.
+
+```bash
+python3 scripts/audit_dataset.py dataset_v4/*.jsonl   # exits non-zero on violation
+python3 scripts/eval_gate.py dataset_v4/*.jsonl       # gate recall must stay ~100%
+python3 scripts/test_corrector_rules.py               # invariant + gate unit tests
+python3 scripts/eval_corrector.py --model <id> [--adapter <dir>] --label <name>
+python3 scripts/compare_runs.py                       # table across runs
+```
+
+`scripts/generate_training_data.py` enforces the invariant on the Gemini
+teacher's output (one corrective retry, then drop the pair). Without it the
+teacher paraphrases.
+
+### Measurement caveats
+
+- `dataset_v4/test.jsonl` has only 26 examples: 95% CI on exact match is ~29
+  points wide. Differences under ~20pp are not resolvable. Do not read small
+  deltas as improvement.
+- Never benchmark latency while a training run is active — GPU contention
+  changed identical measurements by 2x during this work.
+- Corrector latency is ~185 ms, of which ~99 ms is a fixed per-call floor,
+  ~12 ms prefill, ~36 ms decode (332 tok/s). Prompt caching has a 3 ms ceiling;
+  the model is not the bottleneck.
