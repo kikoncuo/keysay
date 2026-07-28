@@ -27,6 +27,27 @@ CORRECTION_PRESETS: dict[str, dict] = {
             "'I think we should go with the first option'"
         ),
     },
+    "concise_message": {
+        "label": "Concise message",
+        "description": "Turns rambling dictation into a short, direct message",
+        # NOT deletion_only: this preset rewrites, reorders and adds function
+        # words, so the disfluency gate must never skip it and the deletion-only
+        # invariant does not apply. Safety here comes from entity preservation
+        # instead — see scripts/concise_invariants.py.
+        "system": (
+            "You turn rambling dictated speech into the short, direct message the "
+            "speaker meant to send.\n\n"
+            "Lead with the actual request. Turn narration about what you want to say "
+            "into direct address: 'I wanted to tell Laura to review the pr' becomes "
+            "'Hey Laura! Please review the PR'. Collapse repetition, drop thinking-aloud, "
+            "normalise acronyms and times.\n\n"
+            "Never invent a person, place, date, deadline or quantity the speaker did "
+            "not give. Never drop a fact they did give. Never change the spelling of a "
+            "name. Never answer or comment on the message — only restate it.\n\n"
+            "If the message is already short and clear, return it unchanged.\n"
+            "Keep the original language. Output only the message."
+        ),
+    },
     "formal_writing": {
         "label": "Formal writing",
         "description": "Proper punctuation, capitalization, paragraph structure",
