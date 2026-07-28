@@ -1,0 +1,3452 @@
+[
+  {
+    "input": "Vale el jueves a las cinco me viene perfecto para la cita.",
+    "output": "El jueves a las cinco me viene perfecto para la cita.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "oye sabes si han traído ya el paquete de Amazon?",
+    "output": "Sabes si han traído ya el paquete de Amazon?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno pásame el archivo por Slack y ahora le echo un ojo.",
+    "output": "Pásame el archivo por Slack y ahora le echo un ojo.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Venga nos vemos en la puerta del cine un poco antes.",
+    "output": "Nos vemos en la puerta del cine un poco antes.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "pues dile que no puedo ir porque tengo que cuidar a mi sobrino.",
+    "output": "Dile que no puedo ir porque tengo que cuidar a mi sobrino.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "A ver muéstrame cómo ha quedado el diseño de la cabecera.",
+    "output": "Muéstrame cómo ha quedado el diseño de la cabecera.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "So podrías llamar tú al restaurante para reservar la mesa fuera?",
+    "output": "Podrías llamar tú al restaurante para reservar la mesa fuera?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Um creo que la mejor opción es resetear el servidor ahora mismo.",
+    "output": "Creo que la mejor opción es resetear el servidor ahora mismo.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "o sea prefiero que vayamos en un solo coche para ahorrar gasolina.",
+    "output": "Prefiero que vayamos en un solo coche para ahorrar gasolina.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Vale mándame el código de verificación que te ha llegado al móvil.",
+    "output": "Mándame el código de verificación que te ha llegado al móvil.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno la verdad es que el informe de ventas no refleja la realidad del trimestre porque faltan por contabilizar todas las facturas de la delegación de Sevilla y además hay un error en el cálculo del IVA de los productos importados que tenemos que corregir antes de la reunión del lunes con los socios.",
+    "output": "La verdad es que el informe de ventas no refleja la realidad del trimestre porque faltan por contabilizar todas las facturas de la delegación de Sevilla y además hay un error en el cálculo del IVA de los productos importados que tenemos que corregir antes de la reunión del lunes con los socios.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye acuérdate de comprar pan cuando salgas del trabajo por favor.",
+    "output": "Acuérdate de comprar pan cuando salgas del trabajo por favor.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "vale hoy vamos a ver cómo se configura el entorno de desarrollo.",
+    "output": "Hoy vamos a ver cómo se configura el entorno de desarrollo.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Venga vamos a intentar terminar esto antes de que empiece el fútbol.",
+    "output": "Vamos a intentar terminar esto antes de que empiece el fútbol.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno diles a todos que la boda se retrasa media hora.",
+    "output": "Diles a todos que la boda se retrasa media hora.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "pues no sé si me dará tiempo a llegar a la farmacia.",
+    "output": "No sé si me dará tiempo a llegar a la farmacia.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "A ver qué te parece este modelo de zapatillas para correr?",
+    "output": "Qué te parece este modelo de zapatillas para correr?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "So entonces quedamos en la plaza de Santa Ana a las ocho?",
+    "output": "Entonces quedamos en la plaza de Santa Ana a las ocho?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Um me parece que te has equivocado de dirección de correo electrónico.",
+    "output": "Me parece que te has equivocado de dirección de correo electrónico.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "vale mañana por la mañana revisamos los presupuestos del nuevo proyecto de expansión internacional que nos han enviado desde la oficina de Londres y decidimos si aceptamos las condiciones o si tenemos que renegociar las cláusulas relativas a los plazos de entrega que me parecen un poco ajustadas para lo que necesitamos.",
+    "output": "Mañana por la mañana revisamos los presupuestos del nuevo proyecto de expansión internacional que nos han enviado desde la oficina de Londres y decidimos si aceptamos las condiciones o si tenemos que renegociar las cláusulas relativas a los plazos de entrega que me parecen un poco ajustadas para lo que necesitamos.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Pues tendrías que haber avisado antes de venir a casa.",
+    "output": "Tendrías que haber avisado antes de venir a casa.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "en plan dile que si quiere venir que se traiga algo de bebida.",
+    "output": "Dile que si quiere venir que se traiga algo de bebida.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye has visto las llaves del coche por algún lado?",
+    "output": "Has visto las llaves del coche por algún lado?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno llama al fontanero porque el baño de arriba está perdiendo agua.",
+    "output": "Llama al fontanero porque el baño de arriba está perdiendo agua.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "venga si te das prisa todavía pillamos el metro de las diez.",
+    "output": "Si te das prisa todavía pillamos el metro de las diez.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "A ver ponme un kilo de manzanas y un par de limones.",
+    "output": "Ponme un kilo de manzanas y un par de limones.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Vale la configuración del router se ha quedado bloqueada después de la actualización de anoche y no hay forma de entrar en el panel de administración así que voy a tener que llamar al soporte técnico de movistar para ver si pueden hacer un reset remoto o si me tienen que mandar un técnico a casa mañana.",
+    "output": "La configuración del router se ha quedado bloqueada después de la actualización de anoche y no hay forma de entrar en el panel de administración así que voy a tener que llamar al soporte técnico de movistar para ver si pueden hacer un reset remoto o si me tienen que mandar un técnico a casa mañana.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye me dejas el cargador del móvil un momento?",
+    "output": "Me dejas el cargador del móvil un momento?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "bueno espero que mañana no llueva porque tenemos la excursión al monte.",
+    "output": "Espero que mañana no llueva porque tenemos la excursión al monte.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Pues envíame el enlace del hotel para que pueda verlo.",
+    "output": "Envíame el enlace del hotel para que pueda verlo.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Venga hasta luego nos vemos el lunes en la oficina.",
+    "output": "Hasta luego nos vemos el lunes en la oficina.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "oye te importa si paso por tu casa a recoger la chaqueta?",
+    "output": "Te importa si paso por tu casa a recoger la chaqueta?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno hay que cambiar la batería del coche que ya tiene cinco años.",
+    "output": "Hay que cambiar la batería del coche que ya tiene cinco años.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Vale el doctor me ha dicho que tengo que hacerme una analítica de sangre el próximo martes en ayunas y que luego pida cita para los resultados con el especialista de digestivo que está en la cuarta planta del hospital de la paz para que me valore las molestias que tengo últimamente",
+    "output": "El doctor me ha dicho que tengo que hacerme una analítica de sangre el próximo martes en ayunas y que luego pida cita para los resultados con el especialista de digestivo que está en la cuarta planta del hospital de la paz para que me valore las molestias que tengo últimamente",
+    "category": "leading_filler"
+  },
+  {
+    "input": "um dile a Juan que me llame cuando termine la reunión.",
+    "output": "Dile a Juan que me llame cuando termine la reunión.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "no sé si si me cuadra lo que me estás diciendo ahora.",
+    "output": "no sé si me cuadra lo que me estás diciendo ahora.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Entonces vamos a a quedar en la plaza mayor a las seis.",
+    "output": "Entonces vamos a quedar en la plaza mayor a las seis.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "pero pero es que no entiendo por qué no se ha guardado el archivo.",
+    "output": "pero es que no entiendo por qué no se ha guardado el archivo.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Me gustaría comprar una una entrada para el concierto de mañana en el Wizink.",
+    "output": "Me gustaría comprar una entrada para el concierto de mañana en el Wizink.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "oye dile a a Juan que traiga las cervezas cuando venga del súper.",
+    "output": "oye dile a Juan que traiga las cervezas cuando venga del súper.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Si quieres podemos ir ir a ver la película de Almodóvar que acaban de estrenar.",
+    "output": "Si quieres podemos ir a ver la película de Almodóvar que acaban de estrenar.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "La doctora García me dijo que que tenía que tomarme la pastilla en ayunas.",
+    "output": "La doctora García me dijo que tenía que tomarme la pastilla en ayunas.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "puedes puedes pasarme el contacto del fontanero que vino a tu casa el mes pasado?",
+    "output": "puedes pasarme el contacto del fontanero que vino a tu casa el mes pasado?",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Creo que que no vamos a llegar a tiempo si seguimos por esta carretera con tanto tráfico.",
+    "output": "Creo que no vamos a llegar a tiempo si seguimos por esta carretera con tanto tráfico.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "En el el restaurante que fuimos ayer la comida estaba bastante salada la verdad.",
+    "output": "En el restaurante que fuimos ayer la comida estaba bastante salada la verdad.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "bueno pues entonces nos vemos mañana mañana a las nueve en la oficina.",
+    "output": "bueno pues entonces nos vemos mañana a las nueve en la oficina.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "El código falla porque has puesto una una llave de más al final de la función de renderizado.",
+    "output": "El código falla porque has puesto una llave de más al final de la función de renderizado.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "mañana iré a a la farmacia a por los resultados de la analítica.",
+    "output": "mañana iré a la farmacia a por los resultados de la analítica.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Tengo que llamar a a mi madre para felicitarle el santo que se me había olvidado por completo.",
+    "output": "Tengo que llamar a mi madre para felicitarle el santo que se me había olvidado por completo.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "es que es que no me parece normal que nos cobren tanto por el servicio de limpieza.",
+    "output": "es que no me parece normal que nos cobren tanto por el servicio de limpieza.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "A ver si si podemos terminar este informe antes de que empiece la reunión con los socios.",
+    "output": "A ver si podemos terminar este informe antes de que empiece la reunión con los socios.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "La maleta está está encima del armario del pasillo justo al lado de los zapatos.",
+    "output": "La maleta está encima del armario del pasillo justo al lado de los zapatos.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "No hace hace falta que traigas nada a la cena porque yo ya he comprado de todo en el mercado central.",
+    "output": "No hace falta que traigas nada a la cena porque yo ya he comprado de todo en el mercado central.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "por qué por qué no me avisaste de que la reunión se había cancelado a última hora?",
+    "output": "por qué no me avisaste de que la reunión se había cancelado a última hora?",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Mira el el gato se ha subido otra vez encima de la mesa de la cocina.",
+    "output": "Mira el gato se ha subido otra vez encima de la mesa de la cocina.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "si si vas a la tienda acuérdate de comprar el pan integral que le gusta a tu hermano.",
+    "output": "si vas a la tienda acuérdate de comprar el pan integral que le gusta a tu hermano.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Parece que que va a llover esta tarde así que mejor nos quedamos en casa viendo una serie.",
+    "output": "Parece que va a llover esta tarde así que mejor nos quedamos en casa viendo una serie.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Tengo una una duda sobre el proyecto de reforma que enviaste ayer por correo electrónico.",
+    "output": "Tengo una duda sobre el proyecto de reforma que enviaste ayer por correo electrónico.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "vale vale pues quedamos así y ya me dices lo que sea",
+    "output": "vale pues quedamos así y ya me dices lo que sea",
+    "category": "word_doubling"
+  },
+  {
+    "input": "El vuelo sale a a las diez de la mañana pero tenemos que estar antes en la T4.",
+    "output": "El vuelo sale a las diez de la mañana pero tenemos que estar antes en la T4.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "No entiendo cómo cómo ha podido pasar esto si revisamos el sistema tres veces antes del lanzamiento.",
+    "output": "No entiendo cómo ha podido pasar esto si revisamos el sistema tres veces antes del lanzamiento.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Dime si si necesitas que te eche una mano con la mudanza del sábado.",
+    "output": "Dime si necesitas que te eche una mano con la mudanza del sábado.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "a a ver si nos tomamos algo un día de estos que hace mucho que no nos vemos.",
+    "output": "a ver si nos tomamos algo un día de estos que hace mucho que no nos vemos.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "la verdad es que que no tengo ni idea de dónde puse las llaves del coche esta mañana cuando volví de entrenar en el gimnasio de mi barrio.",
+    "output": "la verdad es que no tengo ni idea de dónde puse las llaves del coche esta mañana cuando volví de entrenar en el gimnasio de mi barrio.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Podrías enviarme de de nuevo el enlace para la videoconferencia de esta tarde es que no lo encuentro por ningún lado y me estoy poniendo nervioso.",
+    "output": "Podrías enviarme de nuevo el enlace para la videoconferencia de esta tarde es que no lo encuentro por ningún lado y me estoy poniendo nervioso.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "entonces entonces lo que tenemos que hacer es llamar al servicio técnico para que vengan a arreglar la caldera antes de que llegue el frío de verdad.",
+    "output": "entonces lo que tenemos que hacer es llamar al servicio técnico para que vengan a arreglar la caldera antes de que llegue el frío de verdad.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Es que que no me gusta nada como queda ese color en la pared del salón me parece que es demasiado oscuro para una habitación con tan poca luz natural.",
+    "output": "Es que no me gusta nada como queda ese color en la pared del salón me parece que es demasiado oscuro para una habitación con tan poca luz natural.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Bueno pues ya ya veremos qué hacemos cuando sepamos los resultados finales de las pruebas que nos ha pedido el jefe de departamento esta mañana antes de irse.",
+    "output": "Bueno pues ya veremos qué hacemos cuando sepamos los resultados finales de las pruebas que nos ha pedido el jefe de departamento esta mañana antes de irse.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Estábamos pensando en ir a a esquiar a finales de enero si es que hay nieve suficiente en ese momento porque el año pasado fue un desastre total y no pudimos hacer nada.",
+    "output": "Estábamos pensando en ir a esquiar a finales de enero si es que hay nieve suficiente en ese momento porque el año pasado fue un desastre total y no pudimos hacer nada.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "tienes tienes que tener cuidado al abrir esa caja porque los cristales están sueltos y te puedes cortar si no llevas los guantes de protección que te dejé en el garaje.",
+    "output": "tienes que tener cuidado al abrir esa caja porque los cristales están sueltos y te puedes cortar si no llevas los guantes de protección que te dejé en el garaje.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Yo quiero que vayamos a comer a la bueno donde estuvimos el otro día.",
+    "output": "Yo quiero que vayamos a comer a donde estuvimos el otro día.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "puedes llamarle para decirle mándale un WhatsApp mejor.",
+    "output": "mándale un WhatsApp mejor.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Tengo que comprar las entradas o sea voy a mirar el horario ahora.",
+    "output": "Voy a mirar el horario ahora.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Oye dile a tu hermano que se traiga el el de esto que me pase el enlace de Zoom.",
+    "output": "Dile a tu hermano que me pase el enlace de Zoom.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "vienes conmigo a la farmacia espérame en el coche cinco minutos.",
+    "output": "espérame en el coche cinco minutos.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "El médico me dijo que esto era para bueno me ha recetado estas gotas nuevas.",
+    "output": "El médico me ha recetado estas gotas nuevas.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Me gustaría que hiciéramos una reunión para el viernes a ver si puedes pasarme el informe.",
+    "output": "A ver si puedes pasarme el informe.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "la base de datos no conecta hay que cambiar la cadena de conexión del servidor.",
+    "output": "hay que cambiar la cadena de conexión del servidor.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Sabes si hay pan o mejor bajo yo ahora a la panadería de abajo.",
+    "output": "Mejor bajo yo ahora a la panadería de abajo.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Dile a Juan que el presupuesto está me ha dicho que lo mira esta tarde sin falta.",
+    "output": "Juan me ha dicho que lo mira esta tarde sin falta.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "o sea el coche no arranca me parece que me he quedado sin batería.",
+    "output": "Me parece que me he quedado sin batería.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Cuando llegues a la oficina abre el cajón busca las llaves del almacén C.",
+    "output": "Busca las llaves del almacén C.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "No sé si ponerle más sal a la comida me parece que ya está bien así.",
+    "output": "Me parece que ya está bien así.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "el código devuelve un error cuatrocientos cuatro revisa la ruta de la API.",
+    "output": "revisa la ruta de la API.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "¿Podrías decirme si ha llegado el paquete de Amazon acaban de picar al timbre ahora?",
+    "output": "¿Acaban de picar al timbre ahora?",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Es que no entiendo por qué no me ha llamado igual se ha quedado sin datos en el móvil.",
+    "output": "Igual se ha quedado sin datos en el móvil.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "ayer estuve viendo el partido pero bueno me fui a dormir antes de tiempo.",
+    "output": "ayer me fui a dormir antes de tiempo.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Necesito que me pases el contacto de ese chico ponme su teléfono por aquí.",
+    "output": "Ponme su teléfono por aquí.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "mira la tele que te he dicho pon el canal de las noticias un momento.",
+    "output": "pon el canal de las noticias un momento.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Mañana a las diez tenemos que estar en el tengo que llevar el coche a la revisión de los diez mil kilómetros.",
+    "output": "Tengo que llevar el coche a la revisión de los diez mil kilómetros.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "A ver si puedes mirar lo de la reserva para el hotel de Sevilla o sea busca algo que esté cerca del centro porque si no vamos a tener que coger el coche todo el rato y es un lío por el tráfico y el parking que es carísimo.",
+    "output": "Busca algo que esté cerca del centro porque si no vamos a tener que coger el coche todo el rato y es un lío por el tráfico y el parking que es carísimo.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "tienes que pulsar el botón rojo no le des al interruptor de la pared.",
+    "output": "no le des al interruptor de la pared.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Parece que va a llover esta tarde así que coge el paraguas no te olvides de la chaqueta.",
+    "output": "Coge el paraguas no te olvides de la chaqueta.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "estoy intentando instalar el programa este nuevo pero pásame el tutorial de Youtube mejor.",
+    "output": "pásame el tutorial de Youtube mejor.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "¿Me puedes traer un vaso de agua o tráeme una cerveza fresquita mejor si tienes?",
+    "output": "¿Tráeme una cerveza fresquita mejor si tienes?",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "En plan no me gusta nada como ha quedado la pared píntala de blanco otra vez.",
+    "output": "Píntala de blanco otra vez.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "He pensado que podíamos ir a la playa el sábado por la mañana aunque mejor vamos el domingo que habrá menos gente digo yo.",
+    "output": "Mejor vamos el domingo que habrá menos gente digo yo.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "el servidor está caído otra vez llama al técnico de guardia ahora mismo.",
+    "output": "llama al técnico de guardia ahora mismo.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Quería comentarte lo del viaje a Italia pero bueno ya lo hablamos con más calma mañana si quieres.",
+    "output": "Ya lo hablamos con más calma mañana si quieres.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "No encuentro las llaves de casa o sea abre tú la puerta con el mando del garaje.",
+    "output": "Abre tú la puerta con el mando del garaje.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "vale dile a María que no venga hoy que se quede trabajando desde casa si puede.",
+    "output": "dile a María que se quede trabajando desde casa si puede.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "He dejado el informe en la mesa de recepción pásate a buscarlo cuando salgas.",
+    "output": "Pásate a buscarlo cuando salgas.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "creo que me he dejado el horno encendido voy a echar un vistazo rápido arriba.",
+    "output": "voy a echar un vistazo rápido arriba.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Oye pásame la sal o pásame mejor el pimentero que le falta un poco de gracia.",
+    "output": "Pásame mejor el pimentero que le falta un poco de gracia.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "ponme siete entradas o sea perdón ponme nueve entradas para el teatro.",
+    "output": "ponme nueve entradas para el teatro.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Necesito que reserves el vuelo para el martes bueno mejor que sea el miércoles por la mañana.",
+    "output": "Necesito que reserves el vuelo para el miércoles por la mañana.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "la cita es a las cinco oye no espera que sea a las seis y media.",
+    "output": "la cita es a las seis y media.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Envíame el informe de ventas del año pasado o sea del anterior del 2022.",
+    "output": "Envíame el informe de ventas del 2022.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Oye dile a Javier que llegue a Madrid a las diez no perdón que llegue a las once.",
+    "output": "Oye dile a Javier que llegue a las once.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Queremos ir a cenar al restaurante italiano vale no espera al de sushi mejor.",
+    "output": "Queremos ir al de sushi mejor.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "el código debe ser público no mejor ponlo en privado por seguridad.",
+    "output": "el código debe ser ponlo en privado por seguridad.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Vamos a quedar en la plaza de Colón o sea no en la Puerta del Sol.",
+    "output": "Vamos a quedar en la Puerta del Sol.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "creo que el paciente tiene fiebre de treinta y ocho grados no espera treinta y nueve.",
+    "output": "creo que el paciente tiene fiebre de treinta y nueve.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Dame el número de teléfono el de oficina no mejor dame el personal.",
+    "output": "Dame el número de teléfono el personal.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Necesito que limpies el salón o sea el dormitorio que el salón ya está.",
+    "output": "Necesito que limpies el dormitorio que el salón ya está.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "pon el canal cinco no el seis.",
+    "output": "pon el canal seis.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Sube el archivo a la carpeta de procesos no perdona súbelo a la de archivos temporales.",
+    "output": "Sube el archivo a la de archivos temporales.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "La reunión será en la sala A bueno oye mejor en la sala de juntas principal.",
+    "output": "La reunión será en la sala de juntas principal.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "mándame el mensaje a las ocho no a las nueve.",
+    "output": "mándame el mensaje a las nueve.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Quiero comprar el modelo azul no espera el rojo me gusta más.",
+    "output": "Quiero comprar el modelo rojo me gusta más.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "llámame mañana por la tarde no mejor por la mañana temprano.",
+    "output": "llámame mañana por la mañana temprano.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Ponme un café solo o sea con leche mejor.",
+    "output": "Ponme un café con leche mejor.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Dile que la factura es de cien euros perdón es de ciento veinte.",
+    "output": "Dile que la factura es de ciento veinte.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Hay que ir a recoger a los niños al colegio a las dos no en plan a las tres.",
+    "output": "Hay que ir a recoger a los niños al colegio a las tres.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "haz el ingreso de quinientos euros no mejor de ochenta nada más.",
+    "output": "haz el ingreso de ochenta nada más.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Pásame con el departamento de contabilidad o sea con recursos humanos.",
+    "output": "Pásame con recursos humanos.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "El perro necesita la vacuna de la rabia no espera la de la parvo.",
+    "output": "El perro necesita la vacuna de la parvo.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "bájame el precio a veinte euros no a quince.",
+    "output": "bájame el precio a quince.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Vete a la calle Goya no perdón a la calle Serrano que me he equivocado de tienda.",
+    "output": "Vete a la calle Serrano que me he equivocado de tienda.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Me pones una caña o mejor un vino tinto.",
+    "output": "Me pones un vino tinto.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "la contraseña es uno dos tres cuatro o sea perdona es cuatro tres dos uno.",
+    "output": "la contraseña es cuatro tres dos uno.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Reserva una mesa para cuatro personas no espera para seis personas.",
+    "output": "Reserva una mesa para seis personas.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Compra dos kilos de naranjas o sea tres kilos mejor.",
+    "output": "Compra tres kilos mejor.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "la maleta pesa veinte kilos no perdona pesa veinticinco.",
+    "output": "la maleta pesa veinticinco.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Venga vamos a ver la película de acción no espera la de comedia que es más corta.",
+    "output": "Venga vamos a ver la película de comedia que es más corta.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Pues mira vamos a ir a Barcelona el jueves no mejor el viernes para aprovechar el fin de semana entero porque si no no nos va a dar tiempo a ver a mi tía y a comprar los regalos de mi madre vale mejor así.",
+    "output": "Pues mira vamos a ir a Barcelona el viernes para aprovechar el fin de semana entero porque si no no nos va a dar tiempo a ver a mi tía y a comprar los regalos de mi madre vale mejor así.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "necesito que escribas un correo a Manuel no espera escríbeselo a Carmen que es la jefa del proyecto y así nos evitamos problemas porque Manuel está de vacaciones y seguro que no lo lee hasta el lunes que viene o el martes o sea mándalo hoy mismo.",
+    "output": "necesito que escríbeselo a Carmen que es la jefa del proyecto y así nos evitamos problemas porque Manuel está de vacaciones y seguro que no lo lee hasta el lunes que viene o el martes o sea mándalo hoy mismo.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Oye pues al final la cena no va a ser a las nueve o sea no perdón va a ser a las diez porque Juan trabaja hasta tarde y tiene que pasar por su casa a cambiarse y luego coger el metro que tarda un rato largo de verdad que jaleo.",
+    "output": "Oye pues al final la cena va a ser a las diez porque Juan trabaja hasta tarde y tiene que pasar por su casa a cambiarse y luego coger el metro que tarda un rato largo de verdad que jaleo.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "oye Juan recuérdame por favor que tengo que llamar al instalador de la fibra porque el router pues no sé qué le pasa que parpadea y o sea que no conecta bien a ver si puede venir el jueves por la tarde que es cuando estoy en casa a partir de las cinco.",
+    "output": "Juan recuérdame por favor que tengo que llamar al instalador de la fibra porque el router no sé qué le pasa que parpadea y no conecta bien a ver si puede venir el jueves por la tarde que es cuando estoy en casa a partir de las cinco.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "necesito que revises el informe de ventas del tercer trimestre pero bueno sobre todo las gráficas de la última página que creo que los datos están mal o sea que no cuadran con lo que enviamos ayer a la dirección así que échale un ojo rápido.",
+    "output": "Necesito que revises el informe de ventas del tercer trimestre sobre todo las gráficas de la última página que los datos no cuadran con lo que enviamos ayer a la dirección así que échale un ojo rápido.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "Había pensado en ir a cenar al sitio ese nuevo de la plaza mayor pero bueno o sea si prefieres el italiano de siempre pues tampoco me importa porque la verdad es que me apetece bastante pasta hoy aunque oye tú eliges que al final me da igual.",
+    "output": "Había pensado en ir a cenar al sitio ese nuevo de la plaza mayor si prefieres el italiano de siempre tampoco me importa porque me apetece bastante pasta hoy aunque tú eliges.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "quiero programar una reunión con el equipo de diseño para ver el logo no espera mejor con el de marketing que son los que tienen que validar los colores antes de mandarlo a imprenta el viernes por la mañana vale o sea que búscame un hueco.",
+    "output": "Quiero programar una reunión con el equipo de marketing que son los que tienen que validar los colores antes de mandarlo a imprenta el viernes por la mañana búscame un hueco.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "Mañana tenemos que salir temprano para el aeropuerto porque si no o sea con el tráfico que hay a esa hora en la entrada de Madrid pues lo mismo perdemos el vuelo y oye no me apetece nada tener que esperar otras cuatro horas allí sentado.",
+    "output": "Mañana tenemos que salir temprano para el aeropuerto porque con el tráfico que hay a esa hora en la entrada de Madrid lo mismo perdemos el vuelo y no me apetece nada tener que esperar otras cuatro horas allí sentado.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "pues dile a tu hermana que si viene a comer que traiga ella el postre o sea que compre una tarta de esas de queso que le gustan tanto porque yo no voy a tener tiempo de cocinar nada dulce hoy que tengo mucho lío en el trabajo.",
+    "output": "Dile a tu hermana que si viene a comer que traiga ella el postre que compre una tarta de esas de queso que le gustan tanto porque yo no voy a tener tiempo de cocinar nada dulce hoy que tengo mucho lío en el trabajo.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "El fontanero dice que tiene que cambiar toda la tubería del baño de arriba porque en plan hay una fuga que está empezando a calar el techo del salón y o sea que si no lo arreglamos ya pues va a ser mucho peor la semana que viene.",
+    "output": "El fontanero dice que tiene que cambiar toda la tubería del baño de arriba porque hay una fuga que está empezando a calar el techo del salón y si no lo arreglamos ya va a ser mucho peor la semana que viene.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "estoy mirando el código de la aplicación y veo que el bucle se queda colgado cuando no hay conexión o sea que tendríamos que añadir una excepción para que no se cierre de golpe no espera mejor una alerta de error que avise al usuario.",
+    "output": "Estoy mirando el código de la aplicación y veo que el bucle se queda colgado cuando no hay conexión tendríamos que añadir una alerta de error que avise al usuario.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "A ver si puedes comprar leche desnatada y pan integral que no queda nada en la despensa y bueno oye si ves que hay alguna oferta de fruta pues trae también un par de kilos de manzanas o de peras lo que veas que esté mejor.",
+    "output": "A ver si puedes comprar leche desnatada y pan integral que no queda nada en la despensa y si ves que hay alguna oferta de fruta trae también un par de kilos de manzanas o de peras lo que veas que esté mejor.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "la cita con el pediatra es a las cuatro y media pero bueno como tengo que recoger a los niños antes pues saldré del despacho a las cuatro menos cuarto para que nos dé tiempo a llegar sin ir corriendo o sea que me voy pronto.",
+    "output": "La cita con el pediatra es a las cuatro y media como tengo que recoger a los niños antes saldré del despacho a las cuatro menos cuarto para que nos dé tiempo a llegar sin ir corriendo me voy pronto.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye acuérdate de que el sábado es el cumpleaños de mi madre y o sea habíamos quedado en que iríamos a comer a su casa así que no hagas planes con tus amigos porque ya le dije que estaríamos allí sobre las dos.",
+    "output": "Acuérdate de que el sábado es el cumpleaños de mi madre y habíamos quedado en que iríamos a comer a su casa así que no hagas planes con tus amigos porque ya le dije que estaríamos allí sobre las dos.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "tienes que actualizar el sistema operativo del servidor este fin de semana porque o sea dicen que hay un agujero de seguridad bastante grave y bueno pues mejor hacerlo cuando no haya nadie conectado para que no se quejen de que la web no funciona.",
+    "output": "Tienes que actualizar el sistema operativo del servidor este fin de semana porque dicen que hay un agujero de seguridad bastante grave y mejor hacerlo cuando no haya nadie conectado para que no se quejen de que la web no funciona.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "La maleta vieja está rota por la parte de abajo o sea que tendré que comprar una nueva para el viaje a Berlín porque bueno no quiero que se me salga toda la ropa por el camino o que se termine de romper en el avión.",
+    "output": "La maleta vieja está rota por la parte de abajo tendré que comprar una nueva para el viaje a Berlín porque no quiero que se me salga toda la ropa por el camino o que se termine de romper en el avión.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "bueno dile al gestor que le mando los papeles del IVA mañana por la mañana sin falta y o sea que me perdone el retraso pero es que he estado fuera por un asunto familiar urgente y no he podido ponerme con ello hasta hoy.",
+    "output": "Dile al gestor que le mando los papeles del IVA mañana por la mañana sin falta que me perdone el retraso pero es que he estado fuera por un asunto familiar urgente y no he podido ponerme con ello hasta hoy.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "Me gustaría reservar una mesa para cuatro personas en la terraza el sábado por la noche a ver si puede ser sobre las nueve o así o sea que no sea muy tarde porque vamos con una persona mayor que se cansa pronto.",
+    "output": "Me gustaría reservar una mesa para cuatro personas en la terraza el sábado por la noche si puede ser sobre las nueve que no sea muy tarde porque vamos con una persona mayor que se cansa pronto.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "venga vamos a ver si terminamos de pintar el salón hoy mismo que ya solo queda esa pared de allí y bueno o sea si nos damos prisa pues para la hora de cenar ya podemos quitar todos los plásticos y limpiar un poco.",
+    "output": "Vamos a ver si terminamos de pintar el salón hoy mismo que ya solo queda esa pared de allí si nos damos prisa para la hora de cenar ya podemos quitar todos los plásticos y limpiar un poco.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "El coche hace un ruido muy raro cuando freno o sea como un chirrido metálico y oye me da un poco de miedo que sea algo de las pastillas así que lo voy a llevar al taller esta misma tarde a ver qué me dicen.",
+    "output": "El coche hace un ruido muy raro cuando freno como un chirrido metálico y me da un poco de miedo que sea algo de las pastillas así que lo voy a llevar al taller esta misma tarde a ver qué me dicen.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "creo que voy a apuntarme al gimnasio que han abierto cerca de casa porque o sea tiene buena pinta y bueno pues oye a ver si así de una vez por todas me pongo un poco en forma que falta me hace después de tanto tiempo.",
+    "output": "Creo que voy a apuntarme al gimnasio que han abierto cerca de casa porque tiene buena pinta a ver si así de una vez por todas me pongo un poco en forma que falta me hace después de tanto tiempo.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "Dile a Ricardo que no hace falta que traiga las herramientas porque en plan ya he conseguido que me las preste el vecino de arriba que es muy majo y bueno así pues no tiene que cargar con ellas en el metro.",
+    "output": "Dile a Ricardo que no hace falta que traiga las herramientas porque ya he conseguido que me las preste el vecino de arriba y así no tiene que cargar con ellas en el metro.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye he visto que la lavadora pierde un poco de agua por debajo o sea que igual es el filtro que está sucio o no espera mejor llama al servicio técnico porque no quiero tocar nada y que se rompa del todo que es nueva.",
+    "output": "He visto que la lavadora pierde un poco de agua por debajo llama al servicio técnico porque no quiero tocar nada y que se rompa del todo que es nueva.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "estaba pensando en cambiar los muebles de la cocina pero bueno o sea la verdad es que cuestan una pasta y bueno casi que me espero al año que viene cuando hayamos ahorrado un poco más porque ahora mismo no es el mejor momento.",
+    "output": "Estaba pensando en cambiar los muebles de la cocina la verdad es que cuestan una pasta y casi que me espero al año que viene cuando hayamos ahorrado un poco más porque ahora mismo no es el mejor momento.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "Me han dicho que la película de superhéroes esa es un poco aburrida o sea que dura casi tres horas y bueno que al final pues no pasa nada interesante pero oye si a ti te apetece mucho ir a verla pues yo te acompaño.",
+    "output": "Me han dicho que la película de superhéroes esa es un poco aburrida dura casi tres horas y al final no pasa nada interesante pero si a ti te apetece mucho ir a verla yo te acompaño.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "venga pues mándale un correo a los clientes explicando que el pedido se va a retrasar unos días por un problema de logística y o sea que les pedimos disculpas y les ofrecemos un descuento para la próxima compra para que no se enfaden.",
+    "output": "Mándale un correo a los clientes explicando que el pedido se va a retrasar unos días por un problema de logística les pedimos disculpas y les ofrecemos un descuento para la próxima compra para que no se enfaden.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "A ver si te acuerdas de sacar la basura antes de irte a trabajar que ayer se te olvidó y bueno o sea me ha tocado a mí hacerlo esta mañana temprano y la verdad es que olía bastante mal todo el patio de luces.",
+    "output": "A ver si te acuerdas de sacar la basura antes de irte a trabajar que ayer se te olvidó y me ha tocado a mí hacerlo esta mañana temprano y olía bastante mal todo el patio de luces.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "tengo que ir al banco a preguntar lo de la hipoteca porque o sea me han cobrado una comisión que no entiendo muy bien y bueno pues quiero que me lo expliquen en persona antes de poner una reclamación oficial en la página web.",
+    "output": "Tengo que ir al banco a preguntar lo de la hipoteca porque me han cobrado una comisión que no entiendo muy bien quiero que me lo expliquen en persona antes de poner una reclamación oficial en la página web.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "Mañana por la mañana voy a pasar por la papelería a comprar cartulinas de colores para el trabajo de ciencias de Lucía y bueno o sea que si necesitas algo más para la oficina dímelo ahora para que lo apunte en la lista.",
+    "output": "Mañana por la mañana voy a pasar por la papelería a comprar cartulinas de colores para el trabajo de ciencias de Lucía si necesitas algo más para la oficina dímelo ahora para que lo apunte en la lista.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye te importa si bajamos a pasear al perro un poco más tarde porque en plan estoy terminando un capítulo de la serie que está súper interesante y o sea que me faltan solo diez minutos para saber quién es el asesino.",
+    "output": "Te importa si bajamos a pasear al perro un poco más tarde porque estoy terminando un capítulo de la serie que está súper interesante y me faltan solo diez minutos para saber quién es el asesino.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "necesito que me digas cuánta gente va a venir al final a la barbacoa del domingo porque o sea tengo que comprar la carne y bueno pues oye no quiero quedarme corto pero tampoco quiero que sobre comida para alimentar a un regimiento.",
+    "output": "Necesito que me digas cuánta gente va a venir al final a la barbacoa del domingo porque tengo que comprar la carne no quiero quedarme corto pero tampoco quiero que sobre comida para alimentar a un regimiento.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "El examen de conducir es el martes que viene a las diez de la mañana y o sea estoy súper nervioso porque bueno la verdad es que el aparcar no se me da nada bien todavía y oye espero que no me toque un examinador muy borde.",
+    "output": "El examen de conducir es el martes que viene a las diez de la mañana y estoy súper nervioso porque la verdad es que el aparcar no se me da nada bien todavía y espero que no me toque un examinador muy borde.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "bueno pues dile al jefe que si quiere el presupuesto para hoy pues que me deje trabajar tranquilo y o sea que no me mande más correos con tonterías que al final pues pierdo el hilo y no termino lo que es importante de verdad.",
+    "output": "Dile al jefe que si quiere el presupuesto para hoy que me deje trabajar tranquilo y no me mande más correos con tonterías que al final pierdo el hilo y no termino lo que es importante de verdad.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "He visto una oferta para ir a Canarias en octubre que está muy bien de precio o sea que incluye el hotel y media pensión y bueno pues oye creo que deberíamos reservarlo ya mismo antes de que se agoten las plazas disponibles.",
+    "output": "He visto una oferta para ir a Canarias en octubre que está muy bien de precio incluye el hotel y media pensión y creo que deberíamos reservarlo ya mismo antes de que se agoten las plazas disponibles.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "venga pues oye si vas a salir ahora de casa tráeme tabaco y bueno o sea un paquete de chicles de esos que no tienen azúcar que se me han acabado y me gusta tener siempre alguno a mano para después de comer.",
+    "output": "Si vas a salir ahora de casa tráeme tabaco y un paquete de chicles de esos que no tienen azúcar que se me han acabado y me gusta tener siempre alguno a mano para después de comer.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "quiero que me pases el archivo excel con los gastos de la comunidad del año pasado o sea para ver cuánto pagamos de calefacción en invierno porque bueno me parece que este año nos están cobrando muchísimo más y no me cuadra.",
+    "output": "Quiero que me pases el archivo excel con los gastos de la comunidad del año pasado para ver cuánto pagamos de calefacción en invierno porque me parece que este año nos están cobrando muchísimo más y no me cuadra.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "vale pues llámame luego cuando salgas de trabajar y vemos qué cenamos.",
+    "output": "vale pues llámame luego cuando salgas de trabajar y vemos qué cenamos.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has visto las llaves del coche por algún lado que no las encuentro?",
+    "output": "¿Has visto las llaves del coche por algún lado que no las encuentro?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "oye acuérdate de comprar el pan artesano ese que nos gusta tanto.",
+    "output": "oye acuérdate de comprar el pan artesano ese que nos gusta tanto.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Para mañana necesito que me envíes el informe de ventas antes de las diez de la mañana porque tengo la reunión con los de marketing y tiene que estar todo listo.",
+    "output": "Para mañana necesito que me envíes el informe de ventas antes de las diez de la mañana porque tengo la reunión con los de marketing y tiene que estar todo listo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "dile a tu madre que el domingo vamos a ir a su casa a comer paella.",
+    "output": "dile a tu madre que el domingo vamos a ir a su casa a comer paella.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me gustaría pedir cita con el doctor García para una revisión rutinaria de la vista.",
+    "output": "Me gustaría pedir cita con el doctor García para una revisión rutinaria de la vista.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "espero que te guste el regalo que te he comprado por tu cumpleaños.",
+    "output": "espero que te guste el regalo que te he comprado por tu cumpleaños.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podemos quedar a las siete en la puerta del cine para sacar las entradas?",
+    "output": "¿Podemos quedar a las siete en la puerta del cine para sacar las entradas?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "la verdad es que no me apetece nada salir hoy con este frío que hace fuera.",
+    "output": "la verdad es que no me apetece nada salir hoy con este frío que hace fuera.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Quiero que revises el código de la función principal porque creo que hay un error en la lógica de validación de los datos de usuario.",
+    "output": "Quiero que revises el código de la función principal porque creo que hay un error en la lógica de validación de los datos de usuario.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana por la mañana tengo que ir al banco a solucionar lo del cajero.",
+    "output": "mañana por la mañana tengo que ir al banco a solucionar lo del cajero.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Qué te parece si este verano nos vamos de vacaciones a las islas baleares?",
+    "output": "¿Qué te parece si este verano nos vamos de vacaciones a las islas baleares?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues al final no vamos a poder ir a la cena porque el niño se ha puesto malito.",
+    "output": "pues al final no vamos a poder ir a la cena porque el niño se ha puesto malito.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "No te olvides de pasar por la tintorería a recoger mi traje gris para la boda.",
+    "output": "No te olvides de pasar por la tintorería a recoger mi traje gris para la boda.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me he dejado el cargador del móvil en el hotel de madrid.",
+    "output": "creo que me he dejado el cargador del móvil en el hotel de madrid.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Sabes si han abierto ya la panadería nueva que hay en la esquina de abajo?",
+    "output": "¿Sabes si han abierto ya la panadería nueva que hay en la esquina de abajo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "a ver si nos vemos pronto y nos tomamos algo para ponernos al día.",
+    "output": "a ver si nos vemos pronto y nos tomamos algo para ponernos al día.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me han dicho que la película de ayer fue un éxito total en todas las salas.",
+    "output": "Me han dicho que la película de ayer fue un éxito total en todas las salas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "si quieres te paso a buscar con el coche y vamos juntos al gimnasio.",
+    "output": "si quieres te paso a buscar con el coche y vamos juntos al gimnasio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Necesito que me confirmes la asistencia al evento del próximo viernes por la tarde.",
+    "output": "Necesito que me confirmes la asistencia al evento del próximo viernes por la tarde.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "la reunión ha ido bastante bien aunque ha sido un poco más larga de lo esperado.",
+    "output": "la reunión ha ido bastante bien aunque ha sido un poco más larga de lo esperado.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me puedes pasar el contacto del electricista que vino a tu casa el mes pasado?",
+    "output": "¿Me puedes pasar el contacto del electricista que vino a tu casa el mes pasado?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "estoy pensando en apuntarme a clases de yoga para relajarme un poco este trimestre.",
+    "output": "estoy pensando en apuntarme a clases de yoga para relajarme un poco este trimestre.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Cuando termines de leer el libro me lo prestas porque tengo mucha curiosidad por el final.",
+    "output": "Cuando termines de leer el libro me lo prestas porque tengo mucha curiosidad por el final.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana es el santo de mi abuela y tengo que llamarla para felicitarla.",
+    "output": "mañana es el santo de mi abuela y tengo que llamarla para felicitarla.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has terminado ya de preparar la maleta para el viaje de mañana a primera hora?",
+    "output": "¿Has terminado ya de preparar la maleta para el viaje de mañana a primera hora?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues resulta que la tarta de chocolate no llevaba azúcar sino sacarina líquida.",
+    "output": "pues resulta que la tarta de chocolate no llevaba azúcar sino sacarina líquida.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "El vuelo sale a las seis de la tarde así que tenemos que estar allí antes.",
+    "output": "El vuelo sale a las seis de la tarde así que tenemos que estar allí antes.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mira a ver si puedes encontrar el ticket de la compra en el cajón de la cocina.",
+    "output": "mira a ver si puedes encontrar el ticket de la compra en el cajón de la cocina.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Si necesitas ayuda con la mudanza llámame y voy para allá con mi furgoneta.",
+    "output": "Si necesitas ayuda con la mudanza llámame y voy para allá con mi furgoneta.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "el otro día estuve hablando con marta y me dijo que se muda a londres.",
+    "output": "el otro día estuve hablando con marta y me dijo que se muda a londres.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Quieres que compremos comida japonesa para cenar viendo una serie tranquilos en el sofá?",
+    "output": "¿Quieres que compremos comida japonesa para cenar viendo una serie tranquilos en el sofá?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "bueno ya me dirás qué decides al final sobre el tema del coche nuevo.",
+    "output": "bueno ya me dirás qué decides al final sobre el tema del coche nuevo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me encanta cómo ha quedado el salón después de pintar las paredes de color arena.",
+    "output": "Me encanta cómo ha quedado el salón después de pintar las paredes de color arena.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pásame el enlace de amazon para comprar las bombillas inteligentes que me comentaste el otro día.",
+    "output": "pásame el enlace de amazon para comprar las bombillas inteligentes que me comentaste el otro día.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te acuerdas de que hoy tenemos que ir a recoger a los niños al entrenamiento?",
+    "output": "¿Te acuerdas de que hoy tenemos que ir a recoger a los niños al entrenamiento?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "si no vas a usar el ordenador déjamelo un momento para mirar una cosa del correo.",
+    "output": "si no vas a usar el ordenador déjamelo un momento para mirar una cosa del correo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me gustaría reservar una mesa para cuatro personas el sábado por la noche a las nueve.",
+    "output": "Me gustaría reservar una mesa para cuatro personas el sábado por la noche a las nueve.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "estoy muy cansado de estar todo el día de un lado para otro sin parar.",
+    "output": "estoy muy cansado de estar todo el día de un lado para otro sin parar.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "El fontanero dice que vendrá mañana por la mañana a arreglar la fuga del baño.",
+    "output": "El fontanero dice que vendrá mañana por la mañana a arreglar la fuga del baño.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "qué alegría me he llevado cuando me han dicho que te han dado el ascenso.",
+    "output": "qué alegría me he llevado cuando me han dicho que te han dado el ascenso.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podrías decirme cuánto cuesta el menú del día en el restaurante de debajo de tu oficina?",
+    "output": "¿Podrías decirme cuánto cuesta el menú del día en el restaurante de debajo de tu oficina?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mira que te dije que no dejaras la ventana abierta porque iba a llover muchísimo.",
+    "output": "mira que te dije que no dejaras la ventana abierta porque iba a llover muchísimo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "He decidido que voy a empezar a estudiar alemán para mejorar mis opciones laborales en el futuro.",
+    "output": "He decidido que voy a empezar a estudiar alemán para mejorar mis opciones laborales en el futuro.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana tengo que llevar al perro al veterinario para que le pongan las vacunas anuales.",
+    "output": "mañana tengo que llevar al perro al veterinario para que le pongan las vacunas anuales.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Sabes dónde está el cargador de la cámara de fotos que no lo veo por ninguna parte?",
+    "output": "¿Sabes dónde está el cargador de la cámara de fotos que no lo veo por ninguna parte?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "en plan que no sabía qué decirle cuando me preguntó por su ex novio.",
+    "output": "en plan que no sabía qué decirle cuando me preguntó por su ex novio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "La verdad es que la cena de gala fue espectacular y nos lo pasamos muy bien.",
+    "output": "La verdad es que la cena de gala fue espectacular y nos lo pasamos muy bien.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que el tren de las cinco va a llegar con retraso por la avería.",
+    "output": "creo que el tren de las cinco va a llegar con retraso por la avería.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te importa si cambio la música porque este estilo me pone un poco nervioso ahora mismo?",
+    "output": "¿Te importa si cambio la música porque este estilo me pone un poco nervioso ahora mismo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Si vas al centro comercial acuérdate de comprar papel de regalo para el paquete de luis.",
+    "output": "Si vas al centro comercial acuérdate de comprar papel de regalo para el paquete de luis.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "A ver si esta semana podemos sacar un hueco para ir a ver a tus padres.",
+    "output": "A ver si esta semana podemos sacar un hueco para ir a ver a tus padres.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "no entiendo por qué no me han enviado todavía el código de confirmación al móvil.",
+    "output": "no entiendo por qué no me han enviado todavía el código de confirmación al móvil.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Quiero que sepas que estoy muy orgulloso de todo lo que has conseguido este año.",
+    "output": "Quiero que sepas que estoy muy orgulloso de todo lo que has conseguido este año.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "al final vamos a ir a la playa este fin de semana si el tiempo acompaña.",
+    "output": "al final vamos a ir a la playa este fin de semana si el tiempo acompaña.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has visto qué oferta más buena hay para ir a canarias en el mes de mayo?",
+    "output": "¿Has visto qué oferta más buena hay para ir a canarias en el mes de mayo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "lo cierto es que la comida estaba riquísima pero el servicio fue un poco lento.",
+    "output": "lo cierto es que la comida estaba riquísima pero el servicio fue un poco lento.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me gustaría que me explicaras otra vez cómo funciona esta aplicación para gestionar las tareas diarias.",
+    "output": "Me gustaría que me explicaras otra vez cómo funciona esta aplicación para gestionar las tareas diarias.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "en serio que me parece fatal que no hayan contado con nosotros para la fiesta.",
+    "output": "en serio que me parece fatal que no hayan contado con nosotros para la fiesta.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podemos hablar un momento sobre el presupuesto de la reforma integral que me enviaste anoche?",
+    "output": "¿Podemos hablar un momento sobre el presupuesto de la reforma integral que me enviaste anoche?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "venga nos vemos en un rato en el bar de siempre para tomar una caña.",
+    "output": "venga nos vemos en un rato en el bar de siempre para tomar una caña.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Desde que cambié la configuración del router la conexión va muchísimo más rápida en toda la casa.",
+    "output": "Desde que cambié la configuración del router la conexión va muchísimo más rápida en toda la casa.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues nada ya hablaremos cuando tengas un momento de tranquilidad para contarme todo bien.",
+    "output": "pues nada ya hablaremos cuando tengas un momento de tranquilidad para contarme todo bien.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me puedes traer un vaso de agua por favor que tengo mucha sed ahora mismo?",
+    "output": "¿Me puedes traer un vaso de agua por favor que tengo mucha sed ahora mismo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "tengo que ir a la farmacia a comprar unas pastillas para el dolor de garganta.",
+    "output": "tengo que ir a la farmacia a comprar unas pastillas para el dolor de garganta.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Lo mejor que puedes hacer es hablarlo directamente con ella antes de que pase más tiempo.",
+    "output": "Lo mejor que puedes hacer es hablarlo directamente con ella antes de que pase más tiempo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "oye sabes si el supermercado cierra hoy por ser festivo local en el barrio.",
+    "output": "oye sabes si el supermercado cierra hoy por ser festivo local en el barrio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te apetece que salgamos a correr un rato por el parque ahora que no hace sol?",
+    "output": "¿Te apetece que salgamos a correr un rato por el parque ahora que no hace sol?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "la película de ciencia ficción que vimos anoche me dejó pensando toda la noche en el futuro.",
+    "output": "la película de ciencia ficción que vimos anoche me dejó pensando toda la noche en el futuro.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Quisiera solicitar información sobre los cursos de cocina tailandesa que imparten ustedes a partir del próximo mes.",
+    "output": "Quisiera solicitar información sobre los cursos de cocina tailandesa que imparten ustedes a partir del próximo mes.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "espero que no se te olvide traer el champán para brindar por las buenas noticias hoy.",
+    "output": "espero que no se te olvide traer el champán para brindar por las buenas noticias hoy.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Crees que llegaremos a tiempo para coger el autobús de las once y media de la noche?",
+    "output": "¿Crees que llegaremos a tiempo para coger el autobús de las once y media de la noche?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "bueno al menos ahora ya sabemos qué es lo que le pasaba realmente al ordenador.",
+    "output": "bueno al menos ahora ya sabemos qué es lo que le pasaba realmente al ordenador.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Necesito que me ayudes a montar el mueble de la televisión que acaban de traer de la tienda.",
+    "output": "Necesito que me ayudes a montar el mueble de la televisión que acaban de traer de la tienda.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "el médico me ha recomendado que camine al menos una hora diaria para mejorar la circulación.",
+    "output": "el médico me ha recomendado que camine al menos una hora diaria para mejorar la circulación.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has mirado ya el correo electrónico para ver si nos han mandado las entradas del concierto?",
+    "output": "¿Has mirado ya el correo electrónico para ver si nos han mandado las entradas del concierto?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues yo creo que deberíamos ir planeando ya el viaje de fin de año con los amigos.",
+    "output": "pues yo creo que deberíamos ir planeando ya el viaje de fin de año con los amigos.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me parece increíble que todavía no hayan arreglado el socavón que hay en medio de la calle principal.",
+    "output": "Me parece increíble que todavía no hayan arreglado el socavón que hay en medio de la calle principal.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "seguro que cuando lleguemos allí ya se ha terminado toda la comida del bufet.",
+    "output": "seguro que cuando lleguemos allí ya se ha terminado toda la comida del bufet.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podrías pasarme la sal que tengo el plato de pasta un poco soso hoy?",
+    "output": "¿Podrías pasarme la sal que tengo el plato de pasta un poco soso hoy?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mira que es difícil aparcar por esta zona del centro un viernes por la tarde a estas horas.",
+    "output": "mira que es difícil aparcar por esta zona del centro un viernes por la tarde a estas horas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Tengo que actualizar el sistema operativo del portátil porque me va muy lento últimamente y no sé qué le pasa.",
+    "output": "Tengo que actualizar el sistema operativo del portátil porque me va muy lento últimamente y no sé qué le pasa.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "o sea que me estás diciendo que después de todo no vamos a ir al teatro.",
+    "output": "o sea que me estás diciendo que después de todo no vamos a ir al teatro.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dile al jefe que el lunes no podré ir a trabajar porque tengo una cita médica ineludible.",
+    "output": "Dile al jefe que el lunes no podré ir a trabajar porque tengo una cita médica ineludible.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Sabes si han publicado ya las notas del examen final de matemáticas en el tablón de anuncios?",
+    "output": "¿Sabes si han publicado ya las notas del examen final de matemáticas en el tablón de anuncios?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "me encanta el olor a café recién hecho por las mañanas cuando me levanto de la cama.",
+    "output": "me encanta el olor a café recién hecho por las mañanas cuando me levanto de la cama.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Si necesitas cualquier cosa no dudes en llamarme que estaré disponible durante todo el fin de semana largo.",
+    "output": "Si necesitas cualquier cosa no dudes en llamarme que estaré disponible durante todo el fin de semana largo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me voy a comprar esos zapatos rojos que vimos ayer en el escaparate.",
+    "output": "creo que me voy a comprar esos zapatos rojos que vimos ayer en el escaparate.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te gustaría ir a cenar al restaurante italiano nuevo que han abierto cerca del puerto deportivo?",
+    "output": "¿Te gustaría ir a cenar al restaurante italiano nuevo que han abierto cerca del puerto deportivo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "a ver si mañana tenemos más suerte y el tiempo nos permite salir a navegar un rato.",
+    "output": "a ver si mañana tenemos más suerte y el tiempo nos permite salir a navegar un rato.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me ha dicho el vecino que van a cortar el agua mañana por la mañana por unas obras.",
+    "output": "Me ha dicho el vecino que van a cortar el agua mañana por la mañana por unas obras.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "No me puedo creer que ya estemos en diciembre y no hayamos comprado ni un solo adorno navideño.",
+    "output": "No me puedo creer que ya estemos en diciembre y no hayamos comprado ni un solo adorno navideño.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "estaba pensando en cambiar los muebles de la cocina porque ya están un poco viejos y desgastados.",
+    "output": "estaba pensando en cambiar los muebles de la cocina porque ya están un poco viejos y desgastados.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me puedes decir la dirección exacta del sitio adonde tenemos que ir para la entrevista de trabajo?",
+    "output": "¿Me puedes decir la dirección exacta del sitio adonde tenemos que ir para la entrevista de trabajo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "bueno pues entonces quedamos así y ya nos hablamos mañana para concretar la hora definitiva.",
+    "output": "bueno pues entonces quedamos así y ya nos hablamos mañana para concretar la hora definitiva.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "La verdad es que no me esperaba para nada que me dieran esta alegría hoy por la mañana.",
+    "output": "La verdad es que no me esperaba para nada que me dieran esta alegría hoy por la mañana.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana tengo que pasar por la biblioteca a devolver los libros que saqué la semana pasada.",
+    "output": "mañana tengo que pasar por la biblioteca a devolver los libros que saqué la semana pasada.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Crees que este abrigo es suficientemente cálido para el viaje que vamos a hacer al norte de europa?",
+    "output": "¿Crees que este abrigo es suficientemente cálido para el viaje que vamos a hacer al norte de europa?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "si quieres podemos ir a dar un paseo por la playa ahora que ha dejado de llover.",
+    "output": "si quieres podemos ir a dar un paseo por la playa ahora que ha dejado de llover.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me gustaría pedir una pizza mediana con jamón y queso para llevar a casa lo antes posible.",
+    "output": "Me gustaría pedir una pizza mediana con jamón y queso para llevar a casa lo antes posible.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me he dejado las gafas de sol encima de la mesa del restaurante de antes.",
+    "output": "creo que me he dejado las gafas de sol encima de la mesa del restaurante de antes.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podrías enviarme por whatsapp el número de teléfono del restaurante para hacer la reserva de la cena?",
+    "output": "¿Podrías enviarme por whatsapp el número de teléfono del restaurante para hacer la reserva de la cena?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "o sea que al final no vamos a poder ir a la excursión por el monte.",
+    "output": "o sea que al final no vamos a poder ir a la excursión por el monte.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me parece que la mejor opción es que compremos los billetes de avión ahora mismo antes de que suban.",
+    "output": "Me parece que la mejor opción es que compremos los billetes de avión ahora mismo antes de que suban.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "venga me voy a duchar y salimos pitando para no llegar tarde a la cita con luisa.",
+    "output": "venga me voy a duchar y salimos pitando para no llegar tarde a la cita con luisa.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues resulta que el coche no arranca y voy a tener que llamar a la grúa ahora.",
+    "output": "pues resulta que el coche no arranca y voy a tener que llamar a la grúa ahora.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dile que el arreglo no vale los cincuenta euros que pide.",
+    "output": "Dile que el arreglo no vale los cincuenta euros que pide.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el cirujano mira la radiografía con mucho detalle antes de entrar.",
+    "output": "el cirujano mira la radiografía con mucho detalle antes de entrar.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Esperamos que la marea no suba demasiado durante la noche para que no entre agua.",
+    "output": "Esperamos que la marea no suba demasiado durante la noche para que no entre agua.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La casa de mis abuelos es de estilo bueno y tiene vigas de madera.",
+    "output": "La casa de mis abuelos es de estilo bueno y tiene vigas de madera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye el ruido que hace el motor cuando subo la cuesta en tercera.",
+    "output": "Oye el ruido que hace el motor cuando subo la cuesta en tercera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "esta mañana me he levantado con un dolor de espalda bastante fuerte.",
+    "output": "esta mañana me he levantado con un dolor de espalda bastante fuerte.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Has visto si el paquete ha llegado ya a la oficina de correos?",
+    "output": "¿Has visto si el paquete ha llegado ya a la oficina de correos?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mañana tengo que ir al ayuntamiento para renovar el padrón municipal.",
+    "output": "Mañana tengo que ir al ayuntamiento para renovar el padrón municipal.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mira el pajarito que está comiendo migas de pan en la ventana.",
+    "output": "mira el pajarito que está comiendo migas de pan en la ventana.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Si te parece bien quedamos en la puerta del cine a las siete y media.",
+    "output": "Si te parece bien quedamos en la puerta del cine a las siete y media.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera el autobús en la parada de la plaza porque la principal está cortada por obras.",
+    "output": "Espera el autobús en la parada de la plaza porque la principal está cortada por obras.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el perro de mi vecina no para de ladrar a estas horas de la noche.",
+    "output": "el perro de mi vecina no para de ladrar a estas horas de la noche.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Me gustaría comprar unos zapatos de piel que sean cómodos para caminar mucho.",
+    "output": "Me gustaría comprar unos zapatos de piel que sean cómodos para caminar mucho.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Crees que lloverá este fin de semana o podremos ir a la montaña?",
+    "output": "¿Crees que lloverá este fin de semana o podremos ir a la montaña?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "necesito que revises el informe mensual antes de enviarlo al director general.",
+    "output": "necesito que revises el informe mensual antes de enviarlo al director general.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El precio de la gasolina ha subido otra vez esta semana sin previo aviso.",
+    "output": "El precio de la gasolina ha subido otra vez esta semana sin previo aviso.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Dile a Juan que traiga las cervezas que yo me encargo de la comida.",
+    "output": "Dile a Juan que traiga las cervezas que yo me encargo de la comida.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "pásame el destornillador de estrella que está encima de la mesa de herramientas.",
+    "output": "pásame el destornillador de estrella que está encima de la mesa de herramientas.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espero que no te hayas olvidado de comprar el pan para la cena de hoy.",
+    "output": "Espero que no te hayas olvidado de comprar el pan para la cena de hoy.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La verdad es que no me gusta nada como han dejado pintada la fachada del edificio.",
+    "output": "La verdad es que no me gusta nada como han dejado pintada la fachada del edificio.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Sabes si todavía venden esas galletas con pepitas de chocolate en el supermercado de abajo?",
+    "output": "¿Sabes si todavía venden esas galletas con pepitas de chocolate en el supermercado de abajo?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "me he quedado sin batería en el móvil y no he podido llamarte antes.",
+    "output": "me he quedado sin batería en el móvil y no he podido llamarte antes.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Ayer estuvimos cenando en un restaurante japonés que han abierto nuevo en el centro.",
+    "output": "Ayer estuvimos cenando en un restaurante japonés que han abierto nuevo en el centro.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Busca un sitio donde el suelo sea bueno para plantar los tomates esta primavera.",
+    "output": "Busca un sitio donde el suelo sea bueno para plantar los tomates esta primavera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "oye a los niños gritar en el parque desde aquí con la ventana cerrada.",
+    "output": "oye a los niños gritar en el parque desde aquí con la ventana cerrada.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Me hace mucha ilusión que vengas a visitarnos el próximo mes de vacaciones.",
+    "output": "Me hace mucha ilusión que vengas a visitarnos el próximo mes de vacaciones.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "la reunión ha durado mucho más de lo que todos habíamos previsto inicialmente.",
+    "output": "la reunión ha durado mucho más de lo que todos habíamos previsto inicialmente.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Podrías decirme a qué hora sale el primer tren hacia Madrid por la mañana?",
+    "output": "¿Podrías decirme a qué hora sale el primer tren hacia Madrid por la mañana?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Vale lo mismo un kilo de manzanas que uno de peras en esta frutería.",
+    "output": "Vale lo mismo un kilo de manzanas que uno de peras en esta frutería.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira el mapa para ver si estamos yendo por el camino correcto hacia el camping.",
+    "output": "Mira el mapa para ver si estamos yendo por el camino correcto hacia el camping.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "tengo que comprar un regalo para el cumpleaños de mi hermano pequeño.",
+    "output": "tengo que comprar un regalo para el cumpleaños de mi hermano pequeño.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "No entiendo por qué no funciona el mando a distancia después de cambiar las pilas.",
+    "output": "No entiendo por qué no funciona el mando a distancia después de cambiar las pilas.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La película que vimos anoche era bastante aburrida y no me enteré de nada.",
+    "output": "La película que vimos anoche era bastante aburrida y no me enteré de nada.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "pregunta en la recepción si tienen alguna habitación libre que dé al patio interior.",
+    "output": "pregunta en la recepción si tienen alguna habitación libre que dé al patio interior.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Me encanta ir a pasear por la orilla del mar cuando está atardeciendo.",
+    "output": "Me encanta ir a pasear por la orilla del mar cuando está atardeciendo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Pon la lavadora con el programa corto porque la ropa no está muy sucia.",
+    "output": "Pon la lavadora con el programa corto porque la ropa no está muy sucia.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Has hablado ya con el fontanero para que venga a arreglar la fuga del baño?",
+    "output": "¿Has hablado ya con el fontanero para que venga a arreglar la fuga del baño?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el próximo Martes tengo cita con el dentista para hacerme una limpieza de boca.",
+    "output": "el próximo Martes tengo cita con el dentista para hacerme una limpieza de boca.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Siempre que vamos a ese restaurante pedimos el mismo plato de pasta con trufa.",
+    "output": "Siempre que vamos a ese restaurante pedimos el mismo plato de pasta con trufa.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira fijamente la pantalla hasta que aparezca el icono de confirmación del proceso.",
+    "output": "Mira fijamente la pantalla hasta que aparezca el icono de confirmación del proceso.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "hoy no me apetece nada salir de casa con el frío que hace fuera.",
+    "output": "hoy no me apetece nada salir de casa con el frío que hace fuera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera tu turno en la fila como todo el mundo para entrar al concierto.",
+    "output": "Espera tu turno en la fila como todo el mundo para entrar al concierto.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Me he comprado una chaqueta de color azul marino que me queda muy bien.",
+    "output": "Me he comprado una chaqueta de color azul marino que me queda muy bien.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Te acuerdas de aquel profesor de matemáticas que teníamos en el instituto?",
+    "output": "¿Te acuerdas de aquel profesor de matemáticas que teníamos en el instituto?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el fontanero ha dicho que vendrá a primera hora para cambiar el grifo.",
+    "output": "el fontanero ha dicho que vendrá a primera hora para cambiar el grifo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Lo que más me gusta del verano es poder dormir con la ventana abierta.",
+    "output": "Lo que más me gusta del verano es poder dormir con la ventana abierta.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "A ver si esta vez ganamos el partido de fútbol contra el equipo del barrio.",
+    "output": "A ver si esta vez ganamos el partido de fútbol contra el equipo del barrio.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mañana voy a pasar por el banco para preguntar por las condiciones de la hipoteca.",
+    "output": "mañana voy a pasar por el banco para preguntar por las condiciones de la hipoteca.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye los pájaros cantar cada mañana en el árbol que hay frente a mi balcón.",
+    "output": "Oye los pájaros cantar cada mañana en el árbol que hay frente a mi balcón.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La sopa está muy caliente así que ten cuidado de no quemarte la lengua.",
+    "output": "La sopa está muy caliente así que ten cuidado de no quemarte la lengua.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Quieres que te acompañe a la farmacia o prefieres ir tú solo dando un paseo?",
+    "output": "¿Quieres que te acompañe a la farmacia o prefieres ir tú solo dando un paseo?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "necesito comprar un poco de fruta y verdura para toda la semana.",
+    "output": "necesito comprar un poco de fruta y verdura para toda la semana.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mi coche hace un ruido extraño cuando giro el volante hacia el lado izquierdo.",
+    "output": "Mi coche hace un ruido extraño cuando giro el volante hacia el lado izquierdo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira por dónde vas que casi te chocas con esa farola de la acera.",
+    "output": "Mira por dónde vas que casi te chocas con esa farola de la acera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera un momento que se me han olvidado las llaves dentro del coche.",
+    "output": "Espera un momento que se me han olvidado las llaves dentro del coche.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el examen de conducir me ha parecido mucho más fácil de lo que pensaba.",
+    "output": "el examen de conducir me ha parecido mucho más fácil de lo que pensaba.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye los consejos de tu madre que ella tiene mucha más experiencia que tú.",
+    "output": "Oye los consejos de tu madre que ella tiene mucha más experiencia que tú.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Me parece que nos hemos pasado la salida de la autopista hace tres kilómetros.",
+    "output": "Me parece que nos hemos pasado la salida de la autopista hace tres kilómetros.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿Cómo se llama ese actor que salía en la serie que vimos el otro día?",
+    "output": "¿Cómo se llama ese actor que salía en la serie que vimos el otro día?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "esta tarde tengo que ir a la biblioteca para devolver unos libros que saqué.",
+    "output": "esta tarde tengo que ir a la biblioteca para devolver unos libros que saqué.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Vale mucho dinero la reparación del ordenador y no sé si me compensa arreglarlo.",
+    "output": "Vale mucho dinero la reparación del ordenador y no sé si me compensa arreglarlo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira las estrellas que se ven muy bien desde aquí arriba en la terraza.",
+    "output": "Mira las estrellas que se ven muy bien desde aquí arriba en la terraza.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "No sé si comprarme el vestido rojo o el verde para la boda de mi prima Blanca.",
+    "output": "No sé si comprarme el vestido rojo o el verde para la boda de mi prima Blanca.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "esperamos que el tiempo mejore para poder organizar la barbacoa el domingo.",
+    "output": "esperamos que el tiempo mejore para poder organizar la barbacoa el domingo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye el timbre de la puerta que creo que acaba de llegar el repartidor de Amazon.",
+    "output": "Oye el timbre de la puerta que creo que acaba de llegar el repartidor de Amazon.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El cuadro que han colgado en el salón tiene un aspecto bastante bueno.",
+    "output": "El cuadro que han colgado en el salón tiene un aspecto bastante bueno.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "¿A qué hora pensáis llegar mañana a la estación para ir a buscaros en coche?",
+    "output": "¿A qué hora pensáis llegar mañana a la estación para ir a buscaros en coche?",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "siempre me olvido de coger el paraguas y luego me mojo cuando empieza a llover.",
+    "output": "siempre me olvido de coger el paraguas y luego me mojo cuando empieza a llover.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera el mensaje de confirmación antes de cerrar la ventana del navegador.",
+    "output": "Espera el mensaje de confirmación antes de cerrar la ventana del navegador.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La comida de hoy estaba deliciosa y me he quedado muy lleno pero quiero decir que si no fuera por el atasco que había en la carretera nacional habríamos llegado mucho antes a casa de tus padres porque el GPS nos ha metido por una ruta secundaria llena de curvas y baches donde apenas cabía el coche y al final hemos tardado casi una hora más de lo previsto originalmente por eso prefiero ir por la vía rápida siempre que sea posible.",
+    "output": "La comida de hoy estaba deliciosa y me he quedado muy lleno pero quiero decir que si no fuera por el atasco que había en la carretera nacional habríamos llegado mucho antes a casa de tus padres porque el GPS nos ha metido por una ruta secundaria llena de curvas y baches donde apenas cabía el coche y al final hemos tardado casi una hora más de lo previsto originalmente por eso prefiero ir por la vía rápida siempre que sea posible.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Bueno me gustaría pedir cita para el jueves por la mañana.",
+    "output": "Me gustaría pedir cita para el jueves por la mañana.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "vale vamos a empezar con la configuración del servidor apache ya.",
+    "output": "Vamos a empezar con la configuración del servidor apache ya.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "venga pásame el destornillador que tengo que apretar este tornillo de aquí",
+    "output": "Pásame el destornillador que tengo que apretar este tornillo de aquí",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye ¿has visto dónde he dejado las llaves del coche azul?",
+    "output": "¿Has visto dónde he dejado las llaves del coche azul?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "A ver dime qué es lo que necesitas de la compra exactamente.",
+    "output": "Dime qué es lo que necesitas de la compra exactamente.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Pues no creo que lleguemos a tiempo para el inicio del partido.",
+    "output": "No creo que lleguemos a tiempo para el inicio del partido.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "so nos vemos en la puerta del cine a las cinco y cuarto.",
+    "output": "Nos vemos en la puerta del cine a las cinco y cuarto.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "um necesito que revises el informe de gastos de este último trimestre.",
+    "output": "Necesito que revises el informe de gastos de este último trimestre.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno dile a Juan que no se olvide de traer la documentación.",
+    "output": "Dile a Juan que no se olvide de traer la documentación.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Vale, envíale el correo a María con los cambios que hemos pactado hoy.",
+    "output": "Envíale el correo a María con los cambios que hemos pactado hoy.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye acuérdate de que mañana tenemos la revisión del gas a las diez.",
+    "output": "Acuérdate de que mañana tenemos la revisión del gas a las diez.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "venga sube ya al coche que vamos a llegar tarde a la boda.",
+    "output": "Sube ya al coche que vamos a llegar tarde a la boda.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "A ver, pásame el contacto de ese fontanero que me recomendaste ayer.",
+    "output": "Pásame el contacto de ese fontanero que me recomendaste ayer.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Pues yo prefiero ir a cenar al italiano de la esquina.",
+    "output": "Yo prefiero ir a cenar al italiano de la esquina.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "um el médico me ha dicho que tengo que descansar esta semana.",
+    "output": "El médico me ha dicho que tengo que descansar esta semana.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno ponme un café con leche y un cruasán a la plancha.",
+    "output": "Ponme un café con leche y un cruasán a la plancha.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "so vamos a tener que reprogramar la reunión para el lunes que viene.",
+    "output": "Vamos a tener que reprogramar la reunión para el lunes que viene.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye ¿te has enterado de lo que ha pasado en la oficina central?",
+    "output": "¿Te has enterado de lo que ha pasado en la oficina central?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Venga lo mejor será que no compremos nada hasta que bajen los precios.",
+    "output": "Lo mejor será que no compremos nada hasta que bajen los precios.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "a ver llama a tu hermano y pregúntale si viene a comer hoy",
+    "output": "Llama a tu hermano y pregúntale si viene a comer hoy",
+    "category": "leading_filler"
+  },
+  {
+    "input": "pues la verdad es que no tengo muchas ganas de ir al gimnasio",
+    "output": "La verdad es que no tengo muchas ganas de ir al gimnasio",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno cuando termines de picar el código de la base de datos acuérdate de subirlo a la rama de desarrollo para que el equipo de integración pueda testearlo antes de que llegue el fin de semana por si acaso hay algún error crítico.",
+    "output": "Cuando termines de picar el código de la base de datos acuérdate de subirlo a la rama de desarrollo para que el equipo de integración pueda testearlo antes de que llegue el fin de semana por si acaso hay algún error crítico.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "vale abre el documento que te he enviado por enlace y busca la sección donde hablamos de la arquitectura de microservicios para ver si falta algún módulo por definir antes de la presentación con el cliente de mañana por la mañana.",
+    "output": "Abre el documento que te he enviado por enlace y busca la sección donde hablamos de la arquitectura de microservicios para ver si falta algún módulo por definir antes de la presentación con el cliente de mañana por la mañana.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye deberías llamar a la clínica para confirmar que el doctor Martínez va a estar disponible para la cirugía del martes porque me han dicho que a lo mejor tiene un congreso en Valencia y no queremos sorpresas de última hora.",
+    "output": "Deberías llamar a la clínica para confirmar que el doctor Martínez va a estar disponible para la cirugía del martes porque me han dicho que a lo mejor tiene un congreso en Valencia y no queremos sorpresas de última hora.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Venga tráeme la maleta grande que está en el trastero debajo de las cajas de Navidad para empezar a meter toda la ropa de abrigo porque en Londres va a hacer un frío increíble y no quiero que nos falte de nada allí.",
+    "output": "Tráeme la maleta grande que está en el trastero debajo de las cajas de Navidad para empezar a meter toda la ropa de abrigo porque en Londres va a hacer un frío increíble y no quiero que nos falte de nada allí.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "A ver enséñame los planos del jardín para decidir dónde vamos a poner la pérgola y la zona de la barbacoa que quiero que esté lista para el cumpleaños de Sofía el mes que viene si el tiempo nos acompaña claro.",
+    "output": "Enséñame los planos del jardín para decidir dónde vamos a poner la pérgola y la zona de la barbacoa que quiero que esté lista para el cumpleaños de Sofía el mes que viene si el tiempo nos acompaña claro.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "so dile al repartidor que deje el paquete en la portería si yo no estoy.",
+    "output": "Dile al repartidor que deje el paquete en la portería si yo no estoy.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Bueno creo que ya hemos terminado por hoy de revisar todas las facturas.",
+    "output": "Creo que ya hemos terminado por hoy de revisar todas las facturas.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Vale, guarda los cambios en el archivo y cierra el programa de edición.",
+    "output": "Guarda los cambios en el archivo y cierra el programa de edición.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "um el vuelo sale a las siete pero tenemos que estar antes allí.",
+    "output": "El vuelo sale a las siete pero tenemos que estar antes allí.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "pues no me parece mala idea ir a dar un paseo por el retiro",
+    "output": "No me parece mala idea ir a dar un paseo por el retiro",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Venga vamos a comprar los ingredientes para hacer la paella este domingo en casa.",
+    "output": "Vamos a comprar los ingredientes para hacer la paella este domingo en casa.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Oye ¿sabes si han abierto ya la tienda nueva del centro comercial?",
+    "output": "¿Sabes si han abierto ya la tienda nueva del centro comercial?",
+    "category": "leading_filler"
+  },
+  {
+    "input": "bueno avísame cuando llegues a casa para que no me quede preocupado.",
+    "output": "Avísame cuando llegues a casa para que no me quede preocupado.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "Vale, quedamos entonces en la puerta principal del museo a la hora de siempre.",
+    "output": "Quedamos entonces en la puerta principal del museo a la hora de siempre.",
+    "category": "leading_filler"
+  },
+  {
+    "input": "No sé si si me cuadra lo que dice el jefe.",
+    "output": "No sé si me cuadra lo que dice el jefe.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "bueno pues pues entonces nos vemos mañana allí.",
+    "output": "bueno pues entonces nos vemos mañana allí.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "La llave la la tiene mi tía en el pueblo.",
+    "output": "La llave la tiene mi tía en el pueblo.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "oye dile que que se traiga el cargador de Apple.",
+    "output": "oye dile que se traiga el cargador de Apple.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Me gustaría comprar comprar un billete para Sevilla para el viernes.",
+    "output": "Me gustaría comprar un billete para Sevilla para el viernes.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Mira a ver si si está el recibo enganchado en la nevera.",
+    "output": "Mira a ver si está el recibo enganchado en la nevera.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "creo que que no vamos a llegar a tiempo para el cine.",
+    "output": "creo que no vamos a llegar a tiempo para el cine.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Si te parece bien bien lo dejamos para la semana que viene.",
+    "output": "Si te parece bien lo dejamos para la semana que viene.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "o sea o sea no tiene sentido que repitamos el despliegue ahora.",
+    "output": "o sea no tiene sentido que repitamos el despliegue ahora.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Vale vale yo te aviso cuando termine la reunión de ventas.",
+    "output": "Vale yo te aviso cuando termine la reunión de ventas.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Es posible que que el cliente no haya visto el anexo tres.",
+    "output": "Es posible que el cliente no haya visto el anexo tres.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Entonces vamos vamos a la zapatería de la calle Mayor.",
+    "output": "Entonces vamos a la zapatería de la calle Mayor.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "el el problema es que el servidor de Amazon no responde.",
+    "output": "el problema es que el servidor de Amazon no responde.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Dime si si quieres que pase a buscarte con el coche.",
+    "output": "Dime si quieres que pase a buscarte con el coche.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "A ver a ver quién es el valiente que lo arregla.",
+    "output": "A ver quién es el valiente que lo arregla.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "no me gusta nada nada cómo ha quedado la pintura del salón.",
+    "output": "no me gusta nada cómo ha quedado la pintura del salón.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Porque porque no me dijiste que venía también tu hermana.",
+    "output": "Porque no me dijiste que venía también tu hermana.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Mañana mañana tenemos que ir al médico a las diez.",
+    "output": "Mañana tenemos que ir al médico a las diez.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "estoy cansado de de que siempre pase lo mismo con el Wifi.",
+    "output": "estoy cansado de que siempre pase lo mismo con el Wifi.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "¿Sabes si si han abierto ya la panadería nueva?",
+    "output": "¿Sabes si han abierto ya la panadería nueva?",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Ayer ayer estuve hablando con el gestor sobre el IVA.",
+    "output": "Ayer estuve hablando con el gestor sobre el IVA.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "que que me dejes en paz que estoy intentando trabajar.",
+    "output": "que me dejes en paz que estoy intentando trabajar.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Pero pero si ya te lo he dicho mil veces hoy.",
+    "output": "Pero si ya te lo he dicho mil veces hoy.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Venga venga que se nos hace tarde para el partido.",
+    "output": "Venga que se nos hace tarde para el partido.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "no no creo que sea la mejor idea ir ahora mismo.",
+    "output": "no creo que sea la mejor idea ir ahora mismo.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "¿Para para qué quieres comprar otra funda para el móvil?",
+    "output": "¿Para qué quieres comprar otra funda para el móvil?",
+    "category": "word_doubling"
+  },
+  {
+    "input": "En plan en plan no entiendo por qué se ha enfadado tanto.",
+    "output": "En plan no entiendo por qué se ha enfadado tanto.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Bueno bueno ya veremos qué pasa el domingo en las elecciones.",
+    "output": "Bueno ya veremos qué pasa el domingo en las elecciones.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "pásame el el destornillador que está encima de la caja metálica.",
+    "output": "pásame el destornillador que está encima de la caja metálica.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Le dije que que se pasara por la oficina a firmar.",
+    "output": "Le dije que se pasara por la oficina a firmar.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Mira es que es que no tengo tiempo para explicarlo todo ahora porque tengo que ir a recoger a los niños al cole y luego pasar por el Mercadona a comprar cuatro cosas para la cena que no tenemos nada en casa y me estoy agobiando un montón con todo lo que tengo pendiente de entregar en el trabajo mañana por la mañana",
+    "output": "Mira es que no tengo tiempo para explicarlo todo ahora porque tengo que ir a recoger a los niños al cole y luego pasar por el Mercadona a comprar cuatro cosas para la cena que no tenemos nada en casa y me estoy agobiando un montón con todo lo que tengo pendiente de entregar en el trabajo mañana por la mañana",
+    "category": "word_doubling"
+  },
+  {
+    "input": "La verdad es que no entiendo por qué ha decidido cancelar el proyecto de de migración a la nube si ya teníamos todo el presupuesto aprobado y el equipo de desarrollo estaba listo para empezar el lunes que viene con las pruebas de integración en el entorno de pruebas de Madrid.",
+    "output": "La verdad es que no entiendo por qué ha decidido cancelar el proyecto de migración a la nube si ya teníamos todo el presupuesto aprobado y el equipo de desarrollo estaba listo para empezar el lunes que viene con las pruebas de integración en el entorno de pruebas de Madrid.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "si si vas a ir a la farmacia tráeme un ibuprofeno de los grandes de seiscientos porque me duele la cabeza desde que me he levantado esta mañana con este calor que hace y no he podido pegar ojo en toda la noche por culpa del ruido de los vecinos de arriba que estaban de fiesta.",
+    "output": "si vas a ir a la farmacia tráeme un ibuprofeno de los grandes de seiscientos porque me duele la cabeza desde que me he levantado esta mañana con este calor que hace y no he podido pegar ojo en toda la noche por culpa del ruido de los vecinos de arriba que estaban de fiesta.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Escucha escucha que te tengo que contar lo que me ha pasado hoy en la parada del autobús porque ha sido de película resulta que me encuentro a un antiguo compañero de la facultad que no veía desde hace por lo menos diez años y me dice que ahora vive en Nueva York y que trabaja para una empresa de videojuegos muy famosa.",
+    "output": "Escucha que te tengo que contar lo que me ha pasado hoy en la parada del autobús porque ha sido de película resulta que me encuentro a un antiguo compañero de la facultad que no veía desde hace por lo menos diez años y me dice que ahora vive en Nueva York y que trabaja para una empresa de videojuegos muy famosa.",
+    "category": "word_doubling"
+  },
+  {
+    "input": "¿Has visto visto las fotos que ha colgado Marta en Instagram?",
+    "output": "¿Has visto las fotos que ha colgado Marta en Instagram?",
+    "category": "word_doubling"
+  },
+  {
+    "input": "Oye dile a mi madre hemos quedado a las seis mejor a las siete.",
+    "output": "Dile a mi madre hemos quedado a las siete.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "pásame el informe bueno te llamo luego.",
+    "output": "Te llamo luego.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "La reserva del vamos al restaurante de la esquina.",
+    "output": "Vamos al restaurante de la esquina.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "necesito que envíes el adjunto ponme en copia.",
+    "output": "Ponme en copia.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Ayer estuve viendo la tele llamaron a la puerta.",
+    "output": "Llamaron a la puerta.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "He comprado el billete de mañana voy el jueves.",
+    "output": "Voy el jueves.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "el coche de mi hermano se ha roto el motor.",
+    "output": "Se ha roto el motor.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "¿Me puedes traer el martillo coge el destornillador?",
+    "output": "¿Coge el destornillador?",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "quiero comer pero no tengo hambre voy a cenar.",
+    "output": "Voy a cenar.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "La medicina para la tos dame el jarabe mejor.",
+    "output": "Dame el jarabe mejor.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "buscamos un hotel por el centro vamos a dormir fuera.",
+    "output": "Vamos a dormir fuera.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Si vas a la panadería trae dos barras de pan.",
+    "output": "Trae dos barras de pan.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "acabo de tomar pulsar el botón.",
+    "output": "Pulsar el botón.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "O sea la carpeta de sistemas abre el terminal cinco.",
+    "output": "Abre el terminal cinco.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "mañana por la mañana tengo dentista voy a ir el viernes.",
+    "output": "Voy a ir el viernes.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "El vuelo de Iberia Madrid Londres sale a las tres.",
+    "output": "Madrid Londres sale a las tres.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "voy a mandar te lo envío luego.",
+    "output": "Te lo envío luego.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "En plan el proyecto de redes hay que hacer el test de carga.",
+    "output": "Hay que hacer el test de carga.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Coge la llave de la mesa el llavero está en la entrada.",
+    "output": "El llavero está en la entrada.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "los archivos del repositorio haz un push a main directamente.",
+    "output": "Haz un push a main directamente.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Vamos a ir a la playa el sábado nos quedamos en casa.",
+    "output": "Nos quedamos en casa.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "quiero el menú del día ponme un café solo.",
+    "output": "Ponme un café solo.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "A ver la función de JavaScript borra la línea catorce.",
+    "output": "Borra la línea catorce.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "¿Te gusta la falda roja cómprate el vestido azul?",
+    "output": "¿Cómprate el vestido azul?",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "la base de datos de clientes saca un reporte de ventas.",
+    "output": "Saca un reporte de ventas.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Bueno pues el examen de mate ha sido difícil voy a suspender.",
+    "output": "Voy a suspender.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Me gustaría ir a de viaje a Roma buscamos un vuelo a París.",
+    "output": "Buscamos un vuelo a París.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "los muebles del salón hay que pintar la habitación.",
+    "output": "Hay que pintar la habitación.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Tienes que pulsar el F12 abre la consola de depuración.",
+    "output": "Abre la consola de depuración.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "¿Podemos ir al cine este viernes vamos a ver la de Marvel mejor el domingo?",
+    "output": "¿Vamos a ver la de Marvel mejor el domingo?",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Si quieres ir a la montaña pues a ver el nivel de nieve es bajo de todas formas vamos a ir a la sierra de Madrid este fin de semana porque hace mucho tiempo que no salimos y el coche está revisado o sea que no te preocupes por nada llámame mañana a las diez.",
+    "output": "Llámame mañana a las diez.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "la configuración del servidor apache hay que reiniciar el servicio de bases de datos porque me ha dado un error en el log de transacciones y no entiendo muy bien qué ha pasado con el docker compose pero bueno dale a f5 a ver si carga la página principal de una vez.",
+    "output": "Hay que reiniciar el servicio de bases de datos porque me ha dado un error en el log de transacciones y no entiendo muy bien qué ha pasado con el docker compose pero bueno dale a f5 a ver si carga la página principal de una vez.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Oye mira el tema de la hipoteca con el banco santander al final pídeles las condiciones del préstamo personal porque la casa de la playa tiene humedades y no la vamos a comprar todavía prefiero que miremos el piso de la calle alcalá que vimos ayer con la inmobiliaria de mi primo que nos hacía descuento.",
+    "output": "Pídeles las condiciones del préstamo personal porque la casa de la playa tiene humedades y no la vamos a comprar todavía prefiero que miremos el piso de la calle alcalá que vimos ayer con la inmobiliaria de mi primo que nos hacía descuento.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "el paciente de la habitación trescientos cuatro cámbiale el suero de la vía.",
+    "output": "Cámbiale el suero de la vía.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "Para el despliegue del lunes o sea la versión dos punto cero sube primero los estáticos al servidor de producción.",
+    "output": "Sube primero los estáticos al servidor de producción.",
+    "category": "cueless_false_start"
+  },
+  {
+    "input": "ponme siete paquetes de folios o sea no mejor ponme diez.",
+    "output": "ponme diez.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "venga pues cita para el jueves a las cinco no perdón el viernes a la misma hora.",
+    "output": "venga pues cita para el viernes a la misma hora.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "puedes reservar la mesa para cuatro personas no espera que somos seis finalmente.",
+    "output": "puedes reservar la mesa para seis finalmente.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "La reunión será en la sala Picasso no en la sala Dalí?",
+    "output": "La reunión será en la sala Dalí?",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Necesito que envíes el correo a Juan no mejor a Marta que es la jefa.",
+    "output": "Necesito que envíes el correo a Marta que es la jefa.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "queremos el coche azul no perdón el gris metalizado.",
+    "output": "queremos el coche gris metalizado.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Iremos a cenar a las ocho no o sea a las ocho y cuarto para llegar bien.",
+    "output": "Iremos a cenar a las ocho y cuarto para llegar bien.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "El código de error es el cuatrocientos cuatro no espera el quinientos dos.",
+    "output": "El código de error es el quinientos dos.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "en plan la dirección es calle mayor doce no perdón trece.",
+    "output": "en plan la dirección es calle mayor trece.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Me pones un café con leche fría no oye mejor ponlo con leche de avena.",
+    "output": "Me pones un café con leche de avena.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Sube el archivo a la carpeta de descargas no espera a la carpeta de proyectos finales.",
+    "output": "Sube el archivo a la carpeta de proyectos finales.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "El vuelo sale a las diez de la mañana no perdón a las diez de la noche me he liado.",
+    "output": "El vuelo sale a las diez de la noche me he liado.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "llama a Pedro bueno no mejor llama a su secretaria directamente.",
+    "output": "llama a su secretaria directamente.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "La factura es de ochenta euros no o sea noventa con el IVA incluido.",
+    "output": "La factura es de noventa con el IVA incluido.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "A ver ponme la película de acción esa no mejor la de comedia francesa.",
+    "output": "A ver ponme la película de comedia francesa.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "venga vamos al cine el sábado no espera mejor el domingo que tengo libre.",
+    "output": "venga vamos al cine el domingo que tengo libre.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "pásame el martillo no perdón los alicates que están ahí.",
+    "output": "pásame los alicates que están ahí.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "El presupuesto es de mil quinientos euros no hazlo de mil ochocientos.",
+    "output": "El presupuesto es de mil ochocientos.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Pide una pizza familiar no mejor dos medianas que sale más barato.",
+    "output": "Pide dos medianas que sale más barato.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "la cita médica es el lunes no espera el martes a las nueve.",
+    "output": "la cita médica es el martes a las nueve.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Apúntame para la clase de yoga no perdón para la de pilates.",
+    "output": "Apúntame para la clase de pilates.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "El tren llega a la vía tres no mejor dicho a la vía cinco.",
+    "output": "El tren llega a la vía cinco.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Quiero el menú del día no o sea mejor los canelones de la carta.",
+    "output": "Quiero los canelones de la carta.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Abre el documento de word no perdón el pdf.",
+    "output": "Abre el pdf.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "dale a borrar no oye espera dale a guardar primero por si acaso.",
+    "output": "dale a guardar primero por si acaso.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Me gustaría comprar tres entradas no en plan mejor cuatro para llevar a mi madre.",
+    "output": "Me gustaría comprar cuatro para llevar a mi madre.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "El color de las paredes será blanco no perdón beige.",
+    "output": "El color de las paredes será beige.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Reserva el hotel para dos noches no espera mejor para tres noches.",
+    "output": "Reserva el hotel para tres noches.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "puedes bajar a por el pan no oye mejor baja a por fruta.",
+    "output": "puedes bajar a por fruta.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "venga pues entonces me pones el vestido rojo no mejor el negro que es más elegante para la boda de mi prima que es en Valencia y seguro que hace calor pero bueno el negro siempre queda bien.",
+    "output": "venga pues entonces me pones el negro que es más elegante para la boda de mi prima que es en Valencia y seguro que hace calor pero bueno el negro siempre queda bien.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Oye pues mañana quedamos en el retiro no espera mejor en la puerta del sol a las seis porque así nos pilla más cerca a todos para ir luego a tomar algo por el centro vale?",
+    "output": "Oye pues mañana quedamos en la puerta del sol a las seis porque así nos pilla más cerca a todos para ir luego a tomar algo por el centro vale?",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "Mira pues al final vamos a contratar el servicio básico no perdón el servicio premium porque incluye la asistencia técnica veinticuatro horas y además nos regalan el primer mes de mantenimiento que es lo que nos hace falta para el servidor nuevo.",
+    "output": "Mira pues al final vamos a contratar el servicio premium porque incluye la asistencia técnica veinticuatro horas y además nos regalan el primer mes de mantenimiento que es lo que nos hace falta para el servidor nuevo.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "necesito que compres el billete para el tren de las doce no o sea hazlo para el de las dos de la tarde que así me da tiempo a terminar el informe de ventas que tengo que presentar mañana por la mañana sin falta.",
+    "output": "necesito que compres el billete para el de las dos de la tarde que así me da tiempo a terminar el informe de ventas que tengo que presentar mañana por la mañana sin falta.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "A ver busca la calle Goya no perdón busca la calle Serrano que es donde está la tienda de electrónica que me recomendó mi hermano el otro día cuando estuvimos cenando en aquel sitio tan caro.",
+    "output": "A ver busca la calle Serrano que es donde está la tienda de electrónica que me recomendó mi hermano el otro día cuando estuvimos cenando en aquel sitio tan caro.",
+    "category": "retraction_numeric"
+  },
+  {
+    "input": "oye pues mira llama a mi madre y dile que no que no llego a tiempo que si puede ella recoger el paquete de Amazon que llega hoy entre las cinco y las siete porque mira es que me han pasado una reunión de última hora y no voy a poder salir a mi hora así que por favor que me haga el favor ella.",
+    "output": "Llama a mi madre y dile que no llego a tiempo, que si puede ella recoger el paquete de Amazon que llega hoy entre las cinco y las siete porque me han pasado una reunión de última hora y no voy a poder salir a mi hora.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "bueno eh a ver el tema de la suscripción mensual del gimnasio es que me han cobrado dos veces el mes de octubre y no sé qué ha pasado porque solo debería haber un cargo en mi tarjeta así que por favor revisa el sistema y dime si hay algún error o si tengo que ir allí para que me devuelvan el dinero.",
+    "output": "El tema de la suscripción mensual del gimnasio es que me han cobrado dos veces el mes de octubre y no sé qué ha pasado porque solo debería haber un cargo en mi tarjeta, así que por favor revisa el sistema y dime si hay algún error.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "mira el billete de tren para el viernes que viene a Sevilla es que no encuentro el mail de confirmación de Renfe y no sé a qué hora salía el tren si era a las diez o a las diez y cuarto así que búscame por favor el localizador en la bandeja de entrada y envíamelo por WhatsApp cuando puedas enviármelo que lo necesito.",
+    "output": "El billete de tren para el viernes que viene a Sevilla es que no encuentro el mail de confirmación de Renfe y no sé a qué hora salía el tren, así que búscame el localizador en la bandeja de entrada y envíamelo por WhatsApp.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "vale oye mándale un correo a Juan y dile que el presupuesto de la reforma del baño no nos encaja no en plan que es muy caro ahora mismo y que si puede ajustarlo un poco o quitar la parte de los azulejos de lujo para que baje el precio total que es que se nos va de las manos totalmente.",
+    "output": "Mándale un correo a Juan y dile que el presupuesto de la reforma del baño no nos encaja, que es muy caro ahora mismo y que si puede ajustarlo un poco o quitar la parte de los azulejos de lujo para que baje el precio total.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "creo que me voy a pedir cita pal médico el jueves porque llevo tres días con un dolor de espalda que no veas y a ver si me receta algo fuerte o me manda al fisioterapeuta porque así no puedo trabajar sentado tantas horas delante del ordenador que es que me está matando la zona lumbar cada vez que me muevo un poco.",
+    "output": "Me voy a pedir cita pal médico el jueves porque llevo tres días con un dolor de espalda y a ver si me receta algo fuerte o me manda al fisioterapeuta porque así no puedo trabajar sentado tantas horas delante del ordenador.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye dile a Laura que si quiere venir a cenar el sábado a casa que vamos a hacer una barbacoa en el jardín y que traiga ella el postre o el vino o lo que quiera pero que nos confirme hoy no o sea antes de que vayamos a comprar la carne para saber cuántos somos exactamente que si no luego sobra de todo.",
+    "output": "Dile a Laura que si quiere venir a cenar el sábado a casa que vamos a hacer una barbacoa en el jardín y que traiga el postre o el vino, pero que nos confirme antes de que vayamos a comprar la carne para saber cuántos somos.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "bueno a ver para el proyecto de la web de la clínica dental necesito que me mandes todas las fotos de las salas y del equipo para subirlas a la galería y oye no te olvides de pasarme también los textos de los servicios personalizados que me dijiste que estarían listos ayer por la tarde para poder terminar el apartado de tratamientos.",
+    "output": "Para el proyecto de la web de la clínica dental necesito que me mandes todas las fotos de las salas y del equipo para subirlas a la galería y no te olvides de pasarme también los textos de los servicios personalizados para poder terminar el apartado de tratamientos.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "puedes mirar en la nevera a ver si queda leche o si tengo que comprar más cuando vuelva del trabajo es que juraría que ayer quedaba un cartón pero no estoy seguro y si no hay nada dímelo para pasar por el súper antes de que cierren que si no mañana por la mañana no tengo nada para el café del desayuno.",
+    "output": "Puedes mirar en la nevera a ver si queda leche o si tengo que comprar más cuando vuelva del trabajo, dímelo para pasar por el súper antes de que cierren que si no mañana por la mañana no tengo nada para el café.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "venga dile al jefe que no voy a poder ir a la cena de empresa de esta noche porque mi hijo se ha puesto malito con fiebre y me tengo que quedar con él en casa que es que mi mujer trabaja y no hay nadie más que pueda cuidarlo así que pídeme disculpas de mi parte y ya me cuentas mañana qué tal ha ido todo.",
+    "output": "Dile al jefe que no voy a poder ir a la cena de empresa de esta noche porque mi hijo se ha puesto malito con fiebre y me tengo que quedar con él en casa, así que pídeme disculpas de mi parte y ya me cuentas mañana qué tal ha ido todo.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "a ver mira la reserva del hotel en Londres para el viaje de agosto es que resulta que no incluye el desayuno y yo pensaba que sí que lo habíamos contratado así que mira a ver si lo puedes añadir ahora o si sale mejor pagarlo allí directamente cuando lleguemos porque es que si no va a ser un lío buscar sitio fuera cada mañana.",
+    "output": "La reserva del hotel en Londres para el viaje de agosto resulta que no incluye el desayuno y yo pensaba que sí, así que mira a ver si lo puedes añadir ahora o si sale mejor pagarlo allí directamente cuando lleguemos.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "quería preguntarte si sabes cómo va lo de la mudanza de la oficina nueva o sea si nos dan las llaves esta semana o tenemos que esperar al lunes que viene porque es que tengo que organizar a los de las cajas y a los del transporte y no quiero que nos pillen el toro con los plazos de entrega que tenemos de los clientes.",
+    "output": "Quería preguntarte si sabes cómo va lo de la mudanza de la oficina nueva, si nos dan las llaves esta semana o tenemos que esperar al lunes que viene porque tengo que organizar a los de las cajas y a los del transporte.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye a ver si puedes pasar por la farmacia y comprarme el jarabe para la tos que me mandó el doctor el otro día porque se me ha acabado el bote y sigo tosiendo un montón por las noches en plan que no me deja ni dormir y quiero ver si con una dosis más se me quita ya de una vez este catarro tan feo.",
+    "output": "A ver si puedes pasar por la farmacia y comprarme el jarabe para la tos que me mandó el doctor el otro día porque se me ha acabado el bote y sigo tosiendo un montón por las noches, quiero ver si con una dosis más se me quita este catarro.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "sabes si han arreglado ya el ascensor del portal porque ayer tuve que subir las bolsas de la compra por las escaleras hasta el quinto y terminé reventado no o sea es que decían que venían por la mañana pero yo no vi a ningún técnico trabajando allí y me da miedo que siga roto todo el fin de semana sin que nadie haga nada.",
+    "output": "Sabes si han arreglado ya el ascensor del portal porque ayer tuve que subir las bolsas de la compra por las escaleras hasta el quinto y terminé reventado; decían que venían por la mañana pero yo no vi a ningún técnico.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye mira a ver si puedes llamarme tú luego que ahora estoy conduciendo y no puedo hablar mucho pero es que el tema de la factura del gas no me cuadra nada porque ha venido el triple que el mes pasado y no hemos puesto la calefacción apenas así que quiero reclamar a la compañía antes de que pasen el recibo por el banco.",
+    "output": "Mira a ver si puedes llamarme tú luego que ahora estoy conduciendo, el tema de la factura del gas no me cuadra nada porque ha venido el triple que el mes pasado y quiero reclamar a la compañía antes de que pasen el recibo.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "escucha que me he dejado las llaves de casa puestas por dentro y no puedo entrar así que llama por favor al cerrajero de urgencia que está aquí en la calle de abajo en plan para que venga lo antes posible porque estoy aquí esperando en el rellano con el perro y hace un frío que no veas y no sé cuánto tiempo voy a aguantar.",
+    "output": "Me he dejado las llaves de casa puestas por dentro y no puedo entrar así que llama al cerrajero de urgencia para que venga lo antes posible porque estoy esperando en el rellano con el perro y hace frío.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye a ver si podemos quedar para tomar algo esta tarde y así me cuentas qué tal te fue en la entrevista de trabajo de ayer que me quedé con la intriga de si te habían cogido o no para el puesto de diseñadora gráfica que oye que me haría mucha ilusión que te lo dieran a ti porque sé que te lo has currado mucho.",
+    "output": "A ver si podemos quedar para tomar algo esta tarde y así me cuentas qué tal te fue en la entrevista de trabajo de ayer para el puesto de diseñadora gráfica, que me haría mucha ilusión que te lo dieran a ti.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "vale pues nada dile a Ricardo que aceptamos el presupuesto inicial para el cambio de las ventanas de la terraza pero que por favor empiece cuanto antes mejor para que no nos pille el invierno con todo abierto no o sea que si puede ser el lunes que viene pues perfecto porque nos va bien a todos que esté terminado antes de las lluvias.",
+    "output": "Dile a Ricardo que aceptamos el presupuesto inicial para el cambio de las ventanas de la terraza pero que empiece cuanto antes mejor para que no nos pille el invierno, si puede ser el lunes que viene pues perfecto.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "mira el coche hace un ruido muy raro cuando freno al llegar a los semáforos y me da un poco de miedo que sea algo de las pastillas o de los discos de freno así que llévalo mañana al taller de mi primo si puedes y que le echen un vistazo rápido a ver si es algo grave o simplemente que hay que cambiar alguna pieza de desgaste.",
+    "output": "El coche hace un ruido muy raro cuando freno y me da miedo que sea algo de las pastillas o de los discos de freno, así que llévalo mañana al taller de mi primo y que le echen un vistazo.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "bueno oye que al final no voy a poder ir al cine el viernes porque me ha surgido un viaje de negocios a Barcelona y tengo que coger el avión el viernes por la tarde así que si quieres podemos ir el domingo cuando vuelva o si no pues ya quedamos para la semana que viene con calma y vemos la película que tú quieras.",
+    "output": "Al final no voy a poder ir al cine el viernes porque me ha surgido un viaje de negocios a Barcelona y tengo que coger el avión el viernes por la tarde, así que si quieres podemos ir el domingo cuando vuelva.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "puedes preguntarle a tu hermana si todavía tiene aquel libro de recetas de cocina italiana que me prestó el año pasado es que quiero hacer una lasaña este fin de semana y me acuerdo que la receta que venía allí era espectacular no en plan que le salía a todo el mundo bien a la primera y quería volver a intentar hacerla yo en casa.",
+    "output": "Puedes preguntarle a tu hermana si todavía tiene aquel libro de recetas de cocina italiana que me prestó el año pasado, quiero hacer una lasaña este fin de semana y la receta que venía allí era espectacular.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "bueno mira que he pensado que mejor vamos a cancelar la reserva del restaurante para el sábado porque me he enterado de que va a llover y como es una terraza pues no vamos a estar cómodos así que mejor pedimos algo de comida japonesa a casa y vemos una peli tranquilamente en el sofá con la manta que se está mejor.",
+    "output": "He pensado que mejor vamos a cancelar la reserva del restaurante para el sábado porque va a llover y como es una terraza no vamos a estar cómodos, así que mejor pedimos algo de comida japonesa a casa.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "venga a ver si me puedes pasar el contacto del jardinero ese que me dijiste el otro día que era muy barato y trabajaba muy bien porque tengo el jardín que parece una selva de lo mucho que han crecido las malas hierbas con estas lluvias de primavera y necesito que alguien le pegue un buen repaso antes de que llegue el calor.",
+    "output": "A ver si me puedes pasar el contacto del jardinero ese que me dijiste que era muy barato y trabajaba muy bien porque tengo el jardín que parece una selva y necesito que alguien le pegue un buen repaso.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye dile a Pablo que ya tengo los informes listos sobre la mesa de su despacho y que los revise en cuanto pueda porque hay algunas cifras que no me cuadran con lo que me pasó contabilidad ayer por la tarde y quiero estar seguro de que los datos son correctos antes de enviárselos al director general para la reunión del lunes.",
+    "output": "Dile a Pablo que ya tengo los informes listos sobre la mesa de su despacho y que los revise en cuanto pueda porque hay algunas cifras que no me cuadran y quiero estar seguro de que los datos son correctos.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "perdona pero es que me he quedado sin batería en el móvil y no he podido llamarte antes para decirte que llego tarde a la cena porque hay un atasco increíble en la M-30 por un accidente o sea que no me esperéis para empezar a cenar que igual tardo todavía otra media hora más en conseguir salir de aquí.",
+    "output": "Perdona, me he quedado sin batería en el móvil y no he podido llamarte antes para decirte que llego tarde a la cena porque hay un atasco increíble en la M-30, no me esperéis para empezar a cenar.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "oye te quería pedir un favor y es que si puedes recoger tú a los niños del colegio hoy porque tengo que ir a la seguridad social a arreglar unos papeles de la baja y no sé cuánto tiempo me van a tener allí esperando en la cola que ya sabes cómo va esto y no quiero que los pobres se queden esperando.",
+    "output": "Te quería pedir un favor y es que si puedes recoger tú a los niños del colegio hoy porque tengo que ir a la seguridad social a arreglar unos papeles y no sé cuánto tiempo me van a tener allí esperando.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "venga pues dile a Luis que me traiga las herramientas que le presté el mes pasado cuando pueda porque necesito arreglar el grifo de la cocina que gotea un montón y me está poniendo el suelo perdido de agua o sea que si puede dejármelas en la puerta de casa mañana por la mañana me haría un favor enorme porque las necesito ya.",
+    "output": "Dile a Luis que me traiga las herramientas que le presté el mes pasado porque necesito arreglar el grifo de la cocina que gotea un montón, si puede dejármelas en la puerta de casa mañana por la mañana me haría un favor.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "a ver mira si puedes comprar pan y algo para cenar que yo salgo tarde de la oficina hoy porque tenemos un cierre de mes muy intenso y no me va a dar tiempo a pasar por el supermercado antes de que cierren o sea que encárgate tú de eso y yo ya me encargo de hacer la cena cuando llegue a casa.",
+    "output": "Mira si puedes comprar pan y algo para cenar que yo salgo tarde de la oficina hoy porque tenemos un cierre de mes muy intenso y no me va a dar tiempo a pasar por el supermercado antes de que cierren.",
+    "category": "long_rambling"
+  },
+  {
+    "input": "vale entonces nos vemos en la puerta del metro a las siete.",
+    "output": "vale entonces nos vemos en la puerta del metro a las siete.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has podido revisar el documento que te envié ayer por la tarde sobre la nueva campaña?",
+    "output": "¿Has podido revisar el documento que te envié ayer por la tarde sobre la nueva campaña?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "oye acuérdate de traer el cargador del portátil que se me ha quedado en tu casa.",
+    "output": "oye acuérdate de traer el cargador del portátil que se me ha quedado en tu casa.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dile a tu madre que al final no vamos a poder ir a comer el domingo porque nos han surgido unos problemas de última hora con la caldera.",
+    "output": "Dile a tu madre que al final no vamos a poder ir a comer el domingo porque nos han surgido unos problemas de última hora con la caldera.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana tengo cita con el dentista a las diez y media así que llegaré un poco más tarde a la oficina.",
+    "output": "mañana tengo cita con el dentista a las diez y media así que llegaré un poco más tarde a la oficina.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "La verdad es que no entiendo muy bien por qué han decidido cambiar todo el sistema de gestión de nóminas ahora que ya estábamos acostumbrados al anterior.",
+    "output": "La verdad es que no entiendo muy bien por qué han decidido cambiar todo el sistema de gestión de nóminas ahora que ya estábamos acostumbrados al anterior.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "necesito que compres leche y pan de molde si vas al súper.",
+    "output": "necesito que compres leche y pan de molde si vas al súper.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Recuerda que el código de acceso para entrar al portal es el cuatro cinco seis ocho pero tienes que pulsar la campana después de marcar los números.",
+    "output": "Recuerda que el código de acceso para entrar al portal es el cuatro cinco seis ocho pero tienes que pulsar la campana después de marcar los números.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "venga nos vemos luego en el gimnasio.",
+    "output": "venga nos vemos luego en el gimnasio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Quieres que pida una pizza para cenar o prefieres que cocine algo rápido?",
+    "output": "¿Quieres que pida una pizza para cenar o prefieres que cocine algo rápido?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "me gustaría saber si todavía queda stock del modelo azul en la talla mediana.",
+    "output": "me gustaría saber si todavía queda stock del modelo azul en la talla mediana.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "A ver si podemos quedar esta semana para tomar un café y me cuentas qué tal te va en el nuevo departamento.",
+    "output": "A ver si podemos quedar esta semana para tomar un café y me cuentas qué tal te va en el nuevo departamento.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pásame el contacto del electricista que vino a tu casa el mes pasado.",
+    "output": "pásame el contacto del electricista que vino a tu casa el mes pasado.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me he dejado las llaves puestas en la cerradura por fuera.",
+    "output": "creo que me he dejado las llaves puestas en la cerradura por fuera.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Espero que no se te haya olvidado que hoy es el cumpleaños de mi hermano y hemos quedado todos en el restaurante de la esquina.",
+    "output": "Espero que no se te haya olvidado que hoy es el cumpleaños de mi hermano y hemos quedado todos en el restaurante de la esquina.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podrías enviarme el enlace de la videollamada por correo electrónico por favor?",
+    "output": "¿Podrías enviarme el enlace de la videollamada por correo electrónico por favor?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "tienes que pulsar el botón rojo durante tres segundos para que se reinicie el dispositivo.",
+    "output": "tienes que pulsar el botón rojo durante tres segundos para que se reinicie el dispositivo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Mañana va a llover todo el día según la aplicación del tiempo así que mejor nos quedamos en casa viendo una película.",
+    "output": "Mañana va a llover todo el día según la aplicación del tiempo así que mejor nos quedamos en casa viendo una película.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "bueno ya me dirás qué te ha parecido el libro cuando lo termines.",
+    "output": "bueno ya me dirás qué te ha parecido el libro cuando lo termines.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Si vas al centro comercial aprovecha para mirar si han rebajado las zapatillas que me gustaron.",
+    "output": "Si vas al centro comercial aprovecha para mirar si han rebajado las zapatillas que me gustaron.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "tengo un hambre que me muero ahora mismo.",
+    "output": "tengo un hambre que me muero ahora mismo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Sabes si han publicado ya las notas del examen de conducir?",
+    "output": "¿Sabes si han publicado ya las notas del examen de conducir?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "en plan me dijo que no venía pero luego apareció por sorpresa con un ramo de flores.",
+    "output": "en plan me dijo que no venía pero luego apareció por sorpresa con un ramo de flores.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "O sea que al final la reunión se pospone hasta el martes que viene a la misma hora de siempre.",
+    "output": "O sea que al final la reunión se pospone hasta el martes que viene a la misma hora de siempre.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me mudo de piso el mes que viene porque el casero me ha subido el alquiler una barbaridad y ya no me sale a cuenta quedarme en este barrio tan céntrico.",
+    "output": "Me mudo de piso el mes que viene porque el casero me ha subido el alquiler una barbaridad y ya no me sale a cuenta quedarme en este barrio tan céntrico.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "llama a la clínica para confirmar que el resultado de la analítica ya está disponible.",
+    "output": "llama a la clínica para confirmar que el resultado de la analítica ya está disponible.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te apetece ir al cine este fin de semana a ver la nueva de Tarantino?",
+    "output": "¿Te apetece ir al cine este fin de semana a ver la nueva de Tarantino?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "estoy llegando tarde porque hay un atasco monumental en la m-30 por un accidente.",
+    "output": "estoy llegando tarde porque hay un atasco monumental en la m-30 por un accidente.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dile a Juan que me traiga los informes de ventas del último trimestre antes de que acabe el día.",
+    "output": "Dile a Juan que me traiga los informes de ventas del último trimestre antes de que acabe el día.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "no me puedo creer que se haya vuelto a romper la lavadora con lo poco que tiene.",
+    "output": "no me puedo creer que se haya vuelto a romper la lavadora con lo poco que tiene.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "A ver si te acuerdas de sacar la basura antes de salir de casa.",
+    "output": "A ver si te acuerdas de sacar la basura antes de salir de casa.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿A qué hora sale el tren para Valencia el viernes por la tarde?",
+    "output": "¿A qué hora sale el tren para Valencia el viernes por la tarde?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues resulta que al final no vamos a ir a la playa porque dice mi hermana que prefiere ir a la montaña.",
+    "output": "pues resulta que al final no vamos a ir a la playa porque dice mi hermana que prefiere ir a la montaña.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me encanta cómo te ha quedado el salón con los cuadros nuevos.",
+    "output": "Me encanta cómo te ha quedado el salón con los cuadros nuevos.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana por la mañana voy a ir a correr un rato al parque antes de empezar a trabajar.",
+    "output": "mañana por la mañana voy a ir a correr un rato al parque antes de empezar a trabajar.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Es fundamental que revises los términos del contrato antes de firmar nada porque hay un par de cláusulas que no me acaban de convencer del todo sobre todo la parte de la rescisión anticipada.",
+    "output": "Es fundamental que revises los términos del contrato antes de firmar nada porque hay un par de cláusulas que no me acaban de convencer del todo sobre todo la parte de la rescisión anticipada.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me puedes pasar el teléfono de la pizzería esa que nos gustó tanto?",
+    "output": "¿Me puedes pasar el teléfono de la pizzería esa que nos gustó tanto?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "necesito cambiar los billetes de avión porque me he equivocado de fecha.",
+    "output": "necesito cambiar los billetes de avión porque me he equivocado de fecha.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "La próxima vez que vengas trae la chaqueta de cuero que te presté el invierno pasado.",
+    "output": "La próxima vez que vengas trae la chaqueta de cuero que te presté el invierno pasado.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me voy a apuntar a clases de cocina japonesa este otoño.",
+    "output": "creo que me voy a apuntar a clases de cocina japonesa este otoño.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dime qué te parece si compramos el regalo entre todos los del grupo para que nos salga más barato.",
+    "output": "Dime qué te parece si compramos el regalo entre todos los del grupo para que nos salga más barato.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "o sea que no vas a venir a la fiesta de inauguración.",
+    "output": "o sea que no vas a venir a la fiesta de inauguración.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Tienes el cargador del iphone por ahí disponible?",
+    "output": "¿Tienes el cargador del iphone por ahí disponible?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "venga que perdemos el autobús como no salgamos ya de aquí.",
+    "output": "venga que perdemos el autobús como no salgamos ya de aquí.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Ayer estuve viendo muebles para el dormitorio y me parece que todo está carísimo comparado con el año pasado.",
+    "output": "Ayer estuve viendo muebles para el dormitorio y me parece que todo está carísimo comparado con el año pasado.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "si necesitas cualquier cosa me das un toque y bajo en un momento.",
+    "output": "si necesitas cualquier cosa me das un toque y bajo en un momento.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Parece que el servidor se ha caído otra vez y nadie sabe cuándo va a volver a funcionar correctamente.",
+    "output": "Parece que el servidor se ha caído otra vez y nadie sabe cuándo va a volver a funcionar correctamente.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana tengo que presentar el proyecto delante de todos los jefes.",
+    "output": "mañana tengo que presentar el proyecto delante de todos los jefes.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has visto mis gafas de sol por alguna parte de la casa?",
+    "output": "¿Has visto mis gafas de sol por alguna parte de la casa?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "bueno pues entonces quedamos así y ya hablamos mañana por la mañana.",
+    "output": "bueno pues entonces quedamos así y ya hablamos mañana por la mañana.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "estoy esperando a que me den el alta en el hospital para poder volver a casa de una vez.",
+    "output": "estoy esperando a que me den el alta en el hospital para poder volver a casa de una vez.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me gustaría reservar una mesa para cuatro personas el sábado a las nueve de la noche a nombre de García.",
+    "output": "Me gustaría reservar una mesa para cuatro personas el sábado a las nueve de la noche a nombre de García.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "oye que se te ha olvidado cerrar el grifo del patio.",
+    "output": "oye que se te ha olvidado cerrar el grifo del patio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "No te imaginas la cantidad de gente que había hoy en el centro comercial parecía que estaban regalando las cosas.",
+    "output": "No te imaginas la cantidad de gente que había hoy en el centro comercial parecía que estaban regalando las cosas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "tengo que ir a la ferretería a comprar unas bombillas de repuesto.",
+    "output": "tengo que ir a la ferretería a comprar unas bombillas de repuesto.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te acuerdas de aquel restaurante donde cenamos el año pasado por tu aniversario que tenía una terraza preciosa?",
+    "output": "¿Te acuerdas de aquel restaurante donde cenamos el año pasado por tu aniversario que tenía una terraza preciosa?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "a ver si me mandas las fotos del viaje de una vez que tengo ganas de verlas.",
+    "output": "a ver si me mandas las fotos del viaje de una vez que tengo ganas de verlas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "La configuración del cortafuegos está bloqueando todas las peticiones entrantes desde el puerto ochenta y ocho y por eso no podemos acceder a la aplicación externa.",
+    "output": "La configuración del cortafuegos está bloqueando todas las peticiones entrantes desde el puerto ochenta y ocho y por eso no podemos acceder a la aplicación externa.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "me parece que me voy a quedar un rato más en la oficina para terminar esto.",
+    "output": "me parece que me voy a quedar un rato más en la oficina para terminar esto.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Quieres que te traiga algo de la farmacia cuando vuelva del trabajo?",
+    "output": "¿Quieres que te traiga algo de la farmacia cuando vuelva del trabajo?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues dile que si no le gusta el plan que se busque otro porque yo ya he reservado las entradas.",
+    "output": "pues dile que si no le gusta el plan que se busque otro porque yo ya he reservado las entradas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "El vuelo ha salido con dos horas de retraso por culpa de la niebla en el aeropuerto de Barajas.",
+    "output": "El vuelo ha salido con dos horas de retraso por culpa de la niebla en el aeropuerto de Barajas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana voy a intentar levantarme antes para ir al gimnasio.",
+    "output": "mañana voy a intentar levantarme antes para ir al gimnasio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Sabes si la panadería de la esquina abre los domingos por la tarde?",
+    "output": "¿Sabes si la panadería de la esquina abre los domingos por la tarde?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "si me necesitas estaré en el despacho de arriba hasta las seis.",
+    "output": "si me necesitas estaré en el despacho de arriba hasta las seis.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Estaba pensando que podíamos reformar la cocina el año que viene si conseguimos ahorrar un poco más de dinero este invierno.",
+    "output": "Estaba pensando que podíamos reformar la cocina el año que viene si conseguimos ahorrar un poco más de dinero este invierno.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "venga que ya casi estamos llegando a la cima.",
+    "output": "venga que ya casi estamos llegando a la cima.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "No entiendo por qué no me has avisado antes de que la cena era formal.",
+    "output": "No entiendo por qué no me has avisado antes de que la cena era formal.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pásame la sal por favor que esto está un poco soso.",
+    "output": "pásame la sal por favor que esto está un poco soso.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has llamado ya a los de la mudanza para pedirles presupuesto?",
+    "output": "¿Has llamado ya a los de la mudanza para pedirles presupuesto?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que el coche necesita una revisión urgente porque hace un ruido muy raro.",
+    "output": "creo que el coche necesita una revisión urgente porque hace un ruido muy raro.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "La mayoría de los usuarios se han quejado de que la interfaz nueva es mucho más complicada de usar que la anterior y no encuentran las opciones básicas.",
+    "output": "La mayoría de los usuarios se han quejado de que la interfaz nueva es mucho más complicada de usar que la anterior y no encuentran las opciones básicas.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "bueno pues al final me voy a comprar el coche rojo.",
+    "output": "bueno pues al final me voy a comprar el coche rojo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me dejas tu ordenador un momento para mirar una cosa rápida?",
+    "output": "¿Me dejas tu ordenador un momento para mirar una cosa rápida?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana por la tarde voy a ir a ver a mi abuela al pueblo.",
+    "output": "mañana por la tarde voy a ir a ver a mi abuela al pueblo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dile al jefe que hoy no voy a poder ir porque tengo mucha fiebre.",
+    "output": "Dile al jefe que hoy no voy a poder ir porque tengo mucha fiebre.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "necesito que me digas qué quieres cenar antes de que vaya a la compra.",
+    "output": "necesito que me digas qué quieres cenar antes de que vaya a la compra.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Resulta que han cancelado el concierto a última hora por problemas técnicos con el sonido.",
+    "output": "Resulta que han cancelado el concierto a última hora por problemas técnicos con el sonido.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Te has fijado en lo mucho que ha crecido el hijo de Marta?",
+    "output": "¿Te has fijado en lo mucho que ha crecido el hijo de Marta?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "oye coge el teléfono que te estoy llamando hace media hora.",
+    "output": "oye coge el teléfono que te estoy llamando hace media hora.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me gustaría saber si tienen disponibilidad para una habitación doble la semana que viene.",
+    "output": "Me gustaría saber si tienen disponibilidad para una habitación doble la semana que viene.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "estoy convencido de que vamos a ganar el partido de este domingo.",
+    "output": "estoy convencido de que vamos a ganar el partido de este domingo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "No sé si comprarme el último modelo de tablet o esperar a que saquen la nueva versión en primavera porque dicen que va a tener una pantalla mucho mejor y más batería.",
+    "output": "No sé si comprarme el último modelo de tablet o esperar a que saquen la nueva versión en primavera porque dicen que va a tener una pantalla mucho mejor y más batería.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Podrías bajar la música un poco que estoy intentando concentrarme?",
+    "output": "¿Podrías bajar la música un poco que estoy intentando concentrarme?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues nada al final nos quedamos sin entradas para el festival.",
+    "output": "pues nada al final nos quedamos sin entradas para el festival.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Mañana tengo que ir a la seguridad social a renovar la tarjeta sanitaria.",
+    "output": "Mañana tengo que ir a la seguridad social a renovar la tarjeta sanitaria.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "tienes que echarle un poco más de aceite a la sartén para que no se pegue.",
+    "output": "tienes que echarle un poco más de aceite a la sartén para que no se pegue.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "A ver si esta vez me haces caso y no dejas la ropa tirada por el suelo.",
+    "output": "A ver si esta vez me haces caso y no dejas la ropa tirada por el suelo.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿A qué hora empieza la película que queremos ir a ver?",
+    "output": "¿A qué hora empieza la película que queremos ir a ver?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me he pasado con el picante en los tacos.",
+    "output": "creo que me he pasado con el picante en los tacos.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "El problema es que si no actualizamos el software ahora vamos a tener agujeros de seguridad bastante graves en toda la infraestructura de la empresa antes de que acabe el mes.",
+    "output": "El problema es que si no actualizamos el software ahora vamos a tener agujeros de seguridad bastante graves en toda la infraestructura de la empresa antes de que acabe el mes.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana es el último día para entregar el trabajo de historia.",
+    "output": "mañana es el último día para entregar el trabajo de historia.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Quieres que te acompañe a la parada del autobús?",
+    "output": "¿Quieres que te acompañe a la parada del autobús?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "venga pues nos vemos el lunes en la oficina.",
+    "output": "venga pues nos vemos el lunes en la oficina.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Me ha dicho el médico que tengo que comer más verdura y hacer más ejercicio.",
+    "output": "Me ha dicho el médico que tengo que comer más verdura y hacer más ejercicio.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "o sea que al final te vas a vivir a Londres el año que viene.",
+    "output": "o sea que al final te vas a vivir a Londres el año que viene.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me puedes traer un vaso de agua por favor?",
+    "output": "¿Me puedes traer un vaso de agua por favor?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "tengo unas ganas locas de que lleguen las vacaciones de verano.",
+    "output": "tengo unas ganas locas de que lleguen las vacaciones de verano.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Ayer estuve hablando con tu hermano y me dijo que está muy contento con su nuevo trabajo de programador.",
+    "output": "Ayer estuve hablando con tu hermano y me dijo que está muy contento con su nuevo trabajo de programador.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "pues yo creo que deberías comprarte el vestido azul porque te queda mucho mejor.",
+    "output": "pues yo creo que deberías comprarte el vestido azul porque te queda mucho mejor.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Has hablado ya con el seguro para ver si cubren el cristal roto?",
+    "output": "¿Has hablado ya con el seguro para ver si cubren el cristal roto?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana voy a ir al mercado a comprar pescado fresco.",
+    "output": "mañana voy a ir al mercado a comprar pescado fresco.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Si te apetece podemos ir a dar un paseo por el retiro esta tarde cuando baje un poco el sol.",
+    "output": "Si te apetece podemos ir a dar un paseo por el retiro esta tarde cuando baje un poco el sol.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "creo que me voy a echar una siesta de media hora.",
+    "output": "creo que me voy a echar una siesta de media hora.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Resulta que no hay billetes para el tren directo así que tendremos que hacer transbordo en Córdoba.",
+    "output": "Resulta que no hay billetes para el tren directo así que tendremos que hacer transbordo en Córdoba.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "¿Me pasas el mando de la tele?",
+    "output": "¿Me pasas el mando de la tele?",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "mañana te llamo sin falta y quedamos para comer.",
+    "output": "mañana te llamo sin falta y quedamos para comer.",
+    "category": "passthrough_clean"
+  },
+  {
+    "input": "Dile que el sofá nuevo no vale lo que pagamos el mes pasado.",
+    "output": "Dile que el sofá nuevo no vale lo que pagamos el mes pasado.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "oye escúchame bien cuando llegues a la esquina de la calle Mayor.",
+    "output": "oye escúchame bien cuando llegues a la esquina de la calle Mayor.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La enfermera dijo que el paciente se encuentra muy bueno hoy después de la operación.",
+    "output": "La enfermera dijo que el paciente se encuentra muy bueno hoy después de la operación.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mañana tengo que ir al médico a las diez y luego pasaré por la oficina para dejar los papeles del contrato nuevo que firmamos ayer por la tarde.",
+    "output": "mañana tengo que ir al médico a las diez y luego pasaré por la oficina para dejar los papeles del contrato nuevo que firmamos ayer por la tarde.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El nivel del agua en el pozo artesano se mantiene bien alto.",
+    "output": "El nivel del agua en el pozo artesano se mantiene bien alto.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mira ese cuadro que han colgado en el pasillo central arriba a la derecha.",
+    "output": "mira ese cuadro que han colgado en el pasillo central arriba a la derecha.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera un momento antes de cruzar porque viene un coche a mucha velocidad.",
+    "output": "Espera un momento antes de cruzar porque viene un coche a mucha velocidad.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Si decides comprar el modelo de color azul en vez del rojo en realidad estarás ahorrando casi cincuenta euros en la factura final de la tienda.",
+    "output": "Si decides comprar el modelo de color azul en vez del rojo en realidad estarás ahorrando casi cincuenta euros en la factura final de la tienda.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "lo que pasa es que el equipo no funciona bien cuando hace tanto calor en el servidor.",
+    "output": "lo que pasa es que el equipo no funciona bien cuando hace tanto calor en el servidor.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Pásame la sal que este filete no tiene sabor a nada.",
+    "output": "Pásame la sal que este filete no tiene sabor a nada.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "estas zapatillas son de una marca que no vale el precio que marcan en la etiqueta.",
+    "output": "estas zapatillas son de una marca que no vale el precio que marcan en la etiqueta.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye a qué hora habías dicho que venían tus primos a cenar a casa.",
+    "output": "Oye a qué hora habías dicho que venían tus primos a cenar a casa.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El resultado del examen salió muy bueno a pesar de que no estudié casi nada el fin de semana.",
+    "output": "El resultado del examen salió muy bueno a pesar de que no estudié casi nada el fin de semana.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "espera sentado en la parada del autobús que yo llego en cinco minutos.",
+    "output": "espera sentado en la parada del autobús que yo llego en cinco minutos.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "La casa de mis abuelos está en un pueblo muy pequeño cerca de la montaña.",
+    "output": "La casa de mis abuelos está en un pueblo muy pequeño cerca de la montaña.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira los datos que te he mandado por correo electrónico porque creo que hay un error en la columna de los gastos trimestrales de la empresa.",
+    "output": "Mira los datos que te he mandado por correo electrónico porque creo que hay un error en la columna de los gastos trimestrales de la empresa.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "no quiero que me cuentes historias sobre lo que pasó en la fiesta de anoche.",
+    "output": "no quiero que me cuentes historias sobre lo que pasó en la fiesta de anoche.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "A ver si puedes traerme el destornillador que está encima de la mesa de madera.",
+    "output": "A ver si puedes traerme el destornillador que está encima de la mesa de madera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el coche de mi hermano es muy rápido pero gasta demasiada gasolina en ciudad.",
+    "output": "el coche de mi hermano es muy rápido pero gasta demasiada gasolina en ciudad.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Dime si el reloj de pulsera que te regalé todavía vale para sumergirse en la piscina.",
+    "output": "Dime si el reloj de pulsera que te regalé todavía vale para sumergirse en la piscina.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira fija la vista en el horizonte para no marearte durante el viaje en barco.",
+    "output": "Mira fija la vista en el horizonte para no marearte durante el viaje en barco.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "estoy pensando en comprarme una bicicleta de montaña para salir los domingos por la mañana con todos los amigos del barrio.",
+    "output": "estoy pensando en comprarme una bicicleta de montaña para salir los domingos por la mañana con todos los amigos del barrio.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Ese niño es muy bueno ayudando a sus compañeros en clase de matemáticas.",
+    "output": "Ese niño es muy bueno ayudando a sus compañeros en clase de matemáticas.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye pon la radio un momento para escuchar las noticias del tráfico en la nacional seis.",
+    "output": "Oye pon la radio un momento para escuchar las noticias del tráfico en la nacional seis.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "me gustaría saber si el billete de avión incluye la maleta de mano o tengo que pagar un suplemento aparte al hacer el registro.",
+    "output": "me gustaría saber si el billete de avión incluye la maleta de mano o tengo que pagar un suplemento aparte al hacer el registro.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Vete por el camino de la izquierda en lugar de seguir recto por el bosque.",
+    "output": "Vete por el camino de la izquierda en lugar de seguir recto por el bosque.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "No creo que sea necesario llamar a la policía por un ruido tan flojo.",
+    "output": "No creo que sea necesario llamar a la policía por un ruido tan flojo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "espera a que el semáforo se ponga en verde antes de arrancar el motor.",
+    "output": "espera a que el semáforo se ponga en verde antes de arrancar el motor.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Ese informe que escribiste el lunes pasado es realmente muy bueno y completo.",
+    "output": "Ese informe que escribiste el lunes pasado es realmente muy bueno y completo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mira las estrellas desde el balcón porque esta noche el cielo está despejado.",
+    "output": "mira las estrellas desde el balcón porque esta noche el cielo está despejado.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye tráeme un vaso de agua fría que tengo mucha sed después de correr.",
+    "output": "Oye tráeme un vaso de agua fría que tengo mucha sed después de correr.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El diamante del anillo no vale tanto dinero como te dijo el joyero de la plaza.",
+    "output": "El diamante del anillo no vale tanto dinero como te dijo el joyero de la plaza.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mañana por la mañana tengo que levantarme a las seis para coger el tren que va hacia valencia y luego tengo una reunión muy importante con los clientes nuevos que quieren invertir en el proyecto de construcción sostenible que estamos desarrollando en el norte.",
+    "output": "mañana por la mañana tengo que levantarme a las seis para coger el tren que va hacia valencia y luego tengo una reunión muy importante con los clientes nuevos que quieren invertir en el proyecto de construcción sostenible que estamos desarrollando en el norte.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera a que termine de hablar para darme tu opinión sobre el asunto.",
+    "output": "Espera a que termine de hablar para darme tu opinión sobre el asunto.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el gato se comió toda la comida que le dejé en el plato de plástico.",
+    "output": "el gato se comió toda la comida que le dejé en el plato de plástico.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Dime si el coche todavía vale para hacer un viaje tan largo hasta Galicia.",
+    "output": "Dime si el coche todavía vale para hacer un viaje tan largo hasta Galicia.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye llama a tu madre para decirle que llegaremos un poco tarde a la comida.",
+    "output": "Oye llama a tu madre para decirle que llegaremos un poco tarde a la comida.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira el mapa para ver dónde está la calle que estamos buscando ahora.",
+    "output": "Mira el mapa para ver dónde está la calle que estamos buscando ahora.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el arroz con leche que hace mi abuela siempre sale muy bueno y dulce.",
+    "output": "el arroz con leche que hace mi abuela siempre sale muy bueno y dulce.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera en la puerta principal hasta que yo baje con las llaves del garaje.",
+    "output": "Espera en la puerta principal hasta que yo baje con las llaves del garaje.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "No me digas que el televisor se ha vuelto a romper otra vez.",
+    "output": "No me digas que el televisor se ha vuelto a romper otra vez.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "ayer fuimos al cine a ver la película de acción pero no me gustó nada porque el protagonista no actuaba bien y la trama era demasiado predecible desde el primer momento que salieron los actores principales en la pantalla grande del centro comercial.",
+    "output": "ayer fuimos al cine a ver la película de acción pero no me gustó nada porque el protagonista no actuaba bien y la trama era demasiado predecible desde el primer momento que salieron los actores principales en la pantalla grande del centro comercial.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye cámbiame el sitio que aquí me da el sol directamente en la cara.",
+    "output": "Oye cámbiame el sitio que aquí me da el sol directamente en la cara.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Esa oferta de trabajo no vale la pena porque el sueldo es muy bajo.",
+    "output": "Esa oferta de trabajo no vale la pena porque el sueldo es muy bajo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mira el pajarito que está cantando encima de la rama del árbol viejo.",
+    "output": "mira el pajarito que está cantando encima de la rama del árbol viejo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El perro de mi vecino es muy bueno y nunca ladra por las noches.",
+    "output": "El perro de mi vecino es muy bueno y nunca ladra por las noches.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera que busque las gafas de sol que no sé dónde las he dejado.",
+    "output": "Espera que busque las gafas de sol que no sé dónde las he dejado.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "no entiendo por qué no me llamaste cuando supiste que el concierto se cancelaba.",
+    "output": "no entiendo por qué no me llamaste cuando supiste que el concierto se cancelaba.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Dime si el ticket de la compra todavía vale para devolver esta camisa blanca.",
+    "output": "Dime si el ticket de la compra todavía vale para devolver esta camisa blanca.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye sube el volumen del televisor que no oigo nada de lo que dicen.",
+    "output": "Oye sube el volumen del televisor que no oigo nada de lo que dicen.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mira por la ventana a ver si está lloviendo todavía o si ya paró.",
+    "output": "mira por la ventana a ver si está lloviendo todavía o si ya paró.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Ese vino tinto es muy bueno para acompañar la carne asada que hemos preparado.",
+    "output": "Ese vino tinto es muy bueno para acompañar la carne asada que hemos preparado.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera a que la pintura se seque del todo antes de dar la segunda capa.",
+    "output": "Espera a que la pintura se seque del todo antes de dar la segunda capa.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "en realidad prefiero ir a la playa este verano en lugar de ir a la montaña porque tengo muchas ganas de descansar bajo el sol y bañarme en el mar todos los días sin tener que pensar en nada más que en disfrutar de las vacaciones.",
+    "output": "en realidad prefiero ir a la playa este verano en lugar de ir a la montaña porque tengo muchas ganas de descansar bajo el sol y bañarme en el mar todos los días sin tener que pensar en nada más que en disfrutar de las vacaciones.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye apaga la luz antes de salir de la habitación para ahorrar energía.",
+    "output": "Oye apaga la luz antes de salir de la habitación para ahorrar energía.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Este coche antiguo ya no vale para circular por el centro de la ciudad.",
+    "output": "Este coche antiguo ya no vale para circular por el centro de la ciudad.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "mira si te queda batería en el móvil para llamar al restaurante japonés.",
+    "output": "mira si te queda batería en el móvil para llamar al restaurante japonés.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El panadero siempre me da un pan muy bueno y crujiente por las mañanas.",
+    "output": "El panadero siempre me da un pan muy bueno y crujiente por las mañanas.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera un segundo que tengo que atarme los cordones de los zapatos negros.",
+    "output": "Espera un segundo que tengo que atarme los cordones de los zapatos negros.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "no me gusta nada el color que han elegido para pintar la fachada del edificio.",
+    "output": "no me gusta nada el color que han elegido para pintar la fachada del edificio.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Oye dame el mando a distancia que quiero poner el canal de los deportes.",
+    "output": "Oye dame el mando a distancia que quiero poner el canal de los deportes.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira hacia abajo cuando bajes las escaleras para no tropezar con el escalón roto.",
+    "output": "Mira hacia abajo cuando bajes las escaleras para no tropezar con el escalón roto.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "el equipo de fútbol jugó muy bueno el partido del domingo contra el líder.",
+    "output": "el equipo de fútbol jugó muy bueno el partido del domingo contra el líder.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Espera a que lleguen los demás invitados para empezar a servir la cena caliente.",
+    "output": "Espera a que lleguen los demás invitados para empezar a servir la cena caliente.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Dime si el código de descuento todavía vale para la compra que estoy haciendo.",
+    "output": "Dime si el código de descuento todavía vale para la compra que estoy haciendo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "oye pásame la llaves que se me han olvidado dentro de la mochila azul.",
+    "output": "oye pásame la llaves que se me han olvidado dentro de la mochila azul.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "Mira la foto que te he enviado por el grupo de la familia del bautizo.",
+    "output": "Mira la foto que te he enviado por el grupo de la familia del bautizo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "El postre de chocolate estaba muy bueno y no quedó ni un solo trozo.",
+    "output": "El postre de chocolate estaba muy bueno y no quedó ni un solo trozo.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "espera a que el médico te llame por tu nombre en la sala de espera.",
+    "output": "espera a que el médico te llame por tu nombre en la sala de espera.",
+    "category": "passthrough_trap"
+  },
+  {
+    "input": "No digas esas cosas tan feas delante de los niños pequeños en el parque.",
+    "output": "No digas esas cosas tan feas delante de los niños pequeños en el parque.",
+    "category": "passthrough_trap"
+  }
+]

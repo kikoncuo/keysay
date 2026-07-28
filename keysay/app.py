@@ -9,6 +9,7 @@ from PyQt6.QtCore import QObject, QTimer, pyqtSignal, pyqtSlot
 from PyQt6.QtWidgets import QApplication
 
 from keysay.config import Config
+from keysay.llm.gate import needs_correction
 
 logger = logging.getLogger(__name__)
 
@@ -278,7 +279,9 @@ class KeysayApp(QObject):
                         self._sig_download_started.emit(self._config.correction_model)
                     if self._loading_cancelled:
                         return
-                    self._corrector.load_model(self._config.correction_model)
+                    from keysay.llm.presets import preset_model
+                    self._corrector.load_model(preset_model(
+                        self._config.correction_preset, self._config.correction_model))
                     if not self._loading_cancelled:
                         self._sig_corrector_loaded.emit()
                 except Exception as exc:
@@ -321,7 +324,9 @@ class KeysayApp(QObject):
 
     def _load_corrector_async(self):
         self._corrector_ready = False
-        correction_model = self._config.correction_model
+        from keysay.llm.presets import preset_model
+        correction_model = preset_model(self._config.correction_preset,
+                                        self._config.correction_model)
 
         def _load():
             try:
@@ -533,9 +538,50 @@ class KeysayApp(QObject):
                                 correction_preset, preset["system"]
                             )
                             logger.info("Correcting with preset: %s", correction_preset)
+                            # Presets are not all prompt variations on one model:
+                            # concise_message has its own fine-tune. Load the
+                            # right weights before generating.
+                            from keysay.llm.presets import preset_model
+                            want = preset_model(correction_preset,
+                                                self._config.correction_model)
+                            if self._corrector._model_id != want:
+                                logger.info("Switching correction model to %s", want)
+                                with self._gpu_lock:
+                                    self._corrector.load_model(want)
+                            deletion_only = preset.get("deletion_only", False)
+                            before = text
+                            # The regex gate skips the model when no filler or
+                            # correction cue is present. It looked lossless on
+                            # cue-only synthetic data (100% recall) but reaches
+                            # just 90% on realistic input, because false starts
+                            # like "acabo de tomar pulsar el botón" carry no cue
+                            # any regex can match. Skipping ~22% of calls saves
+                            # ~185 ms each — a fraction of the ASR pass — while
+                            # letting 1 in 10 disfluencies through uncorrected.
+                            # The corrector now leaves 98.7% of clean text
+                            # untouched anyway, so running it always costs
+                            # little and protects more. Opt in via config.
+                            use_gate = getattr(self._config, "correction_gate", False)
+                            gated = deletion_only and use_gate and not needs_correction(text)
                             with self._gpu_lock:
-                                text = self._corrector.correct(text, system_prompt)
+                                text = self._corrector.correct(
+                                    text, system_prompt,
+                                    skip_if_clean=deletion_only and use_gate,
+                                )
                             logger.info("Corrected: %s", text)
+
+                            # Capture the pair for retraining. Only meaningful
+                            # for deletion-style presets — the rewriting ones
+                            # produce a different task's labels.
+                            if deletion_only:
+                                try:
+                                    from keysay.history import append_correction_pair
+                                    append_correction_pair(
+                                        before, text, gated,
+                                        self._config.correction_model,
+                                    )
+                                except Exception as exc:
+                                    logger.debug("Pair capture failed: %s", exc)
 
                 self._dbg(f"TRANSCRIBE: emitting done signal, text='{text[:80] if text else ''}'")
                 self._sig_transcription_done.emit(text)

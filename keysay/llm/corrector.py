@@ -7,6 +7,8 @@ transcriptions: removes self-corrections, filler words, etc.
 import logging
 import re
 
+from keysay.llm.gate import needs_correction
+
 logger = logging.getLogger(__name__)
 
 _SYSTEM_PROMPT = (
@@ -48,17 +50,32 @@ class Corrector:
             self._tokenizer = None
             self._model_id = None
 
-    def correct(self, raw_text: str, system_prompt: str | None = None, max_tokens: int = 1024) -> str:
+    def correct(
+        self,
+        raw_text: str,
+        system_prompt: str | None = None,
+        max_tokens: int = 1024,
+        skip_if_clean: bool = False,
+    ) -> str:
         """Clean a transcription.
 
         Args:
             raw_text: Raw transcription from ASR.
             system_prompt: Override system prompt (uses default if None).
             max_tokens: Max generation tokens.
+            skip_if_clean: Return `raw_text` untouched when it contains no
+                filler or self-correction cue, avoiding a model call that
+                would be a no-op. Only valid for deletion-style presets —
+                a preset that rewrites (formal writing, email, bullets, code)
+                must always run, so callers pass the preset's own flag.
 
         Returns:
             Cleaned text.
         """
+        if skip_if_clean and not needs_correction(raw_text):
+            logger.debug("No disfluency cue found — skipping correction model.")
+            return raw_text
+
         if self._model is None or self._tokenizer is None:
             raise RuntimeError("Correction model not loaded.")
 

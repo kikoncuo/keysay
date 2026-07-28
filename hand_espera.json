@@ -1,0 +1,402 @@
+[
+  {
+    "input": "el vuelo sale a las seis y cuarto no espera a las siete y cuarto así que salimos de casa a las cinco",
+    "output": "El vuelo sale a las 7:15, salimos de casa a las 5.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "oye la cita del dentista es el martes espera no el miércoles a las nueve así que ese día llevo yo a los niños al cole",
+    "output": "La cita del dentista es el miércoles a las 9. Ese día llevo yo a los niños al cole.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "pues al final la lámpara me costó cuarenta euros espera perdón cincuenta euros y encima el envío lo pagué yo aparte",
+    "output": "La lámpara me costó 50 euros y encima el envío lo pagué yo aparte.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "vale bueno al final hemos pedido ocho cajas de folios espera que son doce cajas y llegan el jueves a primera hora a la oficina",
+    "output": "Al final hemos pedido 12 cajas de folios, llegan el jueves a primera hora a la oficina.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "quedamos en el bar de la esquina no espera mejor en la cafetería de la plaza que allí se puede aparcar y no hay tanto ruido",
+    "output": "Quedamos en la cafetería de la plaza, allí se puede aparcar y no hay tanto ruido.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "oye al final la presentación del lunes la hace carlos no espera la hace beatriz y dura como media hora nada más",
+    "output": "La presentación del lunes la hace Beatriz y dura media hora nada más.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "mi madre está en la habitación tres no espera en la cinco no espera en la siete planta segunda del hospital de la paz",
+    "output": "Mi madre está en la habitación 7, planta segunda del hospital de la Paz.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "oye cuando puedas revisa el pr cuarenta y dos no espera el pr cuarenta y ocho que es el que toca el login y corre prisa",
+    "output": "Cuando puedas revisa el PR 48, es el que toca el login y corre prisa.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el tren sale del andén cuatro espera no del andén seis y llega a atocha sobre las once y media más o menos",
+    "output": "El tren sale del andén 6 y llega a Atocha sobre las 11:30.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "dile a nuria que recoja a los niños a las cuatro no espera a las cuatro y media que hoy salen más tarde del cole",
+    "output": "Dile a Nuria que recoja a los niños a las 4:30, hoy salen más tarde del cole.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "empiezo las clases de pádel el lunes no espera el martes no espera el jueves por la tarde en el club que está al lado del río",
+    "output": "Empiezo las clases de pádel el jueves por la tarde, en el club que está al lado del río.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "para la cena del sábado somos diez espera perdón somos doce porque vienen también los primos de mi cuñada desde zaragoza",
+    "output": "Para la cena del sábado somos 12, vienen también los primos de mi cuñada desde Zaragoza.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el piso que vimos ayer sale por setecientos al mes espera que son ochocientos con la comunidad incluida y la fianza son dos meses",
+    "output": "El piso que vimos ayer sale por 800 al mes con la comunidad incluida, y la fianza son 2 meses.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "es en la calle goya número treinta espera no en el treinta y cuatro segundo derecha el portal es el que tiene la puerta verde",
+    "output": "Es en la calle Goya 34, segundo derecha. El portal es el que tiene la puerta verde.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la reunión de mañana es en la sala grande no espera en la sala pequeña la de arriba y empieza a las diez en punto",
+    "output": "La reunión de mañana es en la sala pequeña, la de arriba, y empieza a las 10 en punto.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el médico le ha dicho a mi padre que tome una pastilla cada ocho horas no espera cada doce horas y siempre después de comer",
+    "output": "El médico le ha dicho a mi padre que tome una pastilla cada 12 horas, siempre después de comer.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "para llegar a mi casa coges el autobús cinco espera no el once y te bajas en la tercera parada justo enfrente del mercado",
+    "output": "Para llegar a mi casa coge el autobús 11 y bájate en la tercera parada, justo enfrente del mercado.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "coméntale a raúl que el informe hay que entregarlo el viernes no espera el lunes y que lo mande en pdf no en word",
+    "output": "Coméntale a Raúl que el informe hay que entregarlo el lunes y que lo mande en PDF, no en Word.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "al final el presupuesto del fontanero es de cien euros no espera de doscientos no espera de trescientos y el iva va aparte",
+    "output": "Al final el presupuesto del fontanero es de 300 euros y el IVA va aparte.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la cita en la notaría es a las nueve no espera a las diez no espera a las once de la mañana y hay que llevar el dni original",
+    "output": "La cita en la notaría es a las 11 de la mañana y hay que llevar el DNI original.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "para la paella necesitamos tres kilos de arroz no espera dos kilos no espera kilo y medio que al final somos menos gente",
+    "output": "Para la paella necesitamos kilo y medio de arroz, al final somos menos gente.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la mudanza la hacemos el viernes no espera el sábado no espera el domingo por la mañana y nos ayuda mi cuñado con la furgoneta",
+    "output": "La mudanza la hacemos el domingo por la mañana, nos ayuda mi cuñado con la furgoneta.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el turno de guardia del puente lo cubre marta no espera lo cubre iván no espera lo cubre sonia y ya está avisada",
+    "output": "El turno de guardia del puente lo cubre Sonia y ya está avisada.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la boda es en toledo no espera en segovia no espera en ávila y el autobús sale de la plaza a las ocho de la mañana",
+    "output": "La boda es en Ávila y el autobús sale de la plaza a las 8 de la mañana.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el expediente es el número cuatro no espera el número seis no espera el número nueve y está en la carpeta azul del archivador",
+    "output": "El expediente es el número 9 y está en la carpeta azul del archivador.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la reunión de padres del cole es el jueves a las cinco espera perdón a las seis en el aula de tercero y dura una hora",
+    "output": "La reunión de padres del cole es el jueves a las 6 en el aula de tercero y dura una hora.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el análisis de sangre me lo hacen el ocho espera no el nueve y tengo que ir en ayunas al centro de salud de la calle mayor",
+    "output": "El análisis de sangre me lo hacen el 9 y tengo que ir en ayunas al centro de salud de la calle Mayor.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "cuando bajes compra pan en la panadería de siempre no espera mejor en la del súper que la otra cierra a las dos",
+    "output": "Cuando bajes compra pan en la panadería del súper, la otra cierra a las 2.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el hotel lo he reservado dos noches espera que son tres noches del jueves al domingo y el desayuno va incluido",
+    "output": "He reservado el hotel 3 noches, del jueves al domingo, y el desayuno va incluido.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "avisa a los de sistemas que la incidencia es la del servidor uno no espera la del servidor dos que es el que está caído desde ayer",
+    "output": "Avisa a los de sistemas que la incidencia es la del servidor 2, que es el que está caído desde ayer.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "he dejado las llaves encima de la mesa del salón espera no encima del mueble de la entrada al lado del cargador",
+    "output": "He dejado las llaves encima del mueble de la entrada, al lado del cargador.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la entrada del concierto cuesta veinte euros espera perdón treinta euros y hay que comprarla antes del viernes que se agotan",
+    "output": "La entrada del concierto cuesta 30 euros y hay que comprarla antes del viernes, que se agotan.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "a la excursión viene mi prima lucía espera que viene mi prima elena y trae ella la nevera y las sillas plegables",
+    "output": "A la excursión viene mi prima Elena y trae ella la nevera y las sillas plegables.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el examen de mates es en el aula doce espera no en el aula veinte y hay que llevar calculadora y el carné del instituto",
+    "output": "El examen de mates es en el aula 20, hay que llevar calculadora y el carné del instituto.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "sube los cambios a la rama de pruebas no espera mejor a la rama principal y abre el pr para que lo vea el equipo",
+    "output": "Sube los cambios a la rama principal y abre el PR para que lo vea el equipo.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el ferry a formentera sale a las once espera no a las doce y el trayecto dura media hora más o menos",
+    "output": "El ferry a Formentera sale a las 12 y el trayecto dura media hora más o menos.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "en la reunión de mañana seremos cinco personas no espera seis que también viene el de marketing y hay que pedir comida",
+    "output": "En la reunión de mañana seremos 6 personas, también viene el de marketing y hay que pedir comida.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "dile a tu madre que la revisión del corazón es el martes no espera el jueves a las nueve y que vaya con el informe antiguo",
+    "output": "Dile a tu madre que la revisión del corazón es el jueves a las 9 y que vaya con el informe antiguo.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "en la farmacia me han cobrado ocho euros por la crema espera no once euros porque he cogido también ese jabón de manos",
+    "output": "En la farmacia me han cobrado 11 euros por la crema, porque he cogido también ese jabón de manos.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la formación se hace en la oficina de barcelona no espera en la de bilbao y son dos días completos con comida incluida",
+    "output": "La formación se hace en la oficina de Bilbao, son 2 días completos con comida incluida.",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "oye oye espera un momento antes de enviar el correo ese que quiero revisarlo yo primero que creo que falta adjuntar el anexo",
+    "output": "Espera un momento antes de enviar ese correo, quiero revisarlo yo primero, creo que falta adjuntar el anexo.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "pues nada que estamos en lista de espera para la guardería de la calle olmo y nos han dicho que hay veinte niños por delante",
+    "output": "Estamos en lista de espera para la guardería de la calle Olmo, nos han dicho que hay 20 niños por delante.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "estoy en la sala de espera del dentista y esto va con retraso así que llego tarde a comer no me esperéis",
+    "output": "Estoy en la sala de espera del dentista y esto va con retraso, llego tarde a comer, no me esperéis.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "no puedo quedar ahora porque me espera mi jefe en la sala grande para repasar los números del trimestre y va a durar un rato",
+    "output": "No puedo quedar ahora, me espera mi jefe en la sala grande para repasar los números del trimestre y va a durar un rato.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "oye que tu hermana está esperando abajo en el portal desde hace diez minutos y dice que no le coges el teléfono",
+    "output": "Tu hermana está esperando abajo en el portal desde hace 10 minutos y dice que no le coges el teléfono.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "si esperas que juan te devuelva el dinero este mes espera sentado que lleva así desde diciembre y siempre pone la misma excusa",
+    "output": "Si esperas que Juan te devuelva el dinero este mes, espera sentado: lleva así desde diciembre y siempre pone la misma excusa.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "chicos esperad en la puerta del cine que voy a comprar las entradas y llego en cinco minutos como mucho vale",
+    "output": "Chicos, esperad en la puerta del cine, voy a comprar las entradas y llego en 5 minutos como mucho.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "puedes ir tranquilo a la reunión que allí no espera nadie a nadie o sea que si llegas cinco minutos tarde no pasa nada",
+    "output": "Puedes ir tranquilo a la reunión, allí no espera nadie a nadie, si llegas 5 minutos tarde no pasa nada.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "al final la espera en urgencias fue de tres horas pero ya nos han dado el alta y volvemos a casa en taxi",
+    "output": "La espera en urgencias fue de 3 horas, ya nos han dado el alta y volvemos a casa en taxi.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "creo que lo mejor es esperar a que salgan las notas antes de matricularse en nada porque si no igual pagamos dos veces",
+    "output": "Lo mejor es esperar a que salgan las notas antes de matricularse en nada, si no igual pagamos 2 veces.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a mercedes que la espera para el trasplante puede ser larga pero que la doctora la llamará en cuanto haya novedades",
+    "output": "Dile a Mercedes que la espera para el trasplante puede ser larga, pero que la doctora la llamará en cuanto haya novedades.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "eh quería decirle a rubén que me espera un cliente a las diez así que quedamos a las once para ver lo del contrato",
+    "output": "Rubén, me espera un cliente a las 10, así que quedamos a las 11 para ver lo del contrato.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que te confirmen la transferencia antes de mandar el paquete que el mes pasado nos la jugaron con un pago falso",
+    "output": "Espera a que te confirmen la transferencia antes de mandar el paquete, el mes pasado nos la jugaron con un pago falso.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "llevo esperando los resultados del tac desde el lunes y todavía no me han llamado del hospital así que voy a ir en persona",
+    "output": "Llevo esperando los resultados del TAC desde el lunes y todavía no me han llamado del hospital, voy a ir en persona.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "nos han metido en lista de espera para el curso de excel de marzo y si se cae alguien nos avisan por correo la semana antes",
+    "output": "Nos han metido en lista de espera para el curso de Excel de marzo, si se cae alguien nos avisan por correo la semana antes.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "si crees que la empresa va a pagar las horas extra de diciembre espera sentado que ya lo intentamos el año pasado y nada",
+    "output": "Si crees que la empresa va a pagar las horas extra de diciembre, espera sentado: ya lo intentamos el año pasado y nada.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "niños esperad a que se enfríe la pizza antes de coger un trozo que ayer os quemasteis los dos y luego lloros",
+    "output": "Niños, esperad a que se enfríe la pizza antes de coger un trozo, ayer os quemasteis los dos y luego lloros.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "no puedo ir a cenar el viernes porque me espera mi madre en el pueblo y me quedo allí hasta el domingo por la tarde",
+    "output": "No puedo ir a cenar el viernes, me espera mi madre en el pueblo y me quedo allí hasta el domingo por la tarde.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "en la itv la espera fue de hora y media pero el coche ha pasado sin problemas y me han puesto la pegatina nueva",
+    "output": "En la ITV la espera fue de hora y media, el coche ha pasado sin problemas y me han puesto la pegatina nueva.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "vamos a esperar a que bajen los vuelos a nápoles antes de reservar nada que en septiembre suelen ponerlos más baratos",
+    "output": "Vamos a esperar a que bajen los vuelos a Nápoles antes de reservar nada, en septiembre suelen ponerlos más baratos.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera un segundo que estoy mirando el excel y te digo cuántas facturas quedan sin pagar de la campaña de mayo",
+    "output": "Espera un segundo, estoy mirando el Excel y te digo cuántas facturas quedan sin pagar de la campaña de mayo.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "vete tranquila al médico que aquí no espera nadie y si llega algún cliente ya le atiendo yo mientras tanto sin problema",
+    "output": "Vete tranquila al médico, aquí no espera nadie, y si llega algún cliente ya le atiendo yo mientras tanto.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "te dejo que ya me llaman que estaba en la sala de espera del pediatra con el niño y hemos entrado por fin",
+    "output": "Te dejo, ya me llaman. Estaba en la sala de espera del pediatra con el niño y hemos entrado por fin.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a paco que se espera mucha gente en la feria el sábado así que mejor que llegue pronto y aparque en el parking de fuera",
+    "output": "Dile a Paco que se espera mucha gente en la feria el sábado, que llegue pronto y aparque en el parking de fuera.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "estoy esperando al del gas desde las nueve y no ha aparecido todavía así que voy a llamar otra vez a la compañía",
+    "output": "Estoy esperando al del gas desde las 9 y no ha aparecido todavía, voy a llamar otra vez a la compañía.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "creo que deberíamos esperar al informe de ventas de junio antes de contratar a nadie más para el equipo de soporte",
+    "output": "Deberíamos esperar al informe de ventas de junio antes de contratar a nadie más para el equipo de soporte.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "el restaurante ese no coge reservas y hay que hacer cola pero te digo que la espera merece la pena porque la carne está brutal",
+    "output": "El restaurante ese no coge reservas y hay que hacer cola, pero la espera merece la pena, la carne está brutal.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que pase el ci antes de mergear el pr que ayer se rompieron los tests y tuvimos que revertir todo",
+    "output": "Espera a que pase el CI antes de mergear el PR, ayer se rompieron los tests y tuvimos que revertir todo.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "si esperas que hacienda te devuelva los cuatrocientos euros antes de agosto espera sentado que el año pasado tardaron seis meses",
+    "output": "Si esperas que Hacienda te devuelva los 400 euros antes de agosto, espera sentado: el año pasado tardaron 6 meses.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "esperad a que confirme el hotel antes de comprar los billetes de tren que si no encontramos sitio cambiamos el finde entero",
+    "output": "Esperad a que confirme el hotel antes de comprar los billetes de tren, si no encontramos sitio cambiamos el finde entero.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "no me puedo quedar al café que me espera el cliente en la sala dos a las cinco y todavía no he impreso el contrato",
+    "output": "No me puedo quedar al café, me espera el cliente en la sala 2 a las 5 y todavía no he impreso el contrato.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la profe dice que está esperando el justificante de la falta de marcos desde hace dos semanas y que lo mandemos hoy",
+    "output": "La profe dice que está esperando el justificante de la falta de Marcos desde hace 2 semanas y que lo mandemos hoy.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "me han apuntado en la lista de espera del traumatólogo y me han dicho que igual tardan tres meses en darme cita",
+    "output": "Me han apuntado en la lista de espera del traumatólogo, me han dicho que igual tardan 3 meses en darme cita.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "pregúntale a silvia que cuánto se espera de cola para entrar al museo el domingo por la mañana que ella fue el mes pasado",
+    "output": "Pregúntale a Silvia cuánta cola se espera para entrar al museo el domingo por la mañana, que ella fue el mes pasado.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "prefiero esperar a que llegue mi hermana para abrir los regalos así que empezad vosotros a cenar sin nosotros que llegamos tarde",
+    "output": "Prefiero esperar a que llegue mi hermana para abrir los regalos, empezad vosotros a cenar sin nosotros, que llegamos tarde.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "llevo veinte minutos en espera con el banco escuchando la musiquita y todavía no me ha cogido nadie el teléfono qué desesperación",
+    "output": "Llevo 20 minutos en espera con el banco escuchando la musiquita y todavía no me ha cogido nadie el teléfono.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera espera no mandes todavía el presupuesto a los de valencia que quiero cambiar el precio del transporte antes de que lo vean",
+    "output": "Espera, no mandes todavía el presupuesto a los de Valencia, quiero cambiar el precio del transporte antes de que lo vean.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "en correos hay que esperar cola hasta la calle así que voy a ir mañana a primera hora antes de entrar a trabajar",
+    "output": "En Correos hay que esperar cola hasta la calle, voy a ir mañana a primera hora antes de entrar a trabajar.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "avisa a laura que estoy en la sala de espera de la planta tres y que suba directamente cuando llegue sin preguntar en recepción",
+    "output": "Avisa a Laura que estoy en la sala de espera de la planta 3 y que suba directamente cuando llegue, sin preguntar en recepción.",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "oye espera para pagar la matrícula que mi padre dice que igual nos hacen descuento si somos dos hermanos matriculados en el mismo curso",
+    "output": "Espera para pagar la matrícula, mi padre dice que igual nos hacen descuento si somos 2 hermanos matriculados en el mismo curso.",
+    "contrast": "espera_word"
+  }
+]

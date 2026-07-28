@@ -1,0 +1,355 @@
+[
+  {
+    "input": "oye dile a carmen que la reunión de producto es el lunes no espera el martes a las diez en la sala b vale gracias",
+    "output": "Dile a Carmen que la reunión de producto es el martes a las 10 en la sala B.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "pues nada dile a nacho que el pedido son ocho cajas no perdón nueve cajas y que las deje en el almacén de abajo cuando llegue",
+    "output": "Dile a Nacho que el pedido son 9 cajas y que las deje en el almacén de abajo cuando llegue.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "eh pregúntale a lorena que si puede mover la reunión al jueves no mejor al viernes que por la tarde me viene bastante mejor",
+    "output": "Pregúntale a Lorena si puede mover la reunión al viernes por la tarde.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "vale dile a marta que el presupuesto sube a tres mil no espera a cuatro mil euros y que lo mande hoy si puede ser",
+    "output": "Dile a Marta que el presupuesto sube a 4.000 euros y que lo mande hoy si puede ser.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "oye avisa a borja que el vuelo sale a las seis y media no perdón a las siete y media y que salga de casa con tiempo",
+    "output": "Avisa a Borja que el vuelo sale a las 7:30 y que salga de casa con tiempo.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "bueno pues dile a raquel que la entrega es en la calle goya no espera en la calle serrano el número doce y que llame al llegar",
+    "output": "Dile a Raquel que la entrega es en la calle Serrano número 12 y que llame al llegar.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "oye coméntale a sergio que la reunión con el cliente la movemos al miércoles no perdón al jueves a las nueve y que prepare el informe",
+    "output": "Coméntale a Sergio que movemos la reunión con el cliente al jueves a las 9 y que prepare el informe.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "eh dile a inma que necesitamos veinte sillas para el evento no espera treinta sillas que al final viene bastante más gente de la prevista",
+    "output": "Dile a Inma que necesitamos 30 sillas para el evento, que al final viene más gente de la prevista.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "vale pregúntale a curro que cuánto cuesta el cambio de aceite del coche el gris digo el blanco el que tiene aparcado en la puerta",
+    "output": "Pregúntale a Curro cuánto cuesta el cambio de aceite del coche blanco, el que tiene aparcado en la puerta.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "oye dile a yolanda que el taller de fotografía empieza el dos de marzo no perdón el nueve de marzo y que quedan cuatro plazas libres",
+    "output": "Dile a Yolanda que el taller de fotografía empieza el 9 de marzo y que quedan 4 plazas libres.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "hey um tell marcus that the standup is moving to nine thirty no wait ten fifteen starting monday and that he should update the invite",
+    "output": "Tell Marcus that standup moves to 10:15 starting Monday and that he should update the invite.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "so uh ask priya to send the invoice to the finance inbox by thursday actually by wednesday because friday is a bank holiday over there",
+    "output": "Ask Priya to send the invoice to the finance inbox by Wednesday — Friday is a bank holiday over there.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "hey can you tell dana that the workshop is in room four no sorry room six and that it starts right after lunch",
+    "output": "Tell Dana that the workshop is in room 6 and that it starts right after lunch.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "um let tobias know that we need the deck by tuesday scratch that by monday morning and that the client wants ten slides max",
+    "output": "Let Tobias know we need the deck by Monday morning and that the client wants 10 slides max.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "so tell nadine that the delivery guy is coming between two and four no hang on between three and five and someone has to be home",
+    "output": "Tell Nadine the delivery guy is coming between 3 and 5 and someone has to be home.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "hey uh ask colin to book the meeting room for twelve people no make it fifteen and to order coffee for the afternoon session",
+    "output": "Ask Colin to book the meeting room for 15 people and to order coffee for the afternoon session.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "so please tell rhea that the invoice number is four two nine no wait four nine two and that accounting needs it before friday",
+    "output": "Tell Rhea that the invoice number is 492 and that accounting needs it before Friday.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "hey tell owen that the gym class he asked about is on wednesday at seven no actually at eight and he needs to bring his own mat",
+    "output": "Tell Owen the gym class is on Wednesday at 8 and he needs to bring his own mat.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "um ask beth to drop the keys to the flat on green street no hold on on grove street and to leave them with the neighbour",
+    "output": "Ask Beth to drop the keys to the flat on Grove Street and to leave them with the neighbour.",
+    "contrast": "embedded_relay"
+  },
+  {
+    "input": "so tell kwame that the shipment left the warehouse on the sixth no sorry on the eighth and that tracking will update tomorrow",
+    "output": "Tell Kwame that the shipment left the warehouse on the 8th and that tracking will update tomorrow.",
+    "contrast": "embedded_relay"
+  },
+
+  {
+    "input": "vale dos cosas dile a ana que llegamos a las ocho no a las nueve y otra cosa que traiga el proyector que el suyo va mejor",
+    "output": "Dos cosas: dile a Ana que llegamos a las 9 y que traiga el proyector, que el suyo va mejor.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "oye te pido dos favores el primero cancelar la mesa del sábado no perdón la del domingo y el segundo comprar pan para el desayuno",
+    "output": "Dos favores: cancela la mesa del domingo y compra pan para el desayuno.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "pues mira necesito que hagas tres cosas mandar el contrato firmado reservar el hotel para cinco noches no espera para seis noches y avisar a la agencia",
+    "output": "Tres cosas: manda el contrato firmado, reserva el hotel para 6 noches y avisa a la agencia.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "oye antes de que se me olvide dile a guille que el partido es a las cinco no mejor a las siete y aparte recuérdale que me debe las entradas",
+    "output": "Dile a Guille que el partido es a las 7 y recuérdale que me debe las entradas.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "vale dos temas el informe lo mando yo el lunes y el otro tema es que la factura son mil doscientos euros no perdón mil quinientos",
+    "output": "Dos temas: el informe lo mando yo el lunes y la factura son 1.500 euros.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "bueno son dos cosas rápidas pregúntale a pilar que si tiene el acta de la reunión y dile a chema que la visita es el martes no espera el jueves",
+    "output": "Dos cosas: pregúntale a Pilar si tiene el acta de la reunión y dile a Chema que la visita es el jueves.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "oye por un lado hay que pagar la matrícula antes del diez y por otro lado el examen es en el aula tres no perdón en el aula ocho",
+    "output": "Dos cosas: hay que pagar la matrícula antes del 10 y el examen es en el aula 8.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "a ver te cuento un par de cosas la primera que mañana no puedo ir a recogerte y la segunda que la cena es a las nueve no espera a las diez en casa de silvia",
+    "output": "Un par de cosas: mañana no puedo ir a recogerte y la cena es a las 10 en casa de Silvia.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "vale apunta dos cosas hay que renovar el seguro del coche este mes y llamar al fontanero el miércoles no mejor el viernes por la mañana",
+    "output": "Dos cosas: renovar el seguro del coche este mes y llamar al fontanero el viernes por la mañana.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "oye tres cositas confirma el taxi para las siete no perdón para las ocho imprime los billetes y no te olvides del cargador del móvil",
+    "output": "Tres cosas: confirma el taxi para las 8, imprime los billetes y no te olvides del cargador del móvil.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "hey two things can you order more printer paper and also tell devin that the design review is on the fourteenth no wait the sixteenth",
+    "output": "Two things: order more printer paper and tell Devin that the design review is on the 16th.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "so um a couple of things the car is booked for saturday no actually for sunday and we still need to sort out who is picking up your mum",
+    "output": "A couple of things: the car is booked for Sunday, and we still need to sort out who's picking up your mum.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "hey uh three quick things the flight lands at six forty no sorry at seven forty i need a lift from the airport and can you feed the cat",
+    "output": "Three things: the flight lands at 7:40, I need a lift from the airport, and can you feed the cat?",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "so two asks please forward me the lease pdf and tell hollis that the rent goes up by thirty euros no hang on by fifty from january",
+    "output": "Two asks: forward me the lease PDF and tell Hollis that the rent goes up by 50 euros from January.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "hey there are two bits the venue holds a hundred people no wait a hundred and twenty and the deposit is due at the end of the month",
+    "output": "Two bits: the venue holds 120 people and the deposit is due at the end of the month.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "um can you do two things for me chase the plumber about tuesday and let naomi know the book club moved to the eleventh no make it the eighteenth",
+    "output": "Two things: chase the plumber about Tuesday and let Naomi know the book club moved to the 18th.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "hey a few things the hotel is confirmed for three nights no sorry four nights breakfast is included and we still need to book the train",
+    "output": "A few things: the hotel is confirmed for 4 nights, breakfast is included, and we still need to book the train.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "so two updates i sent the deposit this morning and the electrician is coming on the twenty second at eleven no wait at twelve",
+    "output": "Two updates: I sent the deposit this morning, and the electrician is coming on the 22nd at 12.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "hey couple things ask grant to bring the projector cable and also the team lunch is at noon no actually at one so book the table for then",
+    "output": "A couple of things: ask Grant to bring the projector cable, and the team lunch is at 1, so book the table for then.",
+    "contrast": "embedded_multi"
+  },
+  {
+    "input": "um two things for tomorrow bring the extension lead and remind camille that the shoot starts at nine no wait at ten at the studio",
+    "output": "Two things for tomorrow: bring the extension lead and remind Camille that the shoot starts at 10 at the studio.",
+    "contrast": "embedded_multi"
+  },
+
+  {
+    "input": "he estado mirando lo del catering y los precios y tal y bueno el caso es que necesito confirmar veinte menús no perdón veinticinco antes del viernes",
+    "output": "Confirma 25 menús del catering antes del viernes.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "o sea llevo toda la mañana con el tema del alquiler y el casero no contesta y tal así que necesito que me pases el contrato antes del martes no espera del lunes",
+    "output": "Pásame el contrato del alquiler antes del lunes.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "pues nada que he estado hablando con el del gimnasio y me ha contado un montón de cosas pero lo importante es que apuntes a los niños al turno de las cinco no mejor al de las seis",
+    "output": "Apunta a los niños al turno de las 6 del gimnasio.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "vale te cuento he mirado tres pisos esta semana y bueno el que más me gusta es el de arriba total que necesito que me prestes ochocientos euros no perdón novecientos para la fianza",
+    "output": "¿Me prestas 900 euros para la fianza del piso?",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "oye que estuve ayer en la ferretería y no tenían el modelo ese que buscábamos y bueno al final el tema es que hay que pedir cuatro botes de pintura no espera seis para el sábado",
+    "output": "Hay que pedir 6 botes de pintura para el sábado.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "a ver que llevo desde el lunes intentando cuadrar la agenda con todo el mundo y es imposible pero vamos que lo que te quería pedir es que reserves la sala grande para el jueves no perdón para el viernes",
+    "output": "Reserva la sala grande para el viernes.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "bueno pues resulta que el chico de la mudanza me ha llamado esta mañana y me ha liado un poco pero en resumen hay que estar en el piso a las ocho no mejor a las nueve del sábado",
+    "output": "Hay que estar en el piso el sábado a las 9.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "te comento que he estado repasando las cuentas del viaje y hay bastante lío con los tickets pero lo que necesito de ti es que me devuelvas los cuarenta euros no perdón los cincuenta de la gasolina",
+    "output": "Devuélveme los 50 euros de la gasolina.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "so i've been going back and forth with the landlord about the boiler all week and honestly it's a mess but what i need from you is to be home for the engineer on tuesday no wait on thursday",
+    "output": "Be home for the boiler engineer on Thursday.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "um so i was looking at the flights and the prices keep jumping around and it's driving me mad anyway the point is i need your passport number by the twelfth no sorry by the tenth",
+    "output": "I need your passport number for the flights by the 10th.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "okay so i talked to the venue people and they were a bit vague about the whole thing but bottom line we need to pay the deposit of two hundred quid no actually three hundred before the end of the month",
+    "output": "We need to pay the 300 quid venue deposit before the end of the month.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "hey so uh the thing with the school trip is they sent about five emails with different details and i got confused but basically you need to sign the form and send twenty pounds no wait twenty five by friday",
+    "output": "Sign the school trip form and send 25 pounds by Friday.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "so i've been on hold with the bank for about forty minutes and they transferred me twice and it was a nightmare but anyway can you move three hundred no make it four hundred into the joint account today",
+    "output": "Move 400 into the joint account today.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "right so the design agency sent over the mockups and there are like four versions and they all look the same to me honestly but what i actually need is your feedback on version two no sorry version three by monday",
+    "output": "I need your feedback on version 3 of the agency mockups by Monday.",
+    "contrast": "embedded_buried"
+  },
+  {
+    "input": "so um the whole wedding gift thing got complicated because everyone wants to chip in different amounts and it took ages but the ask is simple can you put in fifteen no actually twenty and i'll sort the rest",
+    "output": "Can you put in 20 for the wedding gift? I'll sort the rest.",
+    "contrast": "embedded_buried"
+  },
+
+  {
+    "input": "oye la cita del dentista es el martes no espera el miércoles y es con el doctor garcía no perdón con la doctora ruiz la de siempre",
+    "output": "La cita del dentista es el miércoles con la doctora Ruiz, la de siempre.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "vale entonces quedamos en la plaza mayor no mejor en la plaza del sol a las seis no perdón a las siete que salgo tarde del curro",
+    "output": "Quedamos en la plaza del Sol a las 7, que salgo tarde del curro.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "dile a fernando que el paquete llega el jueves no espera el viernes y que son tres cajas no perdón cuatro cajas para el almacén",
+    "output": "Dile a Fernando que el paquete llega el viernes y que son 4 cajas para el almacén.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "pues la reunión la hacemos en la sala dos no mejor en la sala cuatro y que venga marisa no espera que venga óscar que él lleva el tema",
+    "output": "La reunión la hacemos en la sala 4 y que venga Óscar, que él lleva el tema.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "oye que el pago lo hacemos por transferencia no perdón por bizum y son ciento veinte euros no espera ciento cincuenta que faltaba la propina",
+    "output": "El pago lo hacemos por Bizum y son 150 euros, que faltaba la propina.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "apunta que el cumple de lidia es el día once no espera el doce y que hemos quedado en el italiano ese no mejor en el japonés del centro",
+    "output": "El cumple de Lidia es el día 12 y hemos quedado en el japonés del centro.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "vale pues el vuelo lo cojo desde barajas no perdón desde el prat y aterrizo a las diez y media no espera a las once y media de la noche",
+    "output": "Cojo el vuelo desde El Prat y aterrizo a las 11:30 de la noche.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "eh pregúntale a noelia que si puede venir el sábado no mejor el domingo y que traiga a su hermana no perdón a su prima que es la que canta",
+    "output": "Pregúntale a Noelia si puede venir el domingo y que traiga a su prima, la que canta.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "hey so the appointment is on tuesday no wait on wednesday with doctor patel no sorry with doctor lin at the clinic on high street",
+    "output": "The appointment is on Wednesday with Doctor Lin at the clinic on High Street.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "um so the order is for six boxes no wait eight boxes and send it to the warehouse actually send it to the shop instead",
+    "output": "The order is for 8 boxes — send it to the shop.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "hey the training session moved to friday no hang on to thursday and it's in room twelve no sorry room nine on the second floor",
+    "output": "The training session moved to Thursday, room 9 on the second floor.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "so i booked the table for four people no actually for six and for eight o'clock no wait for nine at the italian place",
+    "output": "I booked the table at the Italian place for 6 people at 9.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "hey tell lena that the deadline is friday no sorry monday and that she should send the draft to me no wait to jonas he's reviewing it",
+    "output": "Tell Lena that the deadline is Monday and that she should send the draft to Jonas, he's reviewing it.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "so the plan is we leave at seven no make it eight and we take the motorway no actually the coast road because the views are better",
+    "output": "We leave at 8 and we take the coast road, the views are better.",
+    "contrast": "embedded_double"
+  },
+  {
+    "input": "um the invoice goes to accounts payable no sorry to procurement and it's for two thousand no wait three thousand pounds",
+    "output": "The invoice goes to procurement and it's for 3,000 pounds.",
+    "contrast": "embedded_double"
+  }
+]

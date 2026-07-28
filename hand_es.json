@@ -1,0 +1,457 @@
+[
+  {
+    "input": "oye vale que al final quedamos el jueves eh no mejor el viernes que tengo bastante menos lío",
+    "output": "Quedamos el viernes, que tengo bastante menos lío.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "oye pues nada llámame luego a las seis eh no mejor a las siete que hasta entonces estoy en el médico",
+    "output": "Llámame a las 7, que hasta entonces estoy en el médico.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "vale pues nos vemos en el en el bar de siempre bueno mejor en la cafetería de la plaza que allí se oye menos",
+    "output": "Nos vemos en la cafetería de la plaza, que allí se oye menos.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "oye dile a javier que le llevo el taladro el sábado bueno no mejor el domingo que estoy más libre",
+    "output": "Dile a Javier que le llevo el taladro el domingo, que estoy más libre.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "a ver que que yo reservo mesa para cuatro personas no mejor para seis que al final se apuntan los de valencia",
+    "output": "Reservo mesa para 6 personas, que al final se apuntan los de Valencia.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pues mira yo le mando el presupuesto por correo o sea mejor por whatsapp que así lo ve enseguida y me contesta",
+    "output": "Le mando el presupuesto por WhatsApp, que así lo ve enseguida y me contesta.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "oye eh apunta ahí que compres doscientos folios para la impresora no mejor quinientos que se acaban enseguida",
+    "output": "Compra quinientos folios para la impresora, que se acaban enseguida.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "es que el regalo de la jefa lo pagamos entre tres bueno mejor entre cinco que así sale mucho más barato",
+    "output": "El regalo de la jefa lo pagamos entre 5, que así sale mucho más barato.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "bueno pues me paso por tu casa después de comer eh no mejor antes de comer que luego voy a por los niños",
+    "output": "Me paso por tu casa antes de comer, que luego voy a por los niños.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "oye pregúntale a rocío si puede venir el martes eh no mejor el miércoles que me han cambiado el fisio",
+    "output": "Pregúntale a Rocío si puede venir el miércoles, que me han cambiado el fisio.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "yo creo que al final pintamos el salón de gris eh mejor de verde que da mucha más luz por la mañana",
+    "output": "Pintamos el salón de verde, que da mucha más luz por la mañana.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "vale pues yo te recojo en el coche bueno mejor vamos en metro que aparcar por allí es imposible a esa hora",
+    "output": "Vamos en metro, que aparcar por allí es imposible a esa hora.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "oye lo del cumpleaños al final lo hacemos en mi casa bueno mejor en casa de mis padres que tienen jardín",
+    "output": "El cumpleaños lo hacemos en casa de mis padres, que tienen jardín.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "apunta ahí que somos ocho para la cena del sábado no mejor nueve que al final viene también el novio de sara",
+    "output": "Apunta que para la cena del sábado somos 9, que al final viene también el novio de Sara.",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pues nada que al final salimos el veinte de agosto no mejor el veintidós que hay vuelos bastante más baratos",
+    "output": "Salimos el 22 de agosto, que hay vuelos bastante más baratos.",
+    "contrast": "mejor_cue"
+  },
+
+  {
+    "input": "oye dile a ana que el informe está mucho mejor que la primera versión que se ha currado un montón el resumen",
+    "output": "Dile a Ana que el informe está mucho mejor que la primera versión, que se ha currado un montón el resumen.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "oye yo creo que es mejor que llames tú al del seguro que a mí no me hacen ni caso por teléfono",
+    "output": "Es mejor que llames tú al del seguro, que a mí no me hacen ni caso por teléfono.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "pues eso que me mandes las fotos del bautizo cuando puedas pero vamos que cuanto antes mejor que las quiero imprimir",
+    "output": "Mándame las fotos del bautizo cuando puedas, cuanto antes mejor, que las quiero imprimir.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "bueno pues ya está el niño este año tiene el el mejor profesor del colegio con diferencia y se le nota un montón",
+    "output": "El niño este año tiene el mejor profesor del colegio con diferencia y se le nota un montón.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "oye dile a mi madre que ya me encuentro mejor que la fiebre me bajó anoche y que no se preocupe tanto",
+    "output": "Dile a mi madre que ya me encuentro mejor, que la fiebre me bajó anoche y que no se preocupe tanto.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "oye que el hotel ese de la playa tiene mejor calidad precio que el del centro según las opiniones de internet",
+    "output": "El hotel de la playa tiene mejor calidad precio que el del centro, según las opiniones de internet.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "yo creo que lo mejor sería que hablases tú directamente con el casero antes de firmar nada eh que tú tienes más mano",
+    "output": "Lo mejor sería que hablases tú directamente con el casero antes de firmar nada, que tú tienes más mano.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "pues mira de todos los sitios que probamos el arroz de ese bar es el mejor de todos sin ninguna duda",
+    "output": "De todos los sitios que probamos, el arroz de ese bar es el mejor de todos sin ninguna duda.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "eh comentale a pablo que el portátil nuevo va mucho mejor que el viejo aunque pesa un poquito más eh",
+    "output": "Coméntale a Pablo que el portátil nuevo va mucho mejor que el viejo, aunque pesa un poquito más.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "oye una cosa que el médico dice que estoy mucho mejor pero que siga con las pastillas otro mes más",
+    "output": "El médico dice que estoy mucho mejor, pero que siga con las pastillas otro mes más.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "oye pregúntale a diego que qué es mejor para el suelo de la cocina si el vinilo o la tarima que él entiende",
+    "output": "Pregúntale a Diego qué es mejor para el suelo de la cocina, si el vinilo o la tarima, que él entiende.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "bueno pues nada que la reunión de esta mañana ha ido mucho mejor de lo que esperaba y me han subido el presupuesto",
+    "output": "La reunión de esta mañana ha ido mucho mejor de lo que esperaba y me han subido el presupuesto.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es que cuanto mejor le explico las cosas al chaval menos caso me hace o sea que ya no sé qué hacer con él",
+    "output": "Cuanto mejor le explico las cosas al chaval, menos caso me hace. Ya no sé qué hacer con él.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "vale pues yo la verdad es que lo veo mejor así que como estaba antes o sea que no lo toques más",
+    "output": "La verdad es que lo veo mejor así que como estaba antes. No lo toques más.",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "eh dile a tu hermano que su tarta de queso está mejor que la de la pastelería de abajo en serio que no exagero",
+    "output": "Dile a tu hermano que su tarta de queso está mejor que la de la pastelería de abajo, en serio, que no exagero.",
+    "contrast": "mejor_word"
+  },
+
+  {
+    "input": "oye que llego a las siete digo a las ocho que hoy salgo bastante tarde del curro vale",
+    "output": "Llego a las 8, que hoy salgo bastante tarde del curro.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye que la cita del dentista al final es el martes digo el jueves que me lo apuntaron mal en la clínica",
+    "output": "La cita del dentista es el jueves, que me lo apuntaron mal en la clínica.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "vale pues cuando bajes compra tres barras de pan digo dos que ya tenemos una congelada en el congelador",
+    "output": "Cuando bajes compra 2 barras de pan, que ya tenemos una congelada en el congelador.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "vale pues te dejo las las llaves en el buzón digo debajo del felpudo que es mucho más fácil para ti",
+    "output": "Te dejo las llaves debajo del felpudo, que es mucho más fácil para ti.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye que el vuelo sale a las seis y media digo a las siete y media que lo acabo de mirar ahora",
+    "output": "El vuelo sale a las 7:30, que lo acabo de mirar ahora.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye dile a carmen que la reunión es en la sala grande digo en la pequeña que la otra está ocupada",
+    "output": "Dile a Carmen que la reunión es en la sala pequeña, que la otra está ocupada.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pues nada que necesitamos veinte sillas para el sábado digo treinta que se ha apuntado más gente de la que pensábamos",
+    "output": "Necesitamos 30 sillas para el sábado, que se ha apuntado más gente de la que pensábamos.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "vale pues quedamos en la puerta del cine digo en la cafetería de al lado que hace mucho frío fuera",
+    "output": "Quedamos en la cafetería de al lado, que hace mucho frío fuera.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye que el pedido de la lavadora llega el lunes digo el martes que me acaban de avisar por mensaje",
+    "output": "El pedido de la lavadora llega el martes, que me acaban de avisar por mensaje.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye que la clase de natación de julia empieza a las cinco digo a las cuatro y media este trimestre",
+    "output": "La clase de natación de Julia empieza a las 4:30 este trimestre.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pues mira al final le he dado el número de andrea digo el de patricia al chico del taller",
+    "output": "Le he dado el número de Patricia al chico del taller.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye que el cumple de mi sobrino es el sábado digo el domingo por la mañana en el parque de siempre",
+    "output": "El cumple de mi sobrino es el domingo por la mañana en el parque de siempre.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "vale apunta ahí que que al final somos cuatro para la comida del viernes digo cinco contando conmigo",
+    "output": "Apunta que para la comida del viernes somos 5 contando conmigo.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye que ahora te transfiero cincuenta euros digo cien que también tengo que darte lo del regalo de marta",
+    "output": "Ahora te transfiero 100 euros, que también tengo que darte lo del regalo de Marta.",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "oye pregúntale al fontanero si puede venir el miércoles digo el jueves por la tarde que yo estaré en casa",
+    "output": "Pregúntale al fontanero si puede venir el jueves por la tarde, que yo estaré en casa.",
+    "contrast": "digo_cue"
+  },
+
+  {
+    "input": "es que yo siempre digo lo mismo en estas reuniones y nunca me hacen ni caso o sea que ya paso de hablar",
+    "output": "Siempre digo lo mismo en estas reuniones y nunca me hacen ni caso, así que ya paso de hablar.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye que cuando digo mañana es mañana eh no el fin de semana que luego pasa lo que pasa contigo",
+    "output": "Cuando digo mañana es mañana, no el fin de semana, que luego pasa lo que pasa contigo.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye te lo digo en serio que como no te tomes las pastillas que te mandó el médico te va a dar algo",
+    "output": "Te lo digo en serio, que como no te tomes las pastillas que te mandó el médico te va a dar algo.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "a ver yo no digo que esté mal hecho digo que hay que repasarlo bien antes de mandárselo al cliente",
+    "output": "No digo que esté mal hecho, digo que hay que repasarlo bien antes de mandárselo al cliente.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "ya te digo yo que ese piso lo alquilan en dos días así que como no te des prisa lo vas a perder",
+    "output": "Ya te digo yo que ese piso lo alquilan en 2 días, que como no te des prisa lo vas a perder.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye dile a tu padre que se lo digo yo que ese coche no lo arregla nadie y que lo venda cuanto antes",
+    "output": "Dile a tu padre que se lo digo yo, que ese coche no lo arregla nadie y que lo venda cuanto antes.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "pues eso es lo que digo siempre que hay que reservar con tiempo si queremos ir en agosto a la playa",
+    "output": "Es lo que digo siempre: hay que reservar con tiempo si queremos ir en agosto a la playa.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "es que digo las cosas y se me olvidan al momento estoy fatal de la cabeza últimamente de verdad te lo juro",
+    "output": "Digo las cosas y se me olvidan al momento. Estoy fatal de la cabeza últimamente, de verdad.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye que yo lo digo por tu bien no por fastidiar eh que ese jefe te está exprimiendo vivo",
+    "output": "Lo digo por tu bien, no por fastidiar, que ese jefe te está exprimiendo vivo.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye pregúntale a marcos que si le digo yo lo del cambio de turno o se lo dices tú directamente",
+    "output": "Pregúntale a Marcos si le digo yo lo del cambio de turno o se lo dices tú directamente.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "es que cada vez que digo que voy a apuntarme al gimnasio se ríe de mí toda la familia pero esta vez voy en serio",
+    "output": "Cada vez que digo que voy a apuntarme al gimnasio se ríe de mí toda la familia, pero esta vez voy en serio.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "vale pues ya se lo digo yo a la profesora mañana cuando lleve a los niños al colegio y te cuento",
+    "output": "Ya se lo digo yo a la profesora mañana cuando lleve a los niños al colegio y te cuento.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "que yo no digo que no vengas eh digo que avises antes que la casa está siempre patas arriba",
+    "output": "No digo que no vengas, digo que avises antes, que la casa está siempre patas arriba.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye una cosa si te digo la verdad ese sitio no me gustó nada la comida estaba fría y el trato regular",
+    "output": "Si te digo la verdad, ese sitio no me gustó nada: la comida estaba fría y el trato regular.",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye comentale a tu jefa lo que te digo del contrato que si no lo firmas ahora luego va a ser peor",
+    "output": "Coméntale a tu jefa lo que te digo del contrato, que si no lo firmas ahora luego va a ser peor.",
+    "contrast": "digo_word"
+  },
+
+  {
+    "input": "oye que necesito cinco cajas de guantes para la clínica no perdón ocho cajas que se gastan volando",
+    "output": "Necesito 8 cajas de guantes para la clínica, que se gastan volando.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye que la reunión de mañana es en el segundo piso perdón en el tercero que han movido el despacho",
+    "output": "La reunión de mañana es en el tercero, que han movido el despacho.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "vale pues quedamos a las nueve perdona a las diez que el tren sale más tarde de lo que yo pensaba",
+    "output": "Quedamos a las 10, que el tren sale más tarde de lo que pensaba.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye dile a raúl que le devuelvo el libro el lunes perdón el martes que el finde estaré fuera de madrid",
+    "output": "Dile a Raúl que le devuelvo el libro el martes, que el finde estaré fuera de Madrid.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "pues nada que he pedido dos pizzas para la cena no perdón tres que al final cena aquí mi hermano",
+    "output": "He pedido 3 pizzas para la cena, que al final cena aquí mi hermano.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye que el niño tiene la la revisión con la pediatra a las once perdón a las doce y media",
+    "output": "El niño tiene la revisión con la pediatra a las 12:30.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "vale pues te hago la transferencia a la cuenta del santander perdón a la de bbva que la otra la cerré",
+    "output": "Te hago la transferencia a la cuenta de BBVA, que la otra la cerré.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye que el cumpleaños de mi madre es el veinte perdón el veintiuno de mayo que siempre me lío",
+    "output": "El cumpleaños de mi madre es el 21 de mayo, que siempre me lío.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "pues mira lo he dejado encima de la mesa del salón perdón en la de la cocina que no cabía en ningún sitio",
+    "output": "Lo he dejado encima de la mesa de la cocina, que no cabía en ningún sitio.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye apúntame para el turno de tarde no perdón para el de mañana que luego tengo clase de inglés",
+    "output": "Apúntame para el turno de mañana, que luego tengo clase de inglés.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "vale pues el presupuesto sube a mil doscientos euros perdón mil quinientos con el iva ya incluido eh",
+    "output": "El presupuesto sube a 1500 euros con el IVA ya incluido.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye que al final la boda es en granada perdón en málaga que me he liado con lo del hotel",
+    "output": "La boda es en Málaga, que me he liado con lo del hotel.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "vale pues cuando vengas coge la salida veintitrés no perdón la veinticuatro que si no te metes en la autopista",
+    "output": "Coge la salida veinticuatro, que si no te metes en la autopista.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye dile a la profe que el trabajo se lo entrego el viernes perdón el jueves que ya lo tengo casi acabado",
+    "output": "Dile a la profe que el trabajo se lo entrego el jueves, que ya lo tengo casi acabado.",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "oye que al final somos seis para el bautizo no perdón siete que viene también mi cuñada con el bebé",
+    "output": "Somos 7 para el bautizo, que viene también mi cuñada con el bebé.",
+    "contrast": "perdon_cue"
+  },
+
+  {
+    "input": "oye dile a laura perdón por lo de ayer que se me fue la cabeza y no quería decir eso de verdad",
+    "output": "Dile a Laura perdón por lo de ayer, que se me fue la cabeza y no quería decir eso, de verdad.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona que te escriba tan tarde pero es que acabo de llegar del hospital y no me daba la vida",
+    "output": "Perdona que te escriba tan tarde, pero acabo de llegar del hospital y no me daba la vida.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye que al final le pedí perdón a mi hermana por lo del sábado y ya está todo bien entre nosotras",
+    "output": "Al final le pedí perdón a mi hermana por lo del sábado y ya está todo bien entre nosotras.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye diles a los del taller perdón por el retraso que se me ha complicado la mañana con los niños",
+    "output": "Diles a los del taller perdón por el retraso, que se me ha complicado la mañana con los niños.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye una cosa pide perdón a tu hermana que la has dejado llorando y eso no es plan la verdad",
+    "output": "Pide perdón a tu hermana, que la has dejado llorando y eso no es plan.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdóname pero es que al final no puedo ir a la cena del viernes que se me ha juntado todo esta semana",
+    "output": "Perdóname, pero al final no puedo ir a la cena del viernes, que se me ha juntado todo esta semana.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "vale pues perdón por el lío que te he montado con lo de las entradas del concierto ya lo arreglo yo",
+    "output": "Perdón por el lío que te he montado con lo de las entradas del concierto, ya lo arreglo yo.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "es que el del seguro ni pidió perdón ni nada se quedó tan ancho después de rayarme el coche entero",
+    "output": "El del seguro ni pidió perdón ni nada, se quedó tan ancho después de rayarme el coche entero.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona el mensaje tan largo pero es que necesitaba contárselo a alguien y tú eres la única que me entiende",
+    "output": "Perdona el mensaje tan largo, pero necesitaba contárselo a alguien y tú eres la única que me entiende.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye dile a jorge que perdón por no haber ido al entierro que estaba de viaje y me enteré muy tarde",
+    "output": "Dile a Jorge que perdón por no haber ido al entierro, que estaba de viaje y me enteré muy tarde.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdón perdón que se me ha olvidado por completo llamar al fontanero para lo de la caldera lo hago ahora mismo",
+    "output": "Perdón, se me ha olvidado por completo llamar al fontanero para lo de la caldera. Lo hago ahora mismo.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye perdona por lo de anoche que estaba de un humor de perros y al final lo pagué contigo sin motivo",
+    "output": "Perdona por lo de anoche, que estaba de un humor de perros y al final lo pagué contigo sin motivo.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye que le digas a la vecina perdón por el ruido del domingo que estábamos montando los muebles del cuarto",
+    "output": "Dile a la vecina perdón por el ruido del domingo, que estábamos montando los muebles del cuarto.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "yo creo que ella se merece un perdón en condiciones no un mensaje de whatsapp de dos líneas y ya está",
+    "output": "Ella se merece un perdón en condiciones, no un mensaje de WhatsApp de 2 líneas.",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye pídele perdón al profesor mañana en cuanto llegues al colegio que te has pasado tres pueblos con lo de hoy",
+    "output": "Pídele perdón al profesor mañana en cuanto llegues al colegio, que te has pasado tres pueblos con lo de hoy.",
+    "contrast": "perdon_word"
+  }
+]

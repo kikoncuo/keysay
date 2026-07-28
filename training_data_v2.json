@@ -1,0 +1,1442 @@
+[
+  {
+    "input": "Hola, ¿cómo estás? Eh... quería preguntarte si mañana podemos vernos a las diez, no, mejor a las once.",
+    "output": "Hola, ¿cómo estás? quería preguntarte si mañana podemos vernos a las once."
+  },
+  {
+    "input": "I'll be reaching there at five, wait, I mean six o'clock, sorry.",
+    "output": "I'll be reaching there at six o'clock"
+  },
+  {
+    "input": "Necesito el reporte para el lunes, o sea, para el martes a primera hora sin falta.",
+    "output": "Necesito el reporte para el martes a primera hora sin falta."
+  },
+  {
+    "input": "The total cost will be fifty, actually, sixty-five dollars including taxes.",
+    "output": "The total cost will be sixty-five dollars including taxes."
+  },
+  {
+    "input": "And then we decided to go to the park... um... it was raining so we stayed home.",
+    "output": "And then we decided to go to the park... it was raining so we stayed home."
+  },
+  {
+    "input": "La dosis es de quinientos miligramos cada ocho horas, perdón, cada doce horas por cinco días.",
+    "output": "La dosis es de quinientos miligramos cada doce horas por cinco días."
+  },
+  {
+    "input": "Please send the file to Juan, no, send it to Maria. Anyway, just make sure it's done.",
+    "output": "Please send the file to Maria. Anyway, just make sure it's done."
+  },
+  {
+    "input": "Vamos a aplicar el descuento del diez por ciento, bueno, mejor el quince por ciento si compran más de tres.",
+    "output": "Vamos a aplicar el descuento del quince por ciento si compran más de tres."
+  },
+  {
+    "input": "The meeting is on Thursday. No, wait, Friday morning. No, sorry, it's definitely Thursday at 2 PM.",
+    "output": "The meeting is on Thursday at 2 PM."
+  },
+  {
+    "input": "El paciente presenta dolor en el hipocondrio derecho, no, izquierdo, o sea, en la parte superior del abdomen.",
+    "output": "El paciente presenta dolor en la parte superior del abdomen."
+  },
+  {
+    "input": "I spoke to the dev team about the API... uh... the legacy API, not the New One.",
+    "output": "I spoke to the dev team about the legacy API."
+  },
+  {
+    "input": "Podemos usar React, no, Vue para el frontend, bueno, mejor quedémonos con React que es más maduro.",
+    "output": "Podemos usar React que es más maduro."
+  },
+  {
+    "input": "El servidor está en la nube, o sea, en AWS, no, perdón, está en Azure.",
+    "output": "El servidor está en Azure."
+  },
+  {
+    "input": "Please call me at 555-0123. No, that's my old number. Call me at 555-9876.",
+    "output": "Please call me at 555-9876."
+  },
+  {
+    "input": "El cliente quiere tres unidades, no, cuatro, o sea, cinco cajas completas.",
+    "output": "El cliente quiere cinco cajas completas."
+  },
+  {
+    "input": "I like the blue one, no, the red design for the website.",
+    "output": "I like the red design for the website."
+  },
+  {
+    "input": "La reunión será en la oficina de Madrid, no, mejor lo hacemos por Zoom para que todos puedan estar.",
+    "output": "La reunión será por Zoom para que todos puedan estar."
+  },
+  {
+    "input": "The deployment failed, wait, it succeeded but the logs are missing.",
+    "output": "The deployment succeeded but the logs are missing."
+  },
+  {
+    "input": "Can you check the log file? No, the database table directly.",
+    "output": "Can you check the database table directly?"
+  },
+  {
+    "input": "La factura es la número cien, no, ciento uno, perdón, la ciento dos.",
+    "output": "La factura es la número ciento dos."
+  },
+  {
+    "input": "Let's meet at the Starbucks on Main St, actually, no, the one on 5th Avenue.",
+    "output": "Let's meet at the Starbucks on 5th Avenue."
+  },
+  {
+    "input": "El vuelo sale a las seis, no, a las siete de la mañana.",
+    "output": "El vuelo sale a las siete de la mañana."
+  },
+  {
+    "input": "I'll take the chicken, no, the beef, actually I'll have the salmon please.",
+    "output": "I'll take the salmon please"
+  },
+  {
+    "input": "Necesito que me envíes el archivo por correo, o sea, súbelo a Drive mejor.",
+    "output": "Necesito que súbelo a Drive mejor."
+  },
+  {
+    "input": "The password is 'admin123', no, 'Admin123' with a capital A.",
+    "output": "The password is 'Admin123' with a capital A."
+  },
+  {
+    "input": "Voy a comprar el pan, bueno, primero paso por la farmacia.",
+    "output": "Primero paso por la farmacia."
+  },
+  {
+    "input": "Please send the invoice to accounting, no, send it to the manager directly.",
+    "output": "send the invoice to the manager directly."
+  },
+  {
+    "input": "Dile a Juan que venga, no, perdón, que llame a Pedro antes de venir.",
+    "output": "Dile a Juan que llame a Pedro antes de venir."
+  },
+  {
+    "input": "Es una fractura de tibia, no, de peroné, perdona, es en el tobillo.",
+    "output": "Es una fractura de peroné, es en el tobillo."
+  },
+  {
+    "input": "I am currently at the office. Everything looks good here.",
+    "output": "I am currently at the office. Everything looks good here."
+  },
+  {
+    "input": "Mañana va a llover, o sea, el pronóstico dice que habrá tormenta.",
+    "output": "El pronóstico dice que habrá tormenta."
+  },
+  {
+    "input": "Me gusta el color verde, no, el azul es más profesional.",
+    "output": "Me gusta el color azul es más profesional."
+  },
+  {
+    "input": "The price is twenty euros, no, twenty-five including the discount, wait, thirty without discount.",
+    "output": "The price is thirty without discount."
+  },
+  {
+    "input": "Queremos lanzar la campaña en junio, no, en julio para aprovechar las rebajas.",
+    "output": "Queremos lanzar la campaña en julio para aprovechar las rebajas."
+  },
+  {
+    "input": "I'll be there in ten minutes, actually, in twenty minutes because of traffic.",
+    "output": "I'll be there in twenty minutes because of traffic."
+  },
+  {
+    "input": "Tienes que tomarte la pastilla después de comer, no, antes de dormir.",
+    "output": "Tienes que tomarte la pastilla antes de dormir."
+  },
+  {
+    "input": "El código de acceso es 1492, no, 1942.",
+    "output": "El código de acceso es 1942."
+  },
+  {
+    "input": "The flight is delayed, no, cancelled, actually it's just a gate change.",
+    "output": "The flight is just a gate change."
+  },
+  {
+    "input": "La cita es el miércoles a las tres, no, perdón, a las cuatro.",
+    "output": "La cita es el miércoles a las cuatro."
+  },
+  {
+    "input": "Please provide your ID number, actually, your passport is better.",
+    "output": "Please provide your passport is better."
+  },
+  {
+    "input": "Dile a María que traiga los documentos, bueno, que traiga solo el contrato.",
+    "output": "Dile a María que traiga solo el contrato."
+  },
+  {
+    "input": "Check the frontend, no, the backend, wait, actually check the database connection.",
+    "output": "Check the database connection."
+  },
+  {
+    "input": "Envíame el correo a mi cuenta personal, no, a la de la empresa, es más seguro.",
+    "output": "Envíame el correo a la de la empresa, es más seguro."
+  },
+  {
+    "input": "I'll take the train, no, the bus, actually I'll just walk it's not far.",
+    "output": "I'll just walk it's not far."
+  },
+  {
+    "input": "El total es ocho mil pesos, no, perdón, ocho mil quinientos con el envío.",
+    "output": "El total es ocho mil quinientos con el envío."
+  },
+  {
+    "input": "The project is on track, or rather, it's slightly behind schedule.",
+    "output": "The project is slightly behind schedule."
+  },
+  {
+    "input": "Let's go to the party at 8, no, wait, 9 PM is better. See you there!",
+    "output": "Let's go to the party at 9 PM is better. See you there!"
+  },
+  {
+    "input": "O sea, lo que quiero decir es que no podemos ir, no, que sí vamos pero más tarde.",
+    "output": "lo que quiero decir es que sí vamos pero más tarde."
+  },
+  {
+    "input": "El nombre del paciente es Jorge, no, José, perdón, José Luis Martínez.",
+    "output": "El nombre del paciente es José Luis Martínez."
+  },
+  {
+    "input": "The error is in line 50, no, 55, wait, it's line 60.",
+    "output": "The error is in line 60."
+  },
+  {
+    "input": "es a las 5, no perdón, a las 6",
+    "output": "es a las 6"
+  },
+  {
+    "input": "son como 50 personas, bueno, quizás 40 personas",
+    "output": "son como 40 personas"
+  },
+  {
+    "input": "el precio es 100, no 200, no perdón, 150 euros",
+    "output": "el precio es 150 euros"
+  },
+  {
+    "input": "habla con María, no perdón, con Carlos sobre el proyecto",
+    "output": "habla con Carlos sobre el proyecto"
+  },
+  {
+    "input": "Hola, la cita es el lunes a las diez de la mañana.",
+    "output": "Hola, la cita es el lunes a las diez de la mañana."
+  },
+  {
+    "input": "Bueno, pues, o sea, la reunión es el martes a las tres.",
+    "output": "La reunión es el martes a las tres."
+  },
+  {
+    "input": "I think we should, um, you know, go with the first option, no wait, the second one is better",
+    "output": "I think we should go with the second one is better"
+  },
+  {
+    "input": "So basically, like, we need to, um, update the server",
+    "output": "We need to update the server"
+  },
+  {
+    "input": "Vale bueno pues mira o sea el tema es que necesitamos más presupuesto",
+    "output": "El tema es que necesitamos más presupuesto"
+  },
+  {
+    "input": "envíalo el jueves, no, el viernes",
+    "output": "envíalo el viernes"
+  },
+  {
+    "input": "Hola Juan, ¿puedes agendar la reunión para el martes a las 10:00? No, espera, el martes estoy ocupado, mejor el miércoles a las 11:30, perdón, a las 11:15.",
+    "output": "Hola Juan, ¿puedes agendar la reunión para el miércoles a las 11:15?"
+  },
+  {
+    "input": "The total cost of the project is fifty thousand, oh sorry, I mean sixty-five thousand dollars, no, sixty-five thousand five hundred dollars exactly.",
+    "output": "The total cost of the project is sixty-five thousand five hundred dollars exactly."
+  },
+  {
+    "input": "El paciente presenta un cuadro de rinofaringitis, o sea, bueno, más bien una faringoamigdalitis aguda con placas, no perdón, laringitis estridente.",
+    "output": "El paciente presenta un cuadro de laringitis estridente."
+  },
+  {
+    "input": "I'll see you at the Starbucks on 5th Avenue. No, not that one. Let's meet at the one on 7th Ave near the park.",
+    "output": "Let's meet at the one on 7th Ave near the park."
+  },
+  {
+    "input": "Necesito que me traigas cinco cajas de guantes de nitrilo, espera, mejor que sean diez, no, espérate, deja checar el stock... sí, que sean ocho cajas de guantes de nitrilo.",
+    "output": "Necesito que me traigas ocho cajas de guantes de nitrilo."
+  },
+  {
+    "input": "La dosis recomendada es de 500 miligramos cada 8 horas por 5 días. No no, perdón, cada 12 horas por 7 días.",
+    "output": "La dosis recomendada es de 500 miligramos cada 12 horas por 7 días."
+  },
+  {
+    "input": "Let's set the deadline for Thursday the 12th. Wait, Thursday is the 11th. So Thursday the 11th at 5 PM.",
+    "output": "Let's set the deadline for Thursday the 11th at 5 PM."
+  },
+  {
+    "input": "Dile a Ricardo que venga a la oficina. No, a Ricardo no, a Roberto. Dile a Roberto que venga mañana a las 9.",
+    "output": "Dile a Roberto que venga mañana a las 9."
+  },
+  {
+    "input": "The client wants the logo in blue, actually navy blue, no sorry, charcoal grey.",
+    "output": "The client wants the logo in charcoal grey."
+  },
+  {
+    "input": "Mándame el reporte por correo, bueno, mándalo por Slack mejor para verlo rápido.",
+    "output": "Mándalo por Slack mejor para verlo rápido."
+  },
+  {
+    "input": "We need to hire three new developers by June. No, four developers. Actually, let's make it four developers and one designer by July.",
+    "output": "We need to hire four developers and one designer by July."
+  },
+  {
+    "input": "El vuelo sale a las 14:00 horas del aeropuerto de la Ciudad de México terminal 1, no, terminal 2, perdón, bueno, sí, terminal 2.",
+    "output": "El vuelo sale a las 14:00 horas del aeropuerto de la Ciudad de México terminal 2."
+  },
+  {
+    "input": "The patient's blood pressure is 120 over 80. Wait, I misread that, it's 140 over 95.",
+    "output": "The patient's blood pressure is 140 over 95."
+  },
+  {
+    "input": "Quiero pedir una pizza de pepperoni, o sea, de jamón con piña, no, mejor la de carnes frías.",
+    "output": "Quiero pedir una pizza de carnes frías."
+  },
+  {
+    "input": "I’ll be there in 20 minutes. No no, give me 40 minutes, traffic is bad.",
+    "output": "I’ll be there in 40 minutes, traffic is bad."
+  },
+  {
+    "input": "Su nombre es Alejandra... bueno, se hace llamar Alex, pero en el contrato pon el nombre legal, Martínez... no, Alejandra Martínez Silva.",
+    "output": "Su nombre se hace llamar Alex, pero en el contrato pon el nombre legal, Alejandra Martínez Silva."
+  },
+  {
+    "input": "The quarterly earnings were three point five million. Sorry, three point eight million dollars.",
+    "output": "The quarterly earnings were three point eight million dollars."
+  },
+  {
+    "input": "Estamos en la calle de Madero, no, perdón, en la calle de Reforma número 45. No, perdón, 54.",
+    "output": "Estamos en la calle de Reforma número 54."
+  },
+  {
+    "input": "Please send the invoice to accounting@company.com. No, wait, send it to billing@company.org actually.",
+    "output": "Please send the invoice to billing@company.org."
+  },
+  {
+    "input": "La cita con el cardiólogo es el lunes a las tres de la tarde. No, chequé mal, es el martes a las diez de la mañana.",
+    "output": "La cita con el cardiólogo es el martes a las diez de la mañana."
+  },
+  {
+    "input": "I need a latte with oat milk, wait, soy milk please. Actually, just a black coffee.",
+    "output": "I need a black coffee."
+  },
+  {
+    "input": "El código de acceso es 4592... disculpa, me equivoqué de llave, es 8812.",
+    "output": "El código de acceso es 8812."
+  },
+  {
+    "input": "The surgery is scheduled for 8 AM. No, sorry, the patient is late. 9:30 AM.",
+    "output": "The surgery is scheduled for 9:30 AM."
+  },
+  {
+    "input": "Necesito que compres espironolactona de 25 mg, no, de 50 mg, y también furosemida... bueno, solo la espironolactona de 50 mg.",
+    "output": "Necesito que compres espironolactona de 50 mg."
+  },
+  {
+    "input": "Let's meet at the Ritz, oh I mean the Hilton, no, the Marriott downtown.",
+    "output": "Let's meet at the Marriott downtown."
+  },
+  {
+    "input": "El precio unitario es de 15 pesos, no, perdón, 15 dólares, bueno, 15.50 dólares por pieza.",
+    "output": "El precio unitario es de 15.50 dólares por pieza."
+  },
+  {
+    "input": "I need to cancel my subscription. Actually, don't cancel it, just downgrade it to the basic plan.",
+    "output": "I need to downgrade it to the basic plan."
+  },
+  {
+    "input": "La paciente tiene 45 años, no, 54 años, y padece de diabetes tipo 1... no, tipo 2.",
+    "output": "La paciente tiene 54 años, y padece de diabetes tipo 2."
+  },
+  {
+    "input": "We have 200 items in stock. No, 150. Wait, let me recount... yes, 142 items.",
+    "output": "We have 142 items."
+  },
+  {
+    "input": "Vente por el periférico, no, mejor por el circuito, está más despejado... bueno, no, el periférico está bien.",
+    "output": "Vente por el periférico está bien."
+  },
+  {
+    "input": "Call me at 555-1234. No, sorry, that's my old number. Call 555-6789.",
+    "output": "Call 555-6789."
+  },
+  {
+    "input": "El reporte debe entregarse en PDF, no, en Excel, perdón, mejor mándalo en ambos formatos.",
+    "output": "El reporte debe entregarse en ambos formatos."
+  },
+  {
+    "input": "I'm staying at the Hyatt in Room 302, no, 402, actually it's 420.",
+    "output": "I'm staying at the Hyatt in Room 420."
+  },
+  {
+    "input": "Mi correo es pedro.garcia@gmail.com, no, es pedro_g@outlook.com, perdón, escríbelo sin el guion bajo, pedrog@outlook.com.",
+    "output": "Mi correo es pedrog@outlook.com."
+  },
+  {
+    "input": "The team meeting is at 2 PM in the boardroom. No, it's a Zoom call at 3 PM.",
+    "output": "The team meeting is a Zoom call at 3 PM."
+  },
+  {
+    "input": "La temperatura del paciente es de 38 grados, no, perdón, 38.5, bueno, ya bajó a 37.8.",
+    "output": "La temperatura del paciente es de 37.8."
+  },
+  {
+    "input": "I would like to order two burgers and a coke. No, make it three burgers and two large fries, no coke.",
+    "output": "I would like to order three burgers and two large fries."
+  },
+  {
+    "input": "El contrato vence el 15 de agosto, no, perdón, el 15 de septiembre de 2024.",
+    "output": "El contrato vence el 15 de septiembre de 2024."
+  },
+  {
+    "input": "Let's change the project name from 'Phoenix' to 'Alpha', no, 'Omega'. Let's go with 'Omega'.",
+    "output": "Let's change the project name from 'Omega'. Let's go with 'Omega'."
+  },
+  {
+    "input": "Necesito que me pases el martillo, no, las pinzas, bueno, mejor el destornillador de cruz.",
+    "output": "Necesito que me pases el destornillador de cruz."
+  },
+  {
+    "input": "The address is 123 North Main Street. No no, South Main Street, apartment 4B.",
+    "output": "The address is 123 South Main Street, apartment 4B."
+  },
+  {
+    "input": "El cargo fue de 1,200 pesos, no, perdón, 2,100 pesos, IVA incluido.",
+    "output": "El cargo fue de 2,100 pesos, IVA incluido."
+  },
+  {
+    "input": "I'm wearing a red shirt today. No, it's more like a maroon or burgundy shirt.",
+    "output": "I'm wearing a maroon or burgundy shirt."
+  },
+  {
+    "input": "Me duele mucho el brazo, bueno, más bien el hombro, no, perdón, es el cuello lo que me molesta.",
+    "output": "Me duele mucho el cuello lo que me molesta."
+  },
+  {
+    "input": "I will be arriving on flight AA123. No, AA456 from Dallas.",
+    "output": "I will be arriving on flight AA456 from Dallas."
+  },
+  {
+    "input": "El paciente requiere amoxicilina, no, perdón, ampicilina de 1 gramo cada 8 horas.",
+    "output": "El paciente requiere ampicilina de 1 gramo cada 8 horas."
+  },
+  {
+    "input": "The event starts at 6. No, 6:30. Actually, the doors open at 6 and it starts at 7.",
+    "output": "The doors open at 6 and it starts at 7."
+  },
+  {
+    "input": "Por favor, solicita 20 unidades del producto A, no, mejor 25, y 10 del producto B... no, espera, solo 25 del producto A.",
+    "output": "Por favor, solicita solo 25 del producto A."
+  },
+  {
+    "input": "I need to talk to Sarah, I mean Susan, sorry, I meant Stephanie from Marketing.",
+    "output": "I need to talk to Stephanie from Marketing."
+  },
+  {
+    "input": "La contraseña de la red es 'invitado2023', no, 'invitado2024', todo en minúsculas.",
+    "output": "La contraseña de la red es 'invitado2024', todo en minúsculas."
+  },
+  {
+    "input": "Vale, entonces nos vemos a las cinco, vale?",
+    "output": "entonces nos vemos a las cinco, vale?"
+  },
+  {
+    "input": "O sea me refiero a que es azul, o sea, celeste.",
+    "output": "me refiero a que es celeste."
+  },
+  {
+    "input": "Vamos a las seis, no, a las siete, espera, mejor el domingo a las doce.",
+    "output": "Vamos el domingo a las doce."
+  },
+  {
+    "input": "I hate you, no sorry, I love you so much.",
+    "output": "I love you so much."
+  },
+  {
+    "input": "La variable es x, ay no, es y, miento, es z_final_result.",
+    "output": "La variable es z_final_result."
+  },
+  {
+    "input": "Vale vale, pásame el... el... destornillador.",
+    "output": "pásame el destornillador."
+  },
+  {
+    "input": "Where is the cat? I mean the dog?",
+    "output": "Where is the dog?"
+  },
+  {
+    "input": "Please run npm install, or rather, yarn add.",
+    "output": "Please run yarn add."
+  },
+  {
+    "input": "Es un... un... un desastre.",
+    "output": "Es un desastre."
+  },
+  {
+    "input": "Escríbeme al mail, no, mejor al WhatsApp.",
+    "output": "Escríbeme al WhatsApp."
+  },
+  {
+    "input": "I will arrive at 5, wait, 6, no, actually 7 PM.",
+    "output": "I will arrive at 7 PM."
+  },
+  {
+    "input": "El perro es verde, digo, blanco.",
+    "output": "El perro es blanco."
+  },
+  {
+    "input": "The weather is great today.",
+    "output": "The weather is great today."
+  },
+  {
+    "input": "O sea, ¿vienes o no?",
+    "output": "¿vienes o no?"
+  },
+  {
+    "input": "Delete the file, I mean, the entire directory.",
+    "output": "Delete the entire directory."
+  },
+  {
+    "input": "Te odio, no perdón, te quiero mucho.",
+    "output": "Te quiero mucho."
+  },
+  {
+    "input": "Vale, el precio es de cinco, vale, diez euros.",
+    "output": "el precio es de diez euros."
+  },
+  {
+    "input": "Es... es... es increíble.",
+    "output": "Es increíble."
+  },
+  {
+    "input": "I am so sad, actually I am happy now.",
+    "output": "I am happy now."
+  },
+  {
+    "input": "Llamame a las 3... no 4... bueno a las 5.",
+    "output": "Llamame a las 5."
+  },
+  {
+    "input": "O sea, qué hora es?",
+    "output": "qué hora es?"
+  },
+  {
+    "input": "The password is 'admin123', no, 'Admin_456'.",
+    "output": "The password is 'Admin_456'."
+  },
+  {
+    "input": "Eres un tonto, ay no, eres un sol.",
+    "output": "Eres un sol."
+  },
+  {
+    "input": "Are you coming? I mean, are you stay... no, stay home?",
+    "output": "Are you coming? Stay home?"
+  },
+  {
+    "input": "Me gusta el rojo, o sea, el carmesí brillante profundo.",
+    "output": "Me gusta el carmesí brillante profundo."
+  },
+  {
+    "input": "Open the terminal, no, the browser, actually the IDE.",
+    "output": "Open the IDE."
+  },
+  {
+    "input": "Vale, pues entonces nada.",
+    "output": "Entonces nada."
+  },
+  {
+    "input": "Comemos pizza, o sea, sushi?",
+    "output": "Comemos sushi?"
+  },
+  {
+    "input": "I love pizza.",
+    "output": "I love pizza."
+  },
+  {
+    "input": "Se llama Juan, no, Pedro, no, se llama Ricardo.",
+    "output": "Se llama Ricardo."
+  },
+  {
+    "input": "La reunión es el lunes, o sea, el martes.",
+    "output": "La reunión es el martes."
+  },
+  {
+    "input": "The result is 10, wait, 20, no, 15.5.",
+    "output": "The result is 15.5."
+  },
+  {
+    "input": "Él es... es... es muy alto.",
+    "output": "Él es muy alto."
+  },
+  {
+    "input": "Shut down the server, no, just restart it.",
+    "output": "Just restart it."
+  },
+  {
+    "input": "Vale, acepto las condiciones, vale?",
+    "output": "acepto las condiciones, vale?"
+  },
+  {
+    "input": "O sea, yo no fui.",
+    "output": "yo no fui."
+  },
+  {
+    "input": "Is this working? No, wait, now it is.",
+    "output": "now it is."
+  },
+  {
+    "input": "El código de error es 404, perdón, 500.",
+    "output": "El código de error es 500."
+  },
+  {
+    "input": "I don't like you, I mean, I love you.",
+    "output": "I love you."
+  },
+  {
+    "input": "Vale, vamos a ir al cine hoy.",
+    "output": "vamos a ir al cine hoy."
+  },
+  {
+    "input": "Dámelo, no, quédatelo tú.",
+    "output": "Quédatelo tú."
+  },
+  {
+    "input": "The API return is null, wait, it's an empty array.",
+    "output": "The API return is an empty array."
+  },
+  {
+    "input": "No quiero ir, bueno, sí quiero.",
+    "output": "sí quiero."
+  },
+  {
+    "input": "O sea, ¿me estás escuchando?",
+    "output": "¿me estás escuchando?"
+  },
+  {
+    "input": "Use the GET method, no, use POST.",
+    "output": "Use POST."
+  },
+  {
+    "input": "Hola, ¿cómo estás?",
+    "output": "Hola, ¿cómo estás?"
+  },
+  {
+    "input": "Quiero el azul, no, el rojo, no, el verde.",
+    "output": "Quiero el verde."
+  },
+  {
+    "input": "It is cold, I mean, freezing.",
+    "output": "It is freezing."
+  },
+  {
+    "input": "Vale, mañana te llamo sin falta.",
+    "output": "mañana te llamo sin falta."
+  },
+  {
+    "input": "The bug is in line 10, no, line 25, wait, line 42.",
+    "output": "The bug is in line 42."
+  },
+  {
+    "input": "Bueno, pues, o sea, yo creo que deberíamos ir mañana al cine.",
+    "output": "yo creo que deberíamos ir mañana al cine."
+  },
+  {
+    "input": "Vale, vamos a empezar con la presentación de hoy.",
+    "output": "vamos a empezar con la presentación de hoy."
+  },
+  {
+    "input": "Me dijo que el precio es de diez euros, vale, y acepté.",
+    "output": "Me dijo que el precio es de diez euros y acepté."
+  },
+  {
+    "input": "Mira, lo que pasa es que no tengo tiempo ahora mismo.",
+    "output": "lo que pasa es que no tengo tiempo ahora mismo."
+  },
+  {
+    "input": "Mira esa casa tan bonita que hay en la esquina.",
+    "output": "esa casa tan bonita que hay en la esquina."
+  },
+  {
+    "input": "Bueno pues mira o sea no sé muy bien cómo explicarlo.",
+    "output": "no sé muy bien cómo explicarlo."
+  },
+  {
+    "input": "So basically like um you know we should probably start over.",
+    "output": "we should probably start over."
+  },
+  {
+    "input": "La capital de Francia es París.",
+    "output": "La capital de Francia es París."
+  },
+  {
+    "input": "O sea, no es que no quiera, es que no puedo.",
+    "output": "no es que no quiera, es que no puedo."
+  },
+  {
+    "input": "Vinieron cuatro personas, o sea, mis tres hermanos y mi madre.",
+    "output": "Vinieron mis tres hermanos y mi madre."
+  },
+  {
+    "input": "Pues entonces decidimos que lo mejor era comprar el coche.",
+    "output": "Entonces decidimos que lo mejor era comprar el coche."
+  },
+  {
+    "input": "The weather today is surprisingly warm for October.",
+    "output": "The weather today is surprisingly warm for October."
+  },
+  {
+    "input": "I mean it is what it is at the end of the day.",
+    "output": "It is what it is at the end of the day."
+  },
+  {
+    "input": "Vale, si tú me dices que está bien, yo te creo.",
+    "output": "si tú me dices que está bien, yo te creo."
+  },
+  {
+    "input": "Mira, o sea, es que me parece una falta de respeto.",
+    "output": "es que me parece una falta de respeto."
+  },
+  {
+    "input": "Entonces, bueno, llegamos allí y pues no había nadie.",
+    "output": "Entonces llegamos allí y no había nadie."
+  },
+  {
+    "input": "Like I was just thinking that we could like go to the beach.",
+    "output": "I was just thinking that we could go to the beach."
+  },
+  {
+    "input": "El perro corre por el jardín de la vecina.",
+    "output": "El perro corre por el jardín de la vecina."
+  },
+  {
+    "input": "Bueno, o sea, yo qué sé, haz lo que quieras.",
+    "output": "yo qué sé, haz lo que quieras."
+  },
+  {
+    "input": "Mira este documento y dime si los datos son correctos.",
+    "output": "este documento y dime si los datos son correctos."
+  },
+  {
+    "input": "You know, it's actually not as easy as it looks um from here.",
+    "output": "it's actually not as easy as it looks from here."
+  },
+  {
+    "input": "Bueno, pues habrá que esperar a que nos llamen.",
+    "output": "habrá que esperar a que nos llamen."
+  },
+  {
+    "input": "O sea, ¿me estás diciendo que no vas a venir?",
+    "output": "¿Me estás diciendo que no vas a venir?"
+  },
+  {
+    "input": "Necesito que me des el informe antes de las cinco.",
+    "output": "Necesito que me des el informe antes de las cinco."
+  },
+  {
+    "input": "So anyway like we decided to just call it a night.",
+    "output": "So anyway we decided to just call it a night."
+  },
+  {
+    "input": "Vale, o sea, mira, no quiero seguir discutiendo esto.",
+    "output": "no quiero seguir discutiendo esto."
+  },
+  {
+    "input": "¿Vale? Si terminas pronto avísame.",
+    "output": "Si terminas pronto avísame."
+  },
+  {
+    "input": "The ingredients are flour, eggs, and sugar.",
+    "output": "The ingredients are flour, eggs, and sugar."
+  },
+  {
+    "input": "Mira, yo creo que si lo intentas una vez más te saldrá.",
+    "output": "yo creo que si lo intentas una vez más te saldrá."
+  },
+  {
+    "input": "Pues la verdad es que no tengo ni idea de dónde está.",
+    "output": "La verdad es que no tengo ni idea de dónde está."
+  },
+  {
+    "input": "Basically it's a matter of time um until we find out.",
+    "output": "it's a matter of time until we find out."
+  },
+  {
+    "input": "Bueno, entonces quedamos a las ocho en la plaza.",
+    "output": "entonces quedamos a las ocho en la plaza."
+  },
+  {
+    "input": "O sea, si no vienes perderás tu oportunidad.",
+    "output": "Si no vienes perderás tu oportunidad."
+  },
+  {
+    "input": "Mañana tengo una cita importante con el médico.",
+    "output": "Mañana tengo una cita importante con el médico."
+  },
+  {
+    "input": "Like I said, the project is nearly finished.",
+    "output": "I said, the project is nearly finished."
+  },
+  {
+    "input": "Mira, o sea, bueno, al final no compramos nada.",
+    "output": "al final no compramos nada."
+  },
+  {
+    "input": "Es un coche rojo, o sea, tirando a granate.",
+    "output": "Es un coche tirando a granate."
+  },
+  {
+    "input": "Please ensure you have all your belongings before leaving.",
+    "output": "Please ensure you have all your belongings before leaving."
+  },
+  {
+    "input": "Vale, pues entonces nos vemos luego en el restaurante.",
+    "output": "entonces nos vemos luego en el restaurante."
+  },
+  {
+    "input": "Actually, I think you are right about this.",
+    "output": "I think you are right about this."
+  },
+  {
+    "input": "La cita será a las cuatro. No, a las cinco mejor.",
+    "output": "La cita será a las cinco mejor."
+  },
+  {
+    "input": "Hablé con Roberto. No perdón, con Ricardo sobre el contrato.",
+    "output": "Hablé con Ricardo sobre el contrato."
+  },
+  {
+    "input": "The meeting is on Thursday. No, Friday at noon.",
+    "output": "The meeting is on Friday at noon."
+  },
+  {
+    "input": "Viajamos a Sevilla. No no, a Granada este fin de semana.",
+    "output": "Viajamos a Granada este fin de semana."
+  },
+  {
+    "input": "Nací en mil novecientos ochenta. No, en el ochenta y uno.",
+    "output": "Nací en mil novecientos ochenta y uno."
+  },
+  {
+    "input": "I live in Chicago. No sorry, I live in New York now.",
+    "output": "I live in New York now."
+  },
+  {
+    "input": "Quedamos en la calle Alcalá. No, en la calle Goya.",
+    "output": "Quedamos en la calle Goya."
+  },
+  {
+    "input": "The price is fifty dollars. No no, it is sixty dollars.",
+    "output": "The price is sixty dollars."
+  },
+  {
+    "input": "Llegaré el próximo lunes. No, el martes por la mañana.",
+    "output": "Llegaré el martes por la mañana."
+  },
+  {
+    "input": "Mi gato se llama Zeus. No perdón, se llama Apolo.",
+    "output": "Mi gato se llama Apolo."
+  },
+  {
+    "input": "The train leaves at ten. No, at eleven o'clock precisely.",
+    "output": "The train leaves at eleven o'clock precisely."
+  },
+  {
+    "input": "Estudié medicina. No no, estudié enfermería en realidad.",
+    "output": "Estudié enfermería en realidad."
+  },
+  {
+    "input": "Vamos a comer pizza. No, mejor sushi hoy.",
+    "output": "Vamos a comer sushi hoy."
+  },
+  {
+    "input": "He is from Canada. No, he is from Australia actually.",
+    "output": "He is from Australia."
+  },
+  {
+    "input": "El concierto es el día doce. No perdón, el día trece de mayo.",
+    "output": "El concierto es el día trece de mayo."
+  },
+  {
+    "input": "Lo compré por veinte euros. No, por veinticinco euros al final.",
+    "output": "Lo compré por veinticinco euros al final."
+  },
+  {
+    "input": "They arrived yesterday. No no, they arrived this morning.",
+    "output": "They arrived this morning."
+  },
+  {
+    "input": "Mi prima vive en Valencia. No, vive en Alicante ahora.",
+    "output": "Mi prima vive en Alicante ahora."
+  },
+  {
+    "input": "Se llama Doña Lucía. No perdón, Doña Carmen.",
+    "output": "Se llama Doña Carmen."
+  },
+  {
+    "input": "We need five boxes. No, we need eight boxes total.",
+    "output": "We need eight boxes total."
+  },
+  {
+    "input": "La oficina está en la planta tres. No no, en la planta cinco.",
+    "output": "La oficina está en la planta cinco."
+  },
+  {
+    "input": "Me casé en junio. No, fue en julio de aquel año.",
+    "output": "Me casé en julio de aquel año."
+  },
+  {
+    "input": "The movie starts at eight. No, sorry, at eight thirty.",
+    "output": "The movie starts at eight thirty."
+  },
+  {
+    "input": "I use an iPhone. No, an Android phone for work.",
+    "output": "I use an Android phone for work."
+  },
+  {
+    "input": "Es de color verde. No perdón, azul oscuro.",
+    "output": "Es de color azul oscuro."
+  },
+  {
+    "input": "Te llamo el jueves. No no, el viernes sin falta.",
+    "output": "Te llamo el viernes sin falta."
+  },
+  {
+    "input": "El restaurante se llama El Faro. No, se llama El Puerto.",
+    "output": "El restaurante se llama El Puerto."
+  },
+  {
+    "input": "It costs four pounds. No, five pounds fifty.",
+    "output": "It costs five pounds fifty."
+  },
+  {
+    "input": "Escríbelo en papel. No perdón, mejor en el ordenador.",
+    "output": "Escríbelo en el ordenador."
+  },
+  {
+    "input": "Pesa cinco kilos. No no, siete kilos exactos.",
+    "output": "Pesa siete kilos exactos."
+  },
+  {
+    "input": "The flight is at noon. No, at midnight tonight.",
+    "output": "The flight is at midnight tonight."
+  },
+  {
+    "input": "Acompáñame al banco. No, a la farmacia primero.",
+    "output": "Acompáñame a la farmacia primero."
+  },
+  {
+    "input": "Me gusta el verano. No perdón, prefiero el otoño.",
+    "output": "Prefiero el otoño."
+  },
+  {
+    "input": "She said yes. No, she actually said maybe.",
+    "output": "She said maybe."
+  },
+  {
+    "input": "La maleta es roja. No no, es la maleta negra.",
+    "output": "es la maleta negra."
+  },
+  {
+    "input": "Vivo en el portal siete. No, en el portal nueve.",
+    "output": "Vivo en el portal nueve."
+  },
+  {
+    "input": "The key is under the mat. No, in the flower pot.",
+    "output": "The key is in the flower pot."
+  },
+  {
+    "input": "Viene mi hermano. No perdón, viene mi primo Luis.",
+    "output": "viene mi primo Luis."
+  },
+  {
+    "input": "Son las ocho y media. No no, las nueve y cuarto.",
+    "output": "Son las nueve y cuarto."
+  },
+  {
+    "input": "We are going to Paris. No, we are going to Lyon instead.",
+    "output": "We are going to Lyon instead."
+  },
+  {
+    "input": "Para el proyecto de la oficina de Madrid, no, perdón, de la sede de Barcelona, o sea, de la delegación de Tarragona, ya tenemos el presupuesto listo.",
+    "output": "Para el proyecto de la delegación de Tarragona, ya tenemos el presupuesto listo."
+  },
+  {
+    "input": "Hay que administrarle al paciente cinco miligramos, no, mejor dicho, siete miligramos de Ibuprofeno, no, perdón, de Paracetamol cada seis horas.",
+    "output": "Hay que administrarle al paciente siete miligramos de Paracetamol cada seis horas."
+  },
+  {
+    "input": "We need to schedule the meeting for Tuesday at four, I mean Wednesday at two, actually, let's make it Thursday at nine in the morning.",
+    "output": "We need to schedule the meeting for Thursday at nine in the morning."
+  },
+  {
+    "input": "El informe trimestral indica que las pérdidas fueron de o sea que las ganancias subieron un diez, no, un doce por ciento respecto al año pasado.",
+    "output": "El informe trimestral indica que las ganancias subieron un doce por ciento respecto al año pasado."
+  },
+  {
+    "input": "La cirugía está programada para el lunes, no, perdón, para el martes a las ocho, o sea a las diez de la mañana.",
+    "output": "La cirugía está programada para el martes a las diez de la mañana."
+  },
+  {
+    "input": "The total cost for the software licenses will be five thousand, no, sorry, eight thousand five hundred, or rather, nine thousand dollars.",
+    "output": "The total cost for the software licenses will be nine thousand dollars."
+  },
+  {
+    "input": "La paciente María García, no, perdón, Lucía Fernández tiene alergia a la penicilina, o sea, a la amoxicilina.",
+    "output": "La paciente Lucía Fernández tiene alergia a la amoxicilina."
+  },
+  {
+    "input": "Necesitamos comprar tres impresoras, no, cinco ordenadores, no, perdón, cinco portátiles de última generación para el equipo de diseño.",
+    "output": "Necesitamos comprar cinco portátiles de última generación para el equipo de diseño."
+  },
+  {
+    "input": "The client requested a refund of fifty percent, no, sixty percent, actually, I mean a full refund of the total amount.",
+    "output": "The client requested a full refund of the total amount."
+  },
+  {
+    "input": "El vuelo sale a las siete de la tarde, o sea, a las siete de la mañana del jueves, no, del viernes.",
+    "output": "El vuelo sale a las siete de la mañana del viernes."
+  },
+  {
+    "input": "Para el tratamiento de la hipertensión usaremos Enalapril, no, Losartán de cincuenta, o sea, Losartán de cien miligramos.",
+    "output": "Para el tratamiento de la hipertensión usaremos Losartán de cien miligramos."
+  },
+  {
+    "input": "The marketing campaign should start in June, no, July, sorry, I meant the first week of August without fail.",
+    "output": "The marketing campaign should start in the first week of August without fail."
+  },
+  {
+    "input": "El presupuesto inicial era de veinte mil euros o sea que al final se quedó en quince mil, no, perdón, en dieciocho mil euros netos.",
+    "output": "El presupuesto inicial era de dieciocho mil euros netos."
+  },
+  {
+    "input": "Debemos enviar el contrato a la empresa Tech, no, a Soluciones Globales, no, perdón, a Innova S.A. antes del cierre.",
+    "output": "Debemos enviar el contrato a Innova S.A. antes del cierre."
+  },
+  {
+    "input": "Please increase the dosage to twenty, no, thirty, sorry, forty units of insulin before lunch.",
+    "output": "Please increase the dosage to forty units of insulin before lunch."
+  },
+  {
+    "input": "La reunión con los inversores es en la sala A, no, en la sala B, o sea, en el salón de actos principal.",
+    "output": "La reunión con los inversores es en el salón de actos principal."
+  },
+  {
+    "input": "El paciente presenta dolor en el brazo derecho, o sea, en el izquierdo, no, perdón, en ambos brazos de forma intermitente.",
+    "output": "El paciente presenta dolor en ambos brazos de forma intermitente."
+  },
+  {
+    "input": "We have ten developers, no, twelve, I mean fifteen developers working on the backend infrastructure.",
+    "output": "We have fifteen developers working on the backend infrastructure."
+  },
+  {
+    "input": "La entrega será el próximo mes de marzo, no, abril, o sea, la primera quincena de mayo.",
+    "output": "La entrega será la primera quincena de mayo."
+  },
+  {
+    "input": "Hay que revisar el servidor uno, no, el servidor secundario, perdón, el servidor principal de la base de datos.",
+    "output": "Hay que revisar el servidor principal de la base de datos."
+  },
+  {
+    "input": "The deadline is Monday at noon, no, Tuesday EOD, actually, let's stick to Wednesday morning.",
+    "output": "The deadline is Wednesday morning."
+  },
+  {
+    "input": "El diagnóstico es una rotura de fibras, no, un esguince leve, o sea, una inflamación del tendón de Aquiles.",
+    "output": "El diagnóstico es una inflamación del tendón de Aquiles."
+  },
+  {
+    "input": "La rentabilidad subió un dos por ciento, no, un cinco, perdón, un tres coma cinco por ciento en el último trimestre.",
+    "output": "La rentabilidad subió un tres coma cinco por ciento en el último trimestre."
+  },
+  {
+    "input": "We need to hire two senior engineers, no, three, wait, four senior engineers by the end of the year.",
+    "output": "We need to hire four senior engineers by the end of the year."
+  },
+  {
+    "input": "La paciente debe tomar una cápsula, no, dos cápsulas al día.",
+    "output": "La paciente debe tomar dos cápsulas al día."
+  },
+  {
+    "input": "El código del producto es el A45, no, perdón, el B78, o sea, el C90 que es el nuevo modelo.",
+    "output": "El código del producto es el C90 que es el nuevo modelo."
+  },
+  {
+    "input": "Our quarterly revenue reached one million, no, one point two, I mean one point five million euros.",
+    "output": "Our quarterly revenue reached one point five million euros."
+  },
+  {
+    "input": "Se requiere una ecografía, o sea, una radiografía, no, perdón, una resonancia magnética urgente.",
+    "output": "Se requiere una resonancia magnética urgente."
+  },
+  {
+    "input": "El contrato tiene una duración de tres años, no, de cinco años, o sea, se renovará anualmente.",
+    "output": "El contrato tiene una duración de cinco años. Se renovará anualmente."
+  },
+  {
+    "input": "The patient is seventy years old, no, seventy-five, sorry, I meant eighty-two years old.",
+    "output": "The patient is eighty-two years old."
+  },
+  {
+    "input": "Quedamos en la cafetería, no, en el restaurante de la esquina, o sea, mejor directamente en la oficina central.",
+    "output": "Quedamos directamente en la oficina central."
+  },
+  {
+    "input": "El nivel de azúcar es de ciento veinte, no, ciento sesenta, o sea, ciento ochenta en ayunas.",
+    "output": "El nivel de azúcar es de ciento ochenta en ayunas."
+  },
+  {
+    "input": "We are targeting the European market, no, the Asian market, or rather, the Global market specifically.",
+    "output": "We are targeting the Global market specifically."
+  },
+  {
+    "input": "La factura se pagó el día diez, no, el doce, perdón, el quince del mes pasado.",
+    "output": "La factura se pagó el día quince del mes pasado."
+  },
+  {
+    "input": "Se recetó Amoxicilina, no, perdón, Azitromicina, o sea, Clitromicina de quinientos miligramos.",
+    "output": "Se recetó Clitromicina de quinientos miligramos."
+  },
+  {
+    "input": "The error is in line forty, no, forty-two, I mean fifty-six of the script.",
+    "output": "The error is in line fifty-six of the script."
+  },
+  {
+    "input": "Para completar el registro necesita el DNI, no, el pasaporte, o sea, el certificado de residencia válido.",
+    "output": "Para completar el registro necesita el certificado de residencia válido."
+  },
+  {
+    "input": "La temperatura del paciente es de treinta y ocho, no, treinta y nueve, perdón, treinta y siete grados y medio.",
+    "output": "La temperatura del paciente es de treinta y siete grados y medio."
+  },
+  {
+    "input": "The project budget is fifty thousand, no, sixty, sorry, seventy-five thousand dollars total.",
+    "output": "The project budget is seventy-five thousand dollars total."
+  },
+  {
+    "input": "Debemos aplicar el descuento del diez por ciento, no, del quince, o sea, del veinte por ciento a los clientes VIP.",
+    "output": "Debemos aplicar el descuento del veinte por ciento a los clientes VIP."
+  },
+  {
+    "input": "Hola Juan mira te quería comentar sobre la reunión de las tres eh no espera de las cuatro mejor quedamos en la sala grande para revisar el presupuesto del trimestre que viene.",
+    "output": "Hola Juan te quería comentar sobre la reunión de las cuatro mejor quedamos en la sala grande para revisar el presupuesto del trimestre que viene."
+  },
+  {
+    "input": "Patient presents with uh persistent cough and slight fever for three days no make that five days since last Friday and reports tenderness in the lower abdomen area.",
+    "output": "Patient presents with persistent cough and slight fever for five days since last Friday and reports tenderness in the lower abdomen area."
+  },
+  {
+    "input": "Para las flores del evento necesito que encargues cincuenta rosas rojas ah no perdón blancas y que las traigan el jueves a primera hora sin falta por la puerta trasera.",
+    "output": "Para las flores del evento necesito que encargues cincuenta rosas blancas y que las traigan el jueves a primera hora sin falta por la puerta trasera."
+  },
+  {
+    "input": "The client wants the logo to be blue or maybe a darker shade like navy blue actually let's stick with the original brand guidelines and use the hex code provided in the PDF.",
+    "output": "The client wants the logo to use the hex code provided in the PDF."
+  },
+  {
+    "input": "Dile a Recursos Humanos que el candidato para el puesto de mmm analista de datos no para el de ingeniero de software viene mañana a las diez de la mañana.",
+    "output": "Dile a Recursos Humanos que el candidato para el puesto de ingeniero de software viene mañana a las diez de la mañana."
+  },
+  {
+    "input": "I'm looking at the error log and it seems the server crashed at 2 PM wait no it says 14:30 in the system report so we need to check the logs from that specific window.",
+    "output": "I'm looking at the error log and it seems the server crashed at 14:30 in the system report so we need to check the logs from that specific window."
+  },
+  {
+    "input": "El paciente presenta una inflamación en el brazo izquierdo ay perdón en el derecho cerca de la muñeca y requiere una radiografía urgente para descartar cualquier tipo de fractura ósea.",
+    "output": "El paciente presenta una inflamación en el brazo derecho cerca de la muñeca y requiere una radiografía urgente para descartar cualquier tipo de fractura ósea."
+  },
+  {
+    "input": "Hey check the inventory for the laptop stands we need 20 units for the new office wait I just checked the mail and we actually need 25 units sent by Friday.",
+    "output": "Hey check the inventory for the laptop stands we need 25 units sent by Friday."
+  },
+  {
+    "input": "Escucha para la cena del sábado he reservado en el restaurante italiano el de la plaza no el que está al lado del cine que es más tranquilo para hablar.",
+    "output": "Escucha para la cena del sábado he reservado en el restaurante italiano el que está al lado del cine que es más tranquilo para hablar."
+  },
+  {
+    "input": "So the plan for the weekend is for everyone to meet at the park around noon or maybe one o'clock would be better so people have time to eat lunch first.",
+    "output": "So the plan for the weekend is for everyone to meet at the park around one o'clock so people have time to eat lunch first."
+  },
+  {
+    "input": "El informe trimestral debe estar listo para el miércoles a mediodía sin falta porque el jefe lo quiere revisar antes de la junta del jueves por la mañana.",
+    "output": "El informe trimestral debe estar listo para el miércoles a mediodía sin falta porque el jefe lo quiere revisar antes de la junta del jueves por la mañana."
+  },
+  {
+    "input": "Necesito que limpies la base de datos de los clientes antiguos o sea los que no han comprado nada desde el año dos mil veinte no perdona desde el dos mil dieciocho.",
+    "output": "Necesito que limpies la base de datos de los clientes antiguos los que no han comprado nada desde el dos mil dieciocho."
+  },
+  {
+    "input": "Please ensure all the safety protocols are followed during the installation process tomorrow morning and send me a confirmation email once the team has finished the setup.",
+    "output": "Please ensure all the safety protocols are followed during the installation process tomorrow morning and send me a confirmation email once the team has finished the setup."
+  },
+  {
+    "input": "La medicación debe tomarse cada seis horas no mejor cada ocho horas para evitar náuseas y hay que controlar la presión sanguínea del paciente cada dos horas durante el turno.",
+    "output": "La medicación debe tomarse cada ocho horas para evitar náuseas y hay que controlar la presión sanguínea del paciente cada dos horas durante el turno."
+  },
+  {
+    "input": "El coche está haciendo un ruido raro mmm como un clac clac en la parte de atrás no perdón suena más bien en la rueda delantera derecha cuando giro el volante.",
+    "output": "El coche está haciendo un ruido raro como un clac clac suena más bien en la rueda delantera derecha cuando giro el volante."
+  },
+  {
+    "input": "I think we should move the deadline to next Tuesday because the design team needs more time for the final renders and the client hasn't approved the copy yet.",
+    "output": "I think we should move the deadline to next Tuesday because the design team needs more time for the final renders and the client hasn't approved the copy yet."
+  },
+  {
+    "input": "Mañana tenemos que ir a visitar la obra a las ocho de la mañana ah no que el arquitecto no puede hasta las diez así que nos vemos directamente allí en la entrada principal.",
+    "output": "Mañana tenemos que ir a visitar la obra a las diez así que nos vemos directamente allí en la entrada principal."
+  },
+  {
+    "input": "Estaba pensando en comprar el billete de avión para el lunes diecisiete no espera el lunes es dieciséis para llegar con tiempo a la conferencia del martes por la mañana.",
+    "output": "Estaba pensando en comprar el billete de avión para el lunes dieciséis para llegar con tiempo a la conferencia del martes por la mañana."
+  },
+  {
+    "input": "When you get to the office please print the handouts for the workshop and make sure there are thirty copies oh wait we actually invited forty people so make it forty copies.",
+    "output": "When you get to the office please print the handouts for the workshop and make sure there are forty copies."
+  },
+  {
+    "input": "La herida del paciente parece estar sanando bien aunque todavía hay algo de eh secreción y debemos continuar con las curas diarias cada mañana durante otros cinco días.",
+    "output": "La herida del paciente parece estar sanando bien aunque todavía hay algo de secreción y debemos continuar con las curas diarias cada mañana durante otros cinco días."
+  },
+  {
+    "input": "The presentation is scheduled for Room 402 but it seems there's a leak there so we're moving it to Room 105 instead starting at exactly 9:30 AM.",
+    "output": "The presentation is scheduled for Room 105 instead starting at exactly 9:30 AM."
+  },
+  {
+    "input": "Si vas al supermercado compra leche desnatada no mejor semidesnatada que a los niños les gusta más y no te olvides de traer el pan de molde ese integral tan rico.",
+    "output": "Si vas al supermercado compra leche semidesnatada que a los niños les gusta más y no te olvides de traer el pan de molde ese integral tan rico."
+  },
+  {
+    "input": "We need to update the spreadsheet with the latest sales figures for the month of June or rather July since we just finished the closing for last month yesterday.",
+    "output": "We need to update the spreadsheet with the latest sales figures for the month of July since we just finished the closing for last month yesterday."
+  },
+  {
+    "input": "Para el viaje a Madrid he pensado que vayamos en tren no espera en coche es mejor porque así podemos llevar todas las maletas de las muestras sin preocuparnos del peso.",
+    "output": "Para el viaje a Madrid he pensado que vayamos en coche es mejor porque así podemos llevar todas las maletas de las muestras sin preocuparnos del peso."
+  },
+  {
+    "input": "The patient has a history of high blood pressure and mentioned a sharp pain in their chest no wait not chest they said it was a sharp pain in the upper back.",
+    "output": "The patient has a history of high blood pressure and mentioned a sharp pain in the upper back."
+  },
+  {
+    "input": "Hola Luis sobre el presupuesto que te envié ayer olvida el archivo PDF hay un error en la tabla de costes y te voy a mandar un Excel corregido en cinco minutos.",
+    "output": "Hola Luis sobre el presupuesto que te envié ayer olvida el archivo PDF hay un error en la tabla de costes y te voy a mandar un Excel corregido en cinco minutos."
+  },
+  {
+    "input": "Let's meet at the coffee shop across from the station at 5 PM oh wait I have a call then let's make it 6 PM if that works for you.",
+    "output": "Let's meet at the coffee shop across from the station at 6 PM if that works for you."
+  },
+  {
+    "input": "El seminario de formación será en el aula magna no espera en la sala de juntas del segundo piso para que estemos más cómodos y tengamos acceso al proyector nuevo.",
+    "output": "El seminario de formación será en la sala de juntas del segundo piso para que estemos más cómodos y tengamos acceso al proyector nuevo."
+  },
+  {
+    "input": "I need you to call the supplier and cancel the order for the blue chairs and ask them if they have the same model in grey or black instead.",
+    "output": "I need you to call the supplier and cancel the order for the blue chairs and ask them if they have the same model in grey or black instead."
+  },
+  {
+    "input": "Recuerda que para entrar en el edificio necesitas el código de seguridad que es cuatro cinco sesenta no perdón es cuatro cinco ochenta y seis y luego pulsas la tecla almohadilla.",
+    "output": "Recuerda que para entrar en el edificio necesitas el código de seguridad que es cuatro cinco ochenta y seis y luego pulsas la tecla almohadilla."
+  },
+  {
+    "input": "The server logs show multiple failed login attempts from an unknown IP address starting at midnight so we should probably block that range immediately to be safe.",
+    "output": "The server logs show multiple failed login attempts from an unknown IP address starting at midnight so we should probably block that range immediately to be safe."
+  },
+  {
+    "input": "En la dictada de hoy para el paciente Martínez eh vamos a cambiar la dosis de enalapril a diez miligramos no a veinte miligramos una vez al día por la mañana.",
+    "output": "En la dictada de hoy para el paciente Martínez vamos a cambiar la dosis de enalapril a veinte miligramos una vez al día por la mañana."
+  },
+  {
+    "input": "If you are coming to the party can you bring some ice and maybe some soft drinks because we have plenty of food but we are running low on beverages.",
+    "output": "If you are coming to the party can you bring some ice and maybe some soft drinks because we have plenty of food but we are running low on beverages."
+  },
+  {
+    "input": "Pásame el contacto del proveedor de maderas no del de metales que el de maderas ya lo tengo y necesito pedir presupuesto para la estructura del porche de la casa nueva.",
+    "output": "Pásame el contacto del proveedor de metales que el de maderas ya lo tengo y necesito pedir presupuesto para la estructura del porche de la casa nueva."
+  },
+  {
+    "input": "The main focus of today's meeting is the marketing strategy for the new product launch and we need to assign roles for the social media campaign by EOD.",
+    "output": "The main focus of today's meeting is the marketing strategy for the new product launch and we need to assign roles for the social media campaign by EOD."
+  },
+  {
+    "input": "He revisado el contrato y creo que el punto cinco punto dos eh no el cinco punto tres está mal redactado y puede darnos problemas legales en el futuro próximo.",
+    "output": "He revisado el contrato y creo que el punto cinco punto tres está mal redactado y puede darnos problemas legales en el futuro próximo."
+  },
+  {
+    "input": "Para el taller de cocina de esta tarde acuérdate de traer tu propio delantal y un cuchillo de chef no espera cuchillo no hace falta que allí nos prestan todo el material.",
+    "output": "Para el taller de cocina de esta tarde acuérdate de traer tu propio delantal y no hace falta que allí nos prestan todo el material."
+  },
+  {
+    "input": "The surgery is scheduled for 8:00 AM sharp so please make sure the patient is prepped and the surgical team is ready at least thirty minutes before the start time.",
+    "output": "The surgery is scheduled for 8:00 AM sharp so please make sure the patient is prepped and the surgical team is ready at least thirty minutes before the start time."
+  },
+  {
+    "input": "Dile a María que no venga el lunes que venga el martes por la tarde no mejor el lunes a primera hora que tenemos mucho trabajo acumulado de esta semana pasada.",
+    "output": "Dile a María que venga el lunes a primera hora que tenemos mucho trabajo acumulado de esta semana pasada."
+  },
+  {
+    "input": "Hay un problema con la entrega del pedido número cuatro mil quinientos no seis mil quinientos que dice el transportista que la dirección está incompleta y no encuentra el bloque.",
+    "output": "Hay un problema con la entrega del pedido número seis mil quinientos que dice el transportista que la dirección está incompleta y no encuentra el bloque."
+  },
+  {
+    "input": "Hola ¿cómo estás hoy?",
+    "output": "Hola ¿cómo estás hoy?"
+  },
+  {
+    "input": "I will see you tomorrow at the office.",
+    "output": "I will see you tomorrow at the office."
+  },
+  {
+    "input": "No tengo tiempo para esto ahora.",
+    "output": "No tengo tiempo para esto ahora."
+  },
+  {
+    "input": "The weather is quite nice today.",
+    "output": "The weather is quite nice today."
+  },
+  {
+    "input": "Pídele perdón a tu hermana por lo que hiciste.",
+    "output": "Pídele perdón a tu hermana por lo que hiciste."
+  },
+  {
+    "input": "Where is the nearest train station?",
+    "output": "Where is the nearest train station?"
+  },
+  {
+    "input": "Me gusta mucho el café solo.",
+    "output": "Me gusta mucho el café solo."
+  },
+  {
+    "input": "No está bien lo que estás diciendo.",
+    "output": "No está bien lo que estás diciendo."
+  },
+  {
+    "input": "Please send the report by Friday.",
+    "output": "Please send the report by Friday."
+  },
+  {
+    "input": "La casa queda al final de la calle.",
+    "output": "La casa queda al final de la calle."
+  },
+  {
+    "input": "Everything looks good to me.",
+    "output": "Everything looks good to me."
+  },
+  {
+    "input": "Mañana será un día muy largo.",
+    "output": "Mañana será un día muy largo."
+  },
+  {
+    "input": "Is the meeting still at three o'clock?",
+    "output": "Is the meeting still at three o'clock?"
+  },
+  {
+    "input": "No te preocupes por el resultado.",
+    "output": "No te preocupes por el resultado."
+  },
+  {
+    "input": "Comemos a las dos.",
+    "output": "Comemos a las dos."
+  },
+  {
+    "input": "I don't think that's true.",
+    "output": "I don't think that's true."
+  },
+  {
+    "input": "¿a qué hora es? A las 5, no, a las 6",
+    "output": "¿a qué hora es? A las 6"
+  },
+  {
+    "input": "It costs twenty, sorry, thirty dollars.",
+    "output": "It costs thirty dollars."
+  },
+  {
+    "input": "Mi número es el 622, perdón, 633 44 55.",
+    "output": "Mi número es el 633 44 55."
+  },
+  {
+    "input": "¡Qué alegría, no, qué emoción verte!",
+    "output": "¡Qué emoción verte!"
+  },
+  {
+    "input": "Vive en la calle Mayor, no, calle Menor 14.",
+    "output": "Vive en la calle Menor 14."
+  },
+  {
+    "input": "The date is July 5th, no, July 6th.",
+    "output": "The date is July 6th."
+  },
+  {
+    "input": "Te echo de menos, bueno, te echo mucho de menos.",
+    "output": "te echo mucho de menos."
+  },
+  {
+    "input": "¿Vienes el lunes? Perdón, ¿vienes el martes?",
+    "output": "¿Vienes el martes?"
+  },
+  {
+    "input": "Trae dos botellas, no, mejor trae cuatro.",
+    "output": "Trae cuatro."
+  },
+  {
+    "input": "I love you, well, I really love you.",
+    "output": "I really love you."
+  },
+  {
+    "input": "Llamé a las doce, no, a la una.",
+    "output": "Llamé a la una."
+  },
+  {
+    "input": "¡Es increíble, perdón, es espectacular!",
+    "output": "¡Es espectacular!"
+  },
+  {
+    "input": "The price is five, no, four euros.",
+    "output": "The price is four euros."
+  },
+  {
+    "input": "Son las ocho, no, las nueve y cuarto.",
+    "output": "Son las nueve y cuarto."
+  },
+  {
+    "input": "I need the blue one, sorry, the red one.",
+    "output": "I need the red one."
+  },
+  {
+    "input": "Estoy cansado, bueno, estoy agotado.",
+    "output": "estoy agotado."
+  },
+  {
+    "input": "¿Quieres pan? No, ¿quieres fruta?",
+    "output": "¿quieres fruta?"
+  },
+  {
+    "input": "I have two dogs, no, three dogs.",
+    "output": "I have three dogs."
+  },
+  {
+    "input": "Su apellido es García, perdón, Garcés.",
+    "output": "Su apellido es Garcés."
+  },
+  {
+    "input": "¡Cuidado con el perro, no, con el gato!",
+    "output": "¡Cuidado con el gato!"
+  },
+  {
+    "input": "Call me at five, no, six o'clock.",
+    "output": "Call me at six o'clock."
+  },
+  {
+    "input": "Quiero el azul, no, el verde.",
+    "output": "Quiero el verde."
+  },
+  {
+    "input": "We went to Madrid, no, to Barcelona.",
+    "output": "We went to Barcelona."
+  },
+  {
+    "input": "Te quiero, perdón, te adoro.",
+    "output": "Te adoro."
+  }
+]

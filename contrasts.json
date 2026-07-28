@@ -1,0 +1,3971 @@
+[
+  {
+    "input": "mira voy a comprar dos barras de pan no espera trae tres que viene mi hermana a cenar luego",
+    "output": "Compra 3 barras de pan, que viene mi hermana a cenar luego.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "puedes reservar para el viernes a las ocho espera no mejor el sábado a la misma hora para cinco personas",
+    "output": "Reserva para el sábado a las 8 para 5 personas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "dile a juan que la entrega es en la calle mayor espera no en la calle alfonso dieciocho mañana por la mañana",
+    "output": "Dile a Juan que la entrega es en la calle Alfonso 18 mañana por la mañana.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la cita con el dentista es a las cinco y media espera no a las seis que me he confundido al mirar el calendario",
+    "output": "La cita con el dentista es a las 6.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "te veo en la puerta del cine a las siete no espera mejor a las siete y cuarto para que me dé tiempo",
+    "output": "Te veo en la puerta del cine a las 7:15.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "necesitamos comprar diez archivadores azules espera mejor doce porque han llegado dos empleados nuevos a la oficina hoy",
+    "output": "Necesitamos comprar 12 archivadores azules.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el examen de matemáticas es el lunes espera no el martes a primera hora en el aula magna",
+    "output": "El examen de matemáticas es el martes a primera hora en el aula magna.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el cumpleaños de sofía es el día doce espera no el trece de este mes avisale a todo el grupo",
+    "output": "El cumpleaños de Sofía es el 13 de este mes, avísale a todo el grupo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "envía el paquete a valencia espera no a sevilla que el cliente ha cambiado la dirección de envío",
+    "output": "Envía el paquete a Sevilla.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "quedamos en la plaza de colón espera no en la plaza de españa que está más cerca del restaurante",
+    "output": "Quedamos en la plaza de España.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "mañana iré a verte a las cuatro no espera a las cinco porque tengo que pasar por el banco antes",
+    "output": "Mañana iré a verte a las 5 porque tengo que pasar por el banco.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "compra un kilo de manzanas espera no mejor dos kilos que están de oferta y a los niños les encantan",
+    "output": "Compra 2 kilos de manzanas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "dile a marcos que le debo veinte euros espera no treinta que ayer me pagó el almuerzo también",
+    "output": "Dile a Marcos que le debo 30 euros.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la conferencia empieza a las nueve espera no a las nueve y media según el último correo que han enviado",
+    "output": "La conferencia empieza a las 9:30.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "vamos a pedir pizza de jamón y queso espera no mejor una barbacoa para compartir entre todos",
+    "output": "Vamos a pedir una pizza barbacoa para compartir.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "hemos quedado con lucía a las seis no espera a las seis y media en la boca del metro",
+    "output": "Hemos quedado con Lucía a las 6:30 en la boca del metro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "pon en la lista cuatro cartones de leche espera no cinco que se gasta muy rápido aquí en casa",
+    "output": "Pon en la lista 5 cartones de leche.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la revisión del coche es el jueves espera no el viernes por la mañana a las once",
+    "output": "La revisión del coche es el viernes a las 11.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el código de la alarma es cuatro cinco cero espera no es cuatro cinco uno que lo acaban de cambiar",
+    "output": "El código de la alarma es 451.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el tren llega a las diez y diez no espera a las diez y veinte que viene con un poco de retraso",
+    "output": "El tren llega a las 10:20.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "necesito que traigas dos carpetas rojas espera no tres para el informe trimestral de la empresa",
+    "output": "Trae 3 carpetas rojas para el informe trimestral.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la boda de marta es en junio espera no en julio el día quince en la finca de afuera",
+    "output": "La boda de Marta es el 15 de julio en la finca.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la temperatura del horno debe estar a ciento ochenta espera no a doscientos grados para que el bizcocho suba bien",
+    "output": "La temperatura del horno debe estar a 200 grados.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "invita a ocho personas a la cena espera no a diez que me he olvidado de incluir a mis primos",
+    "output": "Invita a 10 personas a la cena.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el recibo de la luz es de noventa euros espera no de cien que han cobrado el mantenimiento también",
+    "output": "El recibo de la luz es de 100 euros.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el partido de fútbol empieza a las ocho espera no a las nueve porque lo han retrasado por la lluvia",
+    "output": "El partido de fútbol empieza a las 9.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "tienes que tomar dos pastillas al día espera no tres una después de cada comida principal",
+    "output": "Tienes que tomar 3 pastillas al día, una después de cada comida.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la contraseña del wifi es casa dos mil veinte espera no casa dos mil veintiuno prueba ahora",
+    "output": "La contraseña del wifi es casa2021.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "quedan cinco minutos para que empiece espera no diez minutos que acaban de anunciar un retraso en la megafonía",
+    "output": "Quedan 10 minutos para que empiece.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el color de las paredes será gris espera no blanco roto que dará mucha más luz al salón",
+    "output": "El color de las paredes será blanco roto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la habitación del hotel es la trescientos cuatro espera no la trescientos diez que tiene vistas al mar",
+    "output": "La habitación del hotel es la 310.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "había apuntado que vivías en el número doce espera no en el catorce de la misma calle",
+    "output": "Apuntado que vives en el número 14.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "tráeme un zumo de naranja espera no de piña que hoy tengo el estómago un poco revuelto",
+    "output": "Tráeme un zumo de piña.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la clase de yoga es a las seis de la tarde espera no a las siete hoy de forma excepcional",
+    "output": "La clase de yoga es a las 19:00 hoy.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "hay que comprar seis botellas de agua espera no ocho para que no falte durante la caminata",
+    "output": "Hay que comprar 8 botellas de agua.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el restaurante se llama la pampa espera no el gaucho que me he equivocado al decirte el nombre",
+    "output": "El restaurante se llama El Gaucho.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "mi número de teléfono nuevo termina en cinco espera no en seis que siempre me confundo al darlo",
+    "output": "Mi número de teléfono nuevo termina en 6.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "tienes que girar en la segunda calle espera no en la tercera a la derecha justo después del banco",
+    "output": "Gira en la tercera calle a la derecha después del banco.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la película dura una hora y media espera no dos horas que he mirado mal la cartelera",
+    "output": "La película dura 2 horas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el precio del menú es de doce euros no espera de catorce euros los fines de semana",
+    "output": "El precio del menú es de 14 euros los fines de semana.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el nombre del contacto es carlos peña espera no carlos pérez que me he equivocado de apellido en la agenda",
+    "output": "El nombre del contacto es Carlos Pérez.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "tengo cita con el peluquero el lunes espera no el miércoles a las cinco para cortarme el pelo",
+    "output": "Tengo cita con el peluquero el miércoles a las 17:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "ponme medio kilo de chopped espera no un kilo entero para los bocadillos de los niños mañana",
+    "output": "Ponme 1 kilo de chopped.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "eh mira dile a javier que por favor espera en la recepción que ya voy bajando con los papeles para la firma de la hipoteca",
+    "output": "Dile a Javier que espere en la recepción, ya bajo con los papeles para la firma.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "puedes llamar a la clínica y preguntar cómo va la lista de espera para la operación de la rodilla de mi abuela por favor",
+    "output": "¿Puedes preguntar cómo va la lista de espera para la operación de la rodilla de mi abuela?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la cena todavía no está lista así que espera a que termine de cocinarse el pollo antes de poner la mesa porque falta mucho",
+    "output": "Espera a que termine de cocinirse el pollo antes de poner la mesa.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "hola julia oye espera un segundo no salgas de casa todavía que me he olvidado las llaves y tengo que volver a por ellas",
+    "output": "Espera un segundo, no salgas de casa todavía que me he olvidado las llaves.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "creo que el cliente espera una respuesta inmediata sobre el presupuesto de la reforma técnica de la oficina central pero no tengo los datos",
+    "output": "El cliente espera una respuesta inmediata sobre el presupuesto de la reforma.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile al repartidor que si no estoy que espera cinco minutos en el portal que estoy aparcando el coche a la vuelta de la esquina",
+    "output": "Dile al repartidor que espere 5 minutos en el portal, estoy aparcando a la vuelta.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "mañana hay mucha espera en la seguridad social así que mejor ve temprano para que no te den las uvas allí sentado esperando",
+    "output": "Mañana hay mucha espera en la Seguridad Social, ve temprano.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que pasen las fiestas para comprar el televisor nuevo que seguro que ponen mejores ofertas en las rebajas de enero o febrero",
+    "output": "Espera a que pasen las fiestas para comprar el televisor nuevo por las rebajas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "no entres todavía al despacho que el jefe espera a los auditores externos y me ha dicho que no quiere ninguna interrupción por ahora",
+    "output": "No entres al despacho, el jefe espera a los auditores y no quiere interrupciones.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "vale amor espera que busque un sitio para aparcar y te devuelvo la llamada en dos minutos para terminar de organizar lo del viaje",
+    "output": "Espera que busque sitio para aparcar y te devuelvo la llamada.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a sofía que espera a que salga el sol para tender la ropa que el cielo está muy nublado y va a llover",
+    "output": "Dile a Sofía que espere a que salga el sol para tender la ropa.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "marcos dice que la sala de espera está llena de gente y que todavía no han llamado a nadie para la consulta del médico",
+    "output": "La sala de espera está llena y todavía no han llamado a nadie.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera un poco antes de actualizar el software del ordenador no vaya a ser que se borren todos los archivos de la contabilidad anual",
+    "output": "Espera un poco antes de actualizar el software del ordenador.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "oye espera a que lleguemos todos para abrir los regalos de cumpleaños de la niña que queremos estar todos presentes en el salón",
+    "output": "Espera a que lleguemos todos para abrir los regalos de la niña.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la directora espera que el informe de ventas del tercer trimestre esté terminado para la reunión del lunes a primera hora sin falta",
+    "output": "La directora espera que el informe de ventas esté terminado para el lunes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "creo que hay una lista de espera muy larga para el curso de fotografía digital en el centro cultural de la calle mayor",
+    "output": "Hay una lista de espera muy larga para el curso de fotografía digital.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera en la cola del cine que ya estoy llegando con las palomitas y las bebidas para que no perdamos los asientos centrales",
+    "output": "Espera en la cola del cine, ya llego con las palomitas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile al fontanero que espera un momento fuera que el perro está suelto y tengo que encerrarlo en la cocina antes de que entre",
+    "output": "Dile al fontanero que espere fuera mientras encierro al perro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que el semáforo se ponga en verde antes de cruzar la calle con el carrito del bebé que los coches van rápido",
+    "output": "Espera a que el semáforo esté en verde antes de cruzar con el bebé.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "mi madre espera que vayamos a comer a su casa el domingo para celebrar el santo del abuelo así que no hagas planes",
+    "output": "Mi madre espera que vayamos a comer a su casa el domingo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera que me ponga los zapatos y salimos pitando para la estación que si no vamos a perder el tren de las diez",
+    "output": "Espera que me ponga los zapatos y salimos para la estación.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "puedes decirle a raúl que espera sentado en el banco de la entrada que la oficina está cerrada por el descanso del café",
+    "output": "Dile a Raúl que espere en el banco de la entrada, la oficina está cerrada por descanso.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la espera en urgencias fue eterna ayer por la noche estuvimos casi cuatro horas hasta que nos atendió un médico de guardia",
+    "output": "La espera en urgencias fue muy larga ayer, estuvimos casi 4 horas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que se enfríe la tarta de chocolate antes de desmoldarla que si no se va a romper todo el bizcocho caliente",
+    "output": "Espera a que se enfríe la tarta antes de desmoldarla.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "creo que el profesor espera que le entreguemos el trabajo de historia hoy por la tarde a través de la plataforma virtual",
+    "output": "El profesor espera que entreguemos el trabajo de historia hoy por la tarde.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera que voy a consultar la agenda para ver si tengo libre el jueves que viene para ir a cenar con vosotros",
+    "output": "Espera que consulte mi agenda para ver si puedo cenar el jueves.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a carmen que espera en la cafetería de abajo que el ascensor no funciona y tardaré un poco en bajar por las escaleras",
+    "output": "Dile a Carmen que espere en la cafetería, el ascensor no funciona.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que confirmen el vuelo para reservar el hotel en londres no sea que cancelen el viaje por la huelga de mañana",
+    "output": "Espera a que confirmen el vuelo para reservar el hotel.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la espera para conseguir mesa en este restaurante siempre es de media hora por lo menos los fines de semana de verano",
+    "output": "La espera para mesa en este restaurante es de al menos media hora.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera un momento no cuelgues el teléfono que te paso con el responsable del departamento de facturación para que hables con él",
+    "output": "Espera un momento, no cuelgues, te paso con el responsable de facturación.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "luis espera que le devuelvas el libro de matemáticas mañana en clase porque tiene que estudiar para el examen final del viernes",
+    "output": "Luis espera que le devuelvas el libro de matemáticas mañana.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que termine la lluvia para salir a pasear al parque que el suelo está muy embarrado y nos vamos a manchar",
+    "output": "Espera a que deje de llover para salir al parque.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile al mensajero que espera en el muelle de carga que ya va el mozo con el albarán firmado para recoger el paquete",
+    "output": "Dile al mensajero que espere en el muelle de carga que ya van con el albarán.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que bajen los precios de la gasolina para llenar el depósito del coche que han dicho que el lunes baja",
+    "output": "Espera a que baje el precio de la gasolina para llenar el depósito.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la paciente espera los resultados de la analítica de sangre sentada en el pasillo de la segunda planta cerca de enfermería",
+    "output": "La paciente espera los resultados de la analítica en el pasillo de la segunda planta.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera que limpie la mesa antes de poner los platos que hay migas por todas partes de cuando los niños desayunaron hoy",
+    "output": "Espera que limpie la mesa antes de poner los platos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a marta que espera en la puerta del metro que me he retrasado un poco por el tráfico que hay en el centro",
+    "output": "Dile a Marta que espere en la puerta del metro, me he retrasado por el tráfico.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que cierre la tienda para hablar con el dueño sobre el puesto de trabajo que me comentaste el otro día",
+    "output": "Espera a que cierre la tienda para hablar con el dueño sobre el trabajo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "mi jefe espera un aumento de la producción este mes después de haber instalado las máquinas nuevas en la fábrica de cartón",
+    "output": "Mi jefe espera un aumento de la producción este mes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera que busque las llaves en el bolso que no las encuentro y estoy cargada con todas las bolsas de la compra",
+    "output": "Espera que busque las llaves en el bolso, estoy cargada.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a diego que espera a que le llamen por el megáfono para entrar en la sala de embarque del aeropuerto de barajas",
+    "output": "Dile a Diego que espere a que le llamen por el megáfono para embarcar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la espera en la peluquería se me está haciendo eterna porque hay tres personas delante de mí y solo hay un peluquero",
+    "output": "La espera en la peluquería es muy larga, hay tres personas delante de mí.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera un segundo que anote tu número de teléfono en un papel para que no se me olvide llamarte esta misma tarde",
+    "output": "Espera un segundo que anote tu número para llamarte esta tarde.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile al técnico que espera en la entrada que ya le abro el garaje para que pueda revisar la caldera de la calefacción",
+    "output": "Dile al técnico que espere en la entrada, ya le abro el garaje.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que el médico me dé el alta definitiva para planear el viaje a la montaña con los niños este verano",
+    "output": "Espera a que el médico me dé el alta para planear el viaje a la montaña.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "hey honey pick up some milk wait no get almond milk actually because my stomach has been acting up lately",
+    "output": "Pick up almond milk, my stomach has been acting up lately.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "let's meet at the library at four wait actually make it five so I have time to finish my laundry first",
+    "output": "Let's meet at the library at 5 so I have time to finish my laundry.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "i need you to call dr smith wait i mean dr jones to reschedule my physical for next month please",
+    "output": "Call Dr. Jones to reschedule my physical for next month.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the flight departs at six wait no it leaves at eight thirty so we don't have to rush to the airport",
+    "output": "The flight departs at 8:30 so we don't have to rush to the airport.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "we should go to the italian place wait let's do the sushi spot instead since they have those great rolls",
+    "output": "We should go to the sushi spot instead since they have those great rolls.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "can you order three pizzas wait actually order five pizzas because the neighbors are coming over with their kids too",
+    "output": "Order 5 pizzas because the neighbors are coming over with their kids.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the wifi password is guest one two three wait it is actually admin four five six i just checked the router",
+    "output": "The wifi password is admin456.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "drop the package off at the post office wait no take it to ups because it's cheaper for international shipping",
+    "output": "Take the package to UPS because it's cheaper for international shipping.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "bring your black shoes wait no bring the brown boots because it might rain while we are hiking later today",
+    "output": "Bring the brown boots because it might rain while we are hiking later today.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "tell mark the meeting is in room b wait it's in the conference hall across the street i just saw the update",
+    "output": "Tell Mark the meeting is in the conference hall across the street.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "i'll be home by six wait no i have to stay late so i will be back at eight thirty instead",
+    "output": "I'll be home at 8:30 because I have to stay late.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the concert starts at seven wait it starts at eight and we should probably get there early to find parking",
+    "output": "The concert starts at 8:00 and we should get there early to find parking.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "we need to buy two gallons of paint wait get four gallons just to be safe for the second coat",
+    "output": "We need to buy 4 gallons of paint for the second coat.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "send the invoice to accounting wait send it to the project manager directly so he can approve the expenses faster",
+    "output": "Send the invoice to the project manager so he can approve the expenses faster.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "set the alarm for six wait make it six thirty so i can sleep in just a little bit longer",
+    "output": "Set the alarm for 6:30.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "let's invite kevin wait no invite lisa she actually knows more about the topic we are discussing tomorrow morning",
+    "output": "Invite Lisa, she knows more about the topic we're discussing tomorrow morning.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the total was fifty dollars wait it was sixty five dollars once they added the tax and the service fee",
+    "output": "The total was $65 once they added the tax and service fee.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "remind me to wash the car on friday wait no saturday is better since i will have the whole morning free",
+    "output": "Remind me to wash the car on Saturday since I will have the morning free.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "put the keys in the drawer wait put them on the hook by the door so i don't lose them again",
+    "output": "Put the keys on the hook by the door so I don't lose them again.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "i want the blue shirt wait no get the green one it matches my eyes better than the blue one does",
+    "output": "I want the green shirt, it matches my eyes better.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "tell the kids we are leaving at ten wait let's leave at eleven so they can finish their cartoons first",
+    "output": "Tell the kids we are leaving at 11:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the party is at julia's house wait no it is at the park pavilion near the lake for more space",
+    "output": "The party is at the park pavilion near the lake.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "get the small bag of rice wait get the large bag because we are making a lot of stir fry tonight",
+    "output": "Get the large bag of rice because we are making stir fry tonight.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the reservation is for four people wait make it six people since my parents decided to join us last minute",
+    "output": "The reservation is for 6 people since my parents are joining us.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "i'll wear the red dress wait i'll wear the black suit for the wedding because it is a formal event",
+    "output": "I'll wear the black suit for the wedding because it is a formal event.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "we are going to florida wait no we are going to georgia to visit my aunt for the holidays this year",
+    "output": "We are going to Georgia to visit my aunt for the holidays.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the dog needs his walk at noon wait let's walk him at two after the sun goes down a bit",
+    "output": "The dog needs his walk at 2:00 after the sun goes down a bit.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "order the chicken pasta wait no the seafood risotto looks much better on the menu today let's get that",
+    "output": "Order the seafood risotto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "class is in building a wait it is in building c near the student union i forgot they moved it",
+    "output": "Class is in building C near the student union.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the code is one one two two wait no it is three three four four i just remembered the pin",
+    "output": "The code is 3344.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "print ten copies wait print twenty copies because we have more guests attending the workshop than we expected earlier today",
+    "output": "Print 20 copies because we have more guests attending the workshop.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "i need the hammer wait get the wrench instead because these bolts are really tight and i cannot move them",
+    "output": "I need the wrench because these bolts are tight.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "meet me at the bus stop wait meet me at the train station because it is much faster this afternoon",
+    "output": "Meet me at the train station because it is faster.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the assignment is five pages wait it is actually eight pages long including the bibliography and the cover sheet at the end",
+    "output": "The assignment is 8 pages long including the bibliography and cover sheet.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "turn left at the light wait no turn right at the light to get to the new shopping center faster",
+    "output": "Turn right at the light to get to the new shopping center.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the movie is at three wait it is at four fifteen so we have time to grab some popcorn first",
+    "output": "The movie is at 4:15 so we have time to grab popcorn.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "get me a coffee wait get me an iced tea because it is getting really hot outside this afternoon",
+    "output": "Get me an iced tea because it is getting hot outside.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "we need to go to target wait go to walmart because they have the specific brand of soap we like",
+    "output": "Go to Walmart because they have the specific brand of soap we like.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the deadline is at noon wait it is at five pm so we have a few more hours to finish",
+    "output": "The deadline is at 5:00 PM.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "tell becky i'll call her at five wait i'll call her at seven after i finish eating dinner with family",
+    "output": "Tell Becky I'll call her at 7:00 after dinner.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "put the leftovers in the fridge wait put them in the freezer so they stay fresh for next week's lunches",
+    "output": "Put the leftovers in the freezer.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the cat is in the bedroom wait he is in the garage hiding behind the old boxes near the door",
+    "output": "The cat is in the garage hiding behind the boxes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "i need two batteries wait i need four batteries for the controller and the remote control together for the game",
+    "output": "I need 4 batteries for the controller and remote.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the hike is three miles wait it is five miles according to the map i just looked at online",
+    "output": "The hike is 5 miles according to the map.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "um hi julia can you just wait by the front desk for me i am running about five minutes late with this client",
+    "output": "Julia, can you wait by the front desk for me? I am running about five minutes late.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "uh tell mark that the wait for the table is going to be thirty minutes so we should probably grab a drink at the bar",
+    "output": "Tell Mark the wait for the table is thirty minutes, so we should grab a drink at the bar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "hey sarah please wait for the manager to sign off on those invoices before you send them out to the accounting department today",
+    "output": "Sarah, please wait for the manager to sign off on those invoices before sending them to accounting.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "i think the wait for the bus is going to be too long so i might just walk home instead of standing here",
+    "output": "I think the wait for the bus is going to be too long, so I might walk home instead.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "listen we have to wait for the storm to pass before we can head out on the hiking trail for the afternoon trip",
+    "output": "We have to wait for the storm to pass before we can head out on the hiking trail.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "please tell sammy to wait for his brother at the school gates at three o'clock because i cannot pick them up today",
+    "output": "Tell Sammy to wait for his brother at the school gates at 3:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "uh the wait time at the urgent care is currently four hours so we should try to find another clinic nearby for you",
+    "output": "The wait time at urgent care is four hours, so we should find another clinic.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "can you wait for me at the arrivals gate i should be through customs in about twenty minutes at the very most",
+    "output": "Can you wait for me at the arrivals gate? I should be through customs in twenty minutes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "hey ben please wait for the paint to dry completely before you try to move the chairs back into the dining room",
+    "output": "Ben, please wait for the paint to dry before moving the chairs back into the dining room.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "it says here the wait for the new iphone is six weeks if we order it online right now from the store",
+    "output": "The wait for the new iPhone is six weeks if we order it online now.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "um tell the team they need to wait for the final test results before they push the code to the live server",
+    "output": "Tell the team to wait for the final test results before pushing code to the live server.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "could you wait outside the doctor's office for a second while i finish up this paperwork at the desk",
+    "output": "Could you wait outside the doctor's office while I finish this paperwork?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait for the ferry was so long that we missed the dinner reservation we had planned for tonight in the city",
+    "output": "The wait for the ferry was so long we missed our dinner reservation.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "hey liam you have to wait for the light to turn green before you cross the street even if there are no cars",
+    "output": "Liam, you have to wait for the light to turn green before crossing the street.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell amy i will wait for her at the coffee shop on the corner of fifth and main until she finishes her class",
+    "output": "I will wait for Amy at the coffee shop on 5th and Main until she finishes her class.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "we should wait for the sales report to come out next week before we make any big decisions about the marketing budget",
+    "output": "We should wait for the sales report next week before deciding on the marketing budget.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "i am sorry but the wait to see the specialist is three months so i need to book the appointment right now",
+    "output": "The wait to see the specialist is three months, so I need to book the appointment now.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "hey can you just wait a minute while i find my keys i think i left them in the kitchen somewhere",
+    "output": "Can you wait a minute while I find my keys?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell the contractor he needs to wait for the permit to be issued before he starts digging the foundation for the garage",
+    "output": "Tell the contractor to wait for the permit before digging the garage foundation.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait at the post office was incredible there were like twenty people in line in front of me today",
+    "output": "The wait at the post office was incredible; there were twenty people in line.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "you need to wait for the oven to preheat to four hundred degrees before you put the pizza in there to bake",
+    "output": "Wait for the oven to preheat to 400 degrees before putting the pizza in.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "can you tell kevin to wait for the security guard to open the gate because he has the only set of keys",
+    "output": "Tell Kevin to wait for the security guard to open the gate.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "i had to wait for the application to load for ages but it finally worked and i submitted the form just now",
+    "output": "I had to wait for the application to load, but I finally submitted the form.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "please wait for the laundry to finish before you leave the house because i do not want the wet clothes sitting there",
+    "output": "Please wait for the laundry to finish before leaving the house.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait for the roller coaster was two hours but the kids said it was definitely worth it in the end",
+    "output": "The wait for the roller coaster was two hours, but the kids said it was worth it.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell the delivery driver to wait at the side entrance because the front door bell is broken and doesn't ring",
+    "output": "Tell the delivery driver to wait at the side entrance because the doorbell is broken.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "we have to wait for the floor to be waxed before we can bring the desks back into the office space",
+    "output": "We have to wait for the floor to be waxed before bringing the desks back.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "hey are you going to wait for the summer sale or should we just buy the new couch this weekend",
+    "output": "Are you going to wait for the summer sale or buy the couch this weekend?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait for a response from the insurance company is taking forever and i am getting really frustrated check on it",
+    "output": "The wait for a response from the insurance company is taking forever; please check on it.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell josh to wait for the signal before he starts the music for the wedding ceremony to begin",
+    "output": "Tell Josh to wait for the signal before starting the wedding music.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "can you wait for me at the bottom of the hill i am having some trouble with my ski boots right now",
+    "output": "Can you wait for me at the bottom of the hill? I'm having trouble with my boots.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "we need to wait for the cake to cool down before we can put the frosting on it for the party",
+    "output": "We need to wait for the cake to cool before frosting it for the party.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait for the results was agonizing but i finally heard back and everything is going to be perfectly fine",
+    "output": "The wait for the results was agonizing, but everything is fine.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell the gardener to wait for the rain to stop before he mows the lawn because the grass is too wet",
+    "output": "Tell the gardener to wait for the rain to stop before mowing the lawn.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "should i wait for you in the parking lot or should i meet you inside the lobby of the building",
+    "output": "Should I wait for you in the parking lot or meet you in the lobby?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait for the elevator is ridiculous today i think i am just going to take the stairs to the tenth floor",
+    "output": "The wait for the elevator is ridiculous; I am taking the stairs to the 10th floor.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "please wait for the engine to cool down before you check the oil level in the car this afternoon",
+    "output": "Please wait for the engine to cool before checking the oil level.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell rachel to wait for my call at two o'clock so we can go over the presentation slides together",
+    "output": "Tell Rachel to wait for my call at 2:00 to go over the presentation slides.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "i cannot wait for the weekend to get here because i am so exhausted from this long week of work",
+    "output": "I cannot wait for the weekend; I am exhausted from this work week.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait for the subway was twenty minutes because of some mechanical issues on the line downtown",
+    "output": "The wait for the subway was 20 minutes due to mechanical issues downtown.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell the kids to wait for their food to cool off before they start eating so they don't burn their mouths",
+    "output": "Tell the kids to wait for their food to cool so they don't burn their mouths.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "can you wait for the mail to arrive today i am expecting a very important package from my lawyer",
+    "output": "Can you wait for the mail today? I'm expecting an important package from my lawyer.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait at the deli was shorter than usual so i managed to get the sandwiches and back home quickly",
+    "output": "The wait at the deli was shorter than usual, so I got the sandwiches home quickly.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "tell david to wait for the green light from the director before he makes the official announcement to the press",
+    "output": "Tell David to wait for the director's green light before making the official announcement.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "we should wait for the house to be appraised before we decide on the final listing price for the market",
+    "output": "We should wait for the house to be appraised before deciding on the listing price.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "dile a marta que el informe está para el lunes no mejor el martes por la mañana que me falta un dato",
+    "output": "Dile a Marta que el informe está para el martes por la mañana, me falta un dato.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "reserva mesa para tres personas no mejor cuatro que se viene también javier a cenar al centro",
+    "output": "Reserva mesa para cuatro personas, se viene también Javier a cenar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "puedes comprar un kilo de naranjas bueno mejor dos kilos que los niños beben mucho zumo ahora",
+    "output": "Compra dos kilos de naranjas, los niños beben mucho zumo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "te veo en la puerta del cine a las seis o mejor a las seis y media que no llego",
+    "output": "Te veo en la puerta del cine a las seis y media, no llego.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "la cita con el dentista es el miércoles no mejor el jueves que me han cambiado el turno de trabajo",
+    "output": "La cita con el dentista es el jueves, me han cambiado el turno de trabajo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "necesito que imprimas el contrato en blanco y negro mejor a color para que se vea bien el logo",
+    "output": "Imprime el contrato a color para que se vea bien el logo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "vamos a ir de vacaciones a galicia no mejor a asturias que me gusta más el paisaje de allí",
+    "output": "Vamos a ir de vacaciones a Asturias, me gusta más el paisaje.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pásame el teléfono de ricardo no mejor el de su secretaria que él nunca coge las llamadas de voz",
+    "output": "Pásame el teléfono de su secretaria, él nunca coge las llamadas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "llámame a las cinco para hablarlo no mejor a las siete que ya estaré tranquilo en mi casa",
+    "output": "Llámame a las siete, estaré tranquilo en casa.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "trae una botella de vino tinto no mejor blanco que vamos a comer pescado hoy",
+    "output": "Trae una botella de vino blanco, vamos a comer pescado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "el examen de conducir es en la calle alcalá no mejor en móstoles que allí es el centro oficial",
+    "output": "El examen de conducir es en Móstoles, allí es el centro oficial.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pon la lavadora con agua fría no mejor a treinta grados para que salga la mancha de la camiseta",
+    "output": "Pon la lavadora a 30 grados para que salga la mancha.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "manda el paquete por correos ordinario no mejor por mensajería urgente que lo necesitan para el viernes sin falta",
+    "output": "Manda el paquete por mensajería urgente, lo necesitan para el viernes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "quedamos en la plaza mayor no mejor en la puerta del sol que hay menos gente esperando hoy",
+    "output": "Quedamos en la Puerta del Sol, hay menos gente esperando.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "cómprame un paquete de tabaco no mejor unos chicles que quiero intentar dejar de fumar de una vez",
+    "output": "Cómprame unos chicles, quiero intentar dejar de fumar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "dile al jefe que el proyecto está al sesenta por ciento no mejor al ochenta que he avanzado mucho",
+    "output": "Dile al jefe que el proyecto está al 80%, he avanzado mucho.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "iremos a visitarte el sábado por la tarde no mejor el domingo por la mañana que hay menos tráfico",
+    "output": "Iremos a visitarte el domingo por la mañana, hay menos tráfico.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pide una pizza de jamón y queso no mejor una barbacoa que nos apetece más a todos",
+    "output": "Pide una pizza barbacoa, nos apetece más.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "sube las fotos a facebook no mejor a instagram que tienen mucha más calidad en el perfil",
+    "output": "Sube las fotos a Instagram, tienen más calidad.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "el coche es de color gris no mejor azul marino que me acabo de fijar bien ahora mismo",
+    "output": "El coche es azul marino.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pon la televisión en el canal cuatro no mejor en la sexta que empieza ya el debate político",
+    "output": "Pon la televisión en La Sexta, empieza el debate.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "necesito cinco cajas de folios no mejor ocho que se gastan enseguida con los exámenes finales",
+    "output": "Necesito ocho cajas de folios para los exámenes finales.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "avisa a lucía de que la reunión es en la sala a mejor en la sala b que es grande",
+    "output": "Avisa a Lucía de que la reunión es en la sala B, es más grande.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "bájate en la parada de metro de goya no mejor en lista que está más cerca del restaurante",
+    "output": "Bájate en la parada de Lista, está más cerca del restaurante.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "prepárame un café solo no mejor con leche y un poco de azúcar moreno por favor",
+    "output": "Prepárame un café con leche y azúcar moreno.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "escribe el correo en inglés no mejor en español que el cliente es de madrid realmente",
+    "output": "Escribe el correo en español, el cliente es de Madrid.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "vende las acciones de telefónica no mejor las de repsol que están bajando mucho de precio hoy",
+    "output": "Vende las acciones de Repsol, están bajando mucho de precio.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "dile que compramos el sofá de piel no mejor el de tela que es mucho más sufrido",
+    "output": "Dile que compramos el sofá de tela, es más sufrido.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "el niño pesa tres kilos no mejor tres kilos y medio que lo acaban de pesar otra vez",
+    "output": "El niño pesa 3.5 kilos, lo acaban de pesar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "haz la reserva a nombre de pedro no mejor a nombre de ana que ella tiene el descuento",
+    "output": "Haz la reserva a nombre de Ana, ella tiene el descuento.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "invita a diez personas a la fiesta no mejor a quince que el jardín es bastante amplio",
+    "output": "Invita a 15 personas a la fiesta, el jardín es amplio.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "mañana desayunamos churros no mejor tostadas que tenemos que empezar la dieta en serio",
+    "output": "Mañana desayunamos tostadas, tenemos que empezar la dieta.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pídele el coche a tu padre no mejor a tu hermano que es más nuevo y seguro",
+    "output": "Pídele el coche a tu hermano, es más nuevo y seguro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "la maleta pesa veinte kilos no mejor dieciocho que he sacado un par de zapatos pesados",
+    "output": "La maleta pesa 18 kilos, he sacado zapatos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "guarda el documento como borrador no mejor como versión final que ya está todo revisado",
+    "output": "Guarda el documento como versión final, está revisado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "ponme una caña de cerveza no mejor una copa de vino tinto de la casa",
+    "output": "Ponme una copa de vino tinto de la casa.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "la boda es en junio no mejor en septiembre que hará menos calor para los invitados",
+    "output": "La boda es en septiembre, hará menos calor.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "dame el destornillador plano no mejor el de estrella que este tornillo es diferente",
+    "output": "Dame el destornillador de estrella, este tornillo es diferente.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "el vuelo sale a las ocho no mejor a las diez que han anunciado un retraso importante",
+    "output": "El vuelo sale a las diez, han anunciado un retraso.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "ponle al niño el pijama azul no mejor el verde que está más limpio y planchado",
+    "output": "Ponle al niño el pijama verde, está limpio.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "aparca el coche en el parking no mejor en la calle que hoy es gratis aparcar",
+    "output": "Aparca el coche en la calle, hoy es gratis.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "córtame el pelo mucho no mejor solo las puntas que me lo quiero dejar largo",
+    "output": "Córtame solo las puntas, me lo quiero dejar largo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "oye dile a juan que la nueva oficina es mucho mejor que la de antes porque tiene ventanas grandes y mucha luz natural",
+    "output": "Dile a Juan que la nueva oficina es mucho mejor que la anterior, tiene ventanas grandes y luz natural.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "creo que el jueves a las cinco es mejor para vernos y terminar el proyecto de ciencias naturales en la biblioteca",
+    "output": "El jueves a las 5:00 es mejor para vernos y terminar el proyecto en la biblioteca.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "mira el color azul es mejor para el logo de la empresa porque transmite mas confianza a los clientes habituales",
+    "output": "El color azul es mejor para el logo de la empresa, transmite más confianza.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "estoy pensando que es mejor ir en tren porque hay mucho trafico en la autopista y no quiero llegar tarde al cine",
+    "output": "Es mejor ir en tren por el tráfico en la autopista, no quiero llegar tarde al cine.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a la doctora martinez que me siento mucho mejor hoy con la nueva medicacion que me receto el lunes",
+    "output": "Dile a la doctora Martínez que me siento mucho mejor hoy con la nueva medicación.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "cuanto antes mejor envia el correo a pablo con los archivos adjuntos que te pedi esta mañana temprano",
+    "output": "Cuanto antes mejor, envía el correo a Pablo con los archivos adjuntos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "este restaurante es mejor que el que fuimos la semana pasada porque la comida es mas fresca y barata",
+    "output": "Este restaurante es mejor que el de la semana pasada, la comida es más fresca y barata.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "pienso que es mejor que traigas tu propio paraguas porque parece que va a llover fuerte durante la tarde",
+    "output": "Es mejor que traigas tu propio paraguas, parece que va a llover fuerte.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a carla que el diseño que mando ayer es mejor que el anterior y ya puede publicarlo en la web",
+    "output": "Dile a Carla que el diseño que mandó ayer es mejor que el anterior, ya puede publicarlo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "creo que es mejor comprar las entradas ahora mismo para evitar las colas que se forman en la taquilla",
+    "output": "Es mejor comprar las entradas ahora mismo para evitar las colas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "este hotel es mejor que el otro porque tiene piscina climatizada y el desayuno esta incluido en el precio",
+    "output": "Este hotel es mejor que el otro, tiene piscina climatizada y el desayuno incluido.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a marcos que es mejor que venga a las ocho para que nos de tiempo a preparar la cena juntos",
+    "output": "Dile a Marcos que es mejor que venga a las 8:00 para preparar la cena juntos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "si puedes trae el pan porque el de la panaderia de la esquina es mucho mejor que el del super",
+    "output": "Trae el pan de la panadería de la esquina, es mucho mejor que el del súper.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "la verdad es que el clima en el sur es mejor en otoño que en pleno verano por el calor",
+    "output": "El clima en el sur es mejor en otoño que en verano por el calor.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a sofia que el resumen del libro quedo mucho mejor ahora que le quito las partes redundantes",
+    "output": "Dile a Sofía que el resumen quedó mucho mejor tras quitar las partes redundantes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "creo que este camino es mejor para evitar el peaje y asi ahorramos un poco de dinero en el viaje",
+    "output": "Este camino es mejor para evitar el peaje y ahorrar en el viaje.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que nos encontremos en la puerta del metro asi no nos perdemos entre la multitud de gente",
+    "output": "Es mejor encontrarnos en la puerta del metro para no perdernos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a luis que su rendimiento ha sido mejor este mes y que el jefe esta muy contento con el",
+    "output": "Dile a Luis que su rendimiento ha sido mejor este mes, el jefe está muy contento.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "cuanto antes mejor avisame cuando termines la reunion para que pueda pasar a buscarte con el coche",
+    "output": "Cuanto antes mejor, avísame al terminar la reunión para pasar a buscarte.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "esta marca de leche es mejor que la que compramos siempre porque tiene menos grasas saturadas y sabe bien",
+    "output": "Esta marca de leche es mejor que la habitual, tiene menos grasas saturadas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a lucia que el vestido rojo le queda mejor que el verde para la boda de su prima",
+    "output": "Dile a Lucía que el vestido rojo le queda mejor que el verde para la boda.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que lleves calzado comodo porque vamos a caminar mucho por el centro de la ciudad hoy",
+    "output": "Es mejor que lleves calzado cómodo, vamos a caminar mucho por el centro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a ricardo que la calidad del video es mejor ahora que usamos la camara nueva que compramos",
+    "output": "Dile a Ricardo que la calidad del video es mejor con la cámara nueva.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "este barrio es mejor para vivir porque es mas tranquilo y tiene muchos parques para pasear al perro",
+    "output": "Este barrio es mejor para vivir, es más tranquilo y tiene muchos parques.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "creo que es mejor cancelar la reserva si no vamos a llegar a tiempo al restaurante para cenar",
+    "output": "Es mejor cancelar la reserva si no vamos a llegar a tiempo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a elena que el informe de ventas es mejor que el del trimestre pasado y los numeros subieron",
+    "output": "Dile a Elena que el informe de ventas es mejor que el del trimestre pasado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que le preguntes a jorge por las llaves porque el fue el ultimo en salir de casa",
+    "output": "Es mejor que le preguntes a Jorge por las llaves, fue el último en salir.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "este sofa es mejor para tu espalda porque es mas firme y tiene un respaldo mas alto que el otro",
+    "output": "Este sofá es mejor para tu espalda, es más firme y tiene el respaldo más alto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a mario que la version beta funciona mejor en dispositivos moviles que en el ordenador de escritorio",
+    "output": "Dile a Mario que la versión beta funciona mejor en móviles que en escritorio.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "cuanto antes mejor reserva el vuelo porque los precios estan subiendo cada dia mas y va a ser caro",
+    "output": "Cuanto antes mejor, reserva el vuelo porque los precios están subiendo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que no digas nada por ahora hasta que tengamos todos los datos confirmados por el director",
+    "output": "Es mejor no decir nada hasta tener los datos confirmados por el director.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a rosa que el tinte de pelo le queda mucho mejor asi de oscuro que cuando lo tenia rubio",
+    "output": "Dile a Rosa que el pelo oscuro le queda mucho mejor que el rubio.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "esta ruta es mejor porque tiene menos semaforos y llegaremos al hospital en menos de diez minutos",
+    "output": "Esta ruta es mejor, tiene menos semáforos y llegaremos en menos de 10 minutos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que guardes el chocolate en la nevera para que no se derrita con este calor tan fuerte",
+    "output": "Es mejor que guardes el chocolate en la nevera para que no se derrita.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a pedro que el equipo esta mejor organizado ahora que tenemos un lider de proyecto con experiencia",
+    "output": "Dile a Pedro que el equipo está mejor organizado con el nuevo líder de proyecto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "creo que es mejor estudiar en la mañana porque tengo la mente mas despejada y me concentro mas",
+    "output": "Es mejor estudiar por la mañana, tengo la mente más despejada.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "este ordenador es mejor para editar fotos porque tiene una pantalla con colores mas reales y nitidos",
+    "output": "Este ordenador es mejor para editar fotos, la pantalla tiene colores más reales.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a sandra que el hotel que eligio es mejor que el que yo vi por la zona",
+    "output": "Dile a Sandra que el hotel que eligió es mejor que el que yo vi.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "cuanto antes mejor limpia la cocina antes de que lleguen tus padres de su viaje de vacaciones",
+    "output": "Cuanto antes mejor, limpia la cocina antes de que lleguen tus padres.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que hables con el soporte tecnico porque ellos saben como solucionar ese error del sistema",
+    "output": "Es mejor que hables con soporte técnico, ellos saben solucionar el error.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a diego que la pizza de ese sitio es mejor que la de la competencia de enfrente",
+    "output": "Dile a Diego que la pizza de ese sitio es mejor que la de la competencia.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "este plan es mejor que el anterior porque incluye el transporte y las entradas a los museos",
+    "output": "Este plan es mejor, incluye el transporte y las entradas a los museos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que no tomes cafe antes de dormir porque luego no puedes pegar ojo en toda la noche",
+    "output": "Es mejor no tomar café antes de dormir para poder descansar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a claudia que su español esta mucho mejor cada dia se le nota que practica mucho",
+    "output": "Dile a Claudia que su español está mucho mejor, se nota que practica.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "cuanto antes mejor termina los deberes para que podamos ir al parque a jugar un rato al futbol",
+    "output": "Cuanto antes mejor, termina los deberes para ir al parque a jugar fútbol.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "mira voy a comprar dos kilos digo tres kilos de naranjas para el zumo de la mañana",
+    "output": "Voy a comprar 3 kilos de naranjas para el zumo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pasa a buscarme por la calle mayor digo por la calle colón a eso de las cinco",
+    "output": "Pasa a buscarme por la calle Colón a las 5.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el examen es el lunes digo el martes a primera hora no te olvides de estudiar",
+    "output": "El examen es el martes a primera hora, no te olvides de estudiar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "necesito que traigas diez carpetas digo doce carpetas para organizar todos los documentos del proyecto nuevo",
+    "output": "Necesito que traigas 12 carpetas para organizar los documentos del proyecto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "la reserva está a nombre de pablo digo de marta para la cena de esta noche",
+    "output": "La reserva está a nombre de Marta para la cena de esta noche.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "estamos en la habitación doscientos tres digo doscientos cuatro que nos han cambiado hace un rato",
+    "output": "Estamos en la habitación 204, nos han cambiado hace un rato.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "la reunión empieza a las diez digo a las once en la sala de juntas principal",
+    "output": "La reunión empieza a las 11 en la sala de juntas principal.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "hemos quedado en el bar lara digo en el bar ria para tomar algo antes del cine",
+    "output": "Hemos quedado en el bar Ria para tomar algo antes del cine.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "compra cinco entradas digo seis entradas que al final viene también mi hermano con nosotros",
+    "output": "Compra 6 entradas, al final viene también mi hermano.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "tienes que tomar dos pastillas digo tres pastillas después de cada comida durante una semana entera",
+    "output": "Tienes que tomar 3 pastillas después de cada comida durante una semana.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el coche es de color azul digo de color gris plata que me he confundido al mirarlo",
+    "output": "El coche es de color gris plata.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "te espero en la planta tres digo en la planta cinco al lado de los ascensores",
+    "output": "Te espero en la planta 5 al lado de los ascensores.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "mandame el paquete a madrid digo a barcelona que estaré allí por trabajo toda la semana",
+    "output": "Mándame el paquete a Barcelona, estaré allí por trabajo toda la semana.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "quedamos el viernes digo el sábado para ir a la sierra a caminar un poco",
+    "output": "Quedamos el sábado para ir a la sierra a caminar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "tengo cita con el dentista a las cuatro digo a las cuatro y media de la tarde",
+    "output": "Tengo cita con el dentista a las 4:30 de la tarde.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pon el horno a ciento ochenta digo a doscientos grados para que se haga bien el pollo",
+    "output": "Pon el horno a 200 grados para que se haga bien el pollo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "he comprado leche desnatada digo leche entera que es la que te gusta para el café",
+    "output": "He comprado leche entera para el café.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "la conferencia es en el aula b digo en el aula c del edificio del fondo",
+    "output": "La conferencia es en el aula C del edificio del fondo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "dame el telefono de ricardo digo el telefono de esteban para llamarle ahora mismo por el pedido",
+    "output": "Dame el teléfono de Esteban para llamarle por el pedido.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "hay que pagar cincuenta euros digo sesenta euros por el curso de cocina de este mes",
+    "output": "Hay que pagar 60 euros por el curso de cocina.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "la llave está debajo del felpudo digo dentro del macetero de la entrada de la casa",
+    "output": "La llave está dentro del macetero de la entrada.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "me voy de vacaciones el día diez digo el día doce de agosto por fin",
+    "output": "Me voy de vacaciones el 12 de agosto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "trae una botella de vino tinto digo de vino blanco mejor para acompañar el pescado",
+    "output": "Trae una botella de vino blanco para acompañar el pescado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el perro se llama toby digo se llama max que siempre me lío con los nombres",
+    "output": "El perro se llama Max.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "estoy aparcado en la calle del pez digo en la calle de la luna cerca del centro",
+    "output": "Estoy aparcado en la calle de la Luna cerca del centro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el vuelo sale a las seis digo a las ocho de la mañana desde la terminal cuatro",
+    "output": "El vuelo sale a las 8 de la mañana desde la terminal 4.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "te mando el correo a la cuenta personal digo a la cuenta del trabajo mejor",
+    "output": "Te mando el correo a la cuenta del trabajo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "quedan tres plazas digo cinco plazas libres para el viaje de fin de curso en junio",
+    "output": "Quedan 5 plazas libres para el viaje de fin de curso.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pon la música de jazz digo la música de rock que hoy tengo más energía",
+    "output": "Pon la música de rock.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el regalo ha costado treinta euros digo cuarenta euros entre todos los que hemos participado",
+    "output": "El regalo ha costado 40 euros entre todos los que hemos participado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "la peluquería se llama espejos digo se llama reflejos y está a la vuelta de la esquina",
+    "output": "La peluquería se llama Reflejos y está a la vuelta de la esquina.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "bájate en la parada de metro de sol digo de callao para llegar más rápido",
+    "output": "Bájate en la parada de metro de Callao para llegar más rápido.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el bebé nació el jueves digo el viernes por la noche y está muy bien",
+    "output": "El bebé nació el viernes por la noche y está muy bien.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "necesitamos comprar tres pizzas digo cuatro pizzas grandes porque somos mucha gente para cenar",
+    "output": "Necesitamos comprar 4 pizzas grandes porque somos mucha gente.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pon la alarma a las siete digo a las siete y cuarto para dormir un poco más",
+    "output": "Pon la alarma a las 7:15 para dormir un poco más.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el fontanero vendrá el miércoles digo el jueves por la mañana a arreglar la fuga",
+    "output": "El fontanero vendrá el jueves por la mañana a arreglar la fuga.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "guarda el documento en formato pdf digo en formato word para que pueda editarlo yo",
+    "output": "Guarda el documento en formato Word para que pueda editarlo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el restaurante cierra a las once digo a las doce los fines de semana",
+    "output": "El restaurante cierra a las 12 los fines de semana.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "mi número de socio es el mil dos digo el mil cuatro para la entrada",
+    "output": "Mi número de socio es el 1004 para la entrada.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "la camisa es de la talla m digo de la talla l que me queda pequeña",
+    "output": "La camisa es de la talla L.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "pide un café solo digo un café con leche muy caliente por favor",
+    "output": "Pide un café con leche muy caliente, por favor.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "el partido empieza a las nueve digo a las nueve y media según la televisión",
+    "output": "El partido empieza a las 9:30 según la televisión.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "escogemos el menú de veinte euros digo de veinticinco euros por persona para la celebración",
+    "output": "Escogemos el menú de 25 euros por persona para la celebración.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "mira juan ya sabes que yo siempre digo lo que pienso y la verdad es que ese proyecto no me gusta nada nada de nada",
+    "output": "Juan, ya sabes que siempre digo lo que pienso y no me gusta nada ese proyecto.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "eh si cuando digo urgente hablo de tenerlo hoy antes de las cinco por favor carla que sino no llegamos al cierre",
+    "output": "Carla, cuando digo urgente hablo de tenerlo hoy antes de las cinco porque si no no llegamos al cierre.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "hola mama pues nada que siempre que digo de ir a verte pasa algo y hoy se me ha roto el coche en la autovia",
+    "output": "Mamá, siempre que digo de ir a verte pasa algo y hoy se me ha roto el coche.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "a ver pablo esto no es personal pero yo lo que digo lo cumplo siempre asi que te espero en el despacho ahora mismo",
+    "output": "Pablo, lo que digo lo cumplo siempre, así que te espero en el despacho ahora mismo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "escucha ana cuando digo despacio me refiero a que no corras con el informe que hay que revisar bien todos los datos finales",
+    "output": "Ana, cuando digo despacio me refiero a que no corras con el informe y revises bien los datos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "doctor es que siempre que digo que me duele la espalda usted me manda reposo pero yo necesito algo mas fuerte para el dolor",
+    "output": "Doctor, siempre que digo que me duele la espalda me manda reposo, pero necesito algo más fuerte.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye mari los sabados siempre digo de salir a caminar temprano pero luego me quedo dormida y no hay forma humana de moverme",
+    "output": "Mari, los sábados siempre digo de salir a caminar temprano pero luego me quedo dormida.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "no me gusta cuando digo una cosa y tu haces otra totalmente distinta jorge porque asi es imposible organizar nada de la boda",
+    "output": "Jorge, no me gusta cuando digo una cosa y haces otra, así es imposible organizar la boda.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "vale entonces cuando digo listo es que ya puedes darle al boton de imprimir para sacar todas las copias del contrato nuevo",
+    "output": "Cuando digo listo es que puedes darle al botón de imprimir para sacar las copias del contrato.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "querida lucia siempre digo que eres la mejor empleada de la tienda y hoy el jefe por fin te ha reconocido el merito",
+    "output": "Lucía, siempre digo que eres la mejor empleada y hoy el jefe te ha reconocido el mérito.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que no voy a volver a ese restaurante porque es carisimo pero aqui estoy otra vez reservando mesa para el viernes",
+    "output": "Siempre digo que no voy a volver a ese restaurante por caro, pero estoy reservando para el viernes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo transporte me refiero exclusivamente al camion de mudanzas no a las cajas pequeñas que llevaremos nosotros en el coche particular",
+    "output": "Cuando digo transporte me refiero al camión de mudanzas, no a las cajas pequeñas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "mira raul yo no digo mentiras nunca y te aseguro que el paquete no ha llegado a la oficina todavia por la mañana",
+    "output": "Raúl, yo no digo mentiras y te aseguro que el paquete no ha llegado a la oficina todavía.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cariño siempre digo que tenemos que ahorrar mas pero luego veo estas ofertas de vuelos y no me puedo resistir a comprar",
+    "output": "Siempre digo que tenemos que ahorrar más, pero no me resisto a estas ofertas de vuelos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "entiende que cuando digo peligro es porque la zona de la obra esta muy inestable y no quiero que ningun obrero pase por ahi",
+    "output": "Cuando digo peligro es porque la zona de la obra está inestable y no quiero que pase nadie.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "a ver sergio siempre digo lo mismo sobre las llaves pero es que las dejas en cualquier sitio y luego no las encontramos",
+    "output": "Sergio, siempre digo lo mismo sobre las llaves: las dejas en cualquier sitio y luego no aparecen.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo mañana por la tarde es a partir de las seis porque antes tengo una reunion con los clientes de francia",
+    "output": "Cuando digo mañana por la tarde es a partir de las seis, porque antes tengo reunión.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "la verdad es que siempre digo que los lunes son horribles pero este esta siendo especialmente malo con tanta lluvia y tanto trafico",
+    "output": "Siempre digo que los lunes son horribles, pero este es especialmente malo por la lluvia y el tráfico.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo azul es el azul marino oscuro de la muestra no el azul clarito que compramos la semana pasada para el salon",
+    "output": "Cuando digo azul es el azul marino oscuro de la muestra, no el azul claro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "mira marta siempre digo que viajar contigo es un placer porque te organizas super bien con todos los horarios y los mapas",
+    "output": "Marta, siempre digo que viajar contigo es un placer por lo bien que te organizas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo que la cena esta servida es para que vengais ya a la mesa que luego se enfria y no sabe igual",
+    "output": "Cuando digo que la cena está servida es para que vengáis ya a la mesa antes de que se enfríe.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "tienes razon que siempre digo de ir al gimnasio juntos pero es que al final me da una pereza enorme salir de casa",
+    "output": "Tienes razón en que siempre digo de ir al gimnasio juntos, pero me da pereza salir.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "eh cuando digo silencio es silencio absoluto porque estoy grabando un podcast muy importante y se escucha todo el ruido de fondo",
+    "output": "Cuando digo silencio es silencio absoluto porque estoy grabando un podcast importante.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que el tiempo vuela y mira ya han pasado diez años desde que nos graduamos en la universidad de salamanca",
+    "output": "Siempre digo que el tiempo vuela y ya han pasado diez años desde la graduación.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo a tiempo me refiero a llegar cinco minutos antes de la cita para no hacer esperar al abogado en su despacho",
+    "output": "Cuando digo a tiempo me refiero a llegar cinco minutos antes para no hacer esperar al abogado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye diego siempre digo que deberias comprarte un coche nuevo porque ese trasto te va a dejar tirado en cualquier momento del dia",
+    "output": "Diego, siempre digo que deberías comprarte un coche nuevo porque ese te va a dejar tirado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo nosotros incluyo tambien a los niños y al perro porque vamos a ir todos juntos a la casa rural",
+    "output": "Cuando digo nosotros incluyo a los niños y al perro para ir a la casa rural.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que el cafe de esta maquina es veneno pero aqui me tienes bebiendo una taza porque no he dormido nada",
+    "output": "Siempre digo que el café de esta máquina es veneno, pero lo bebo porque no he dormido.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "entiende marcos que cuando digo compromiso es cumplir con las fechas de entrega que pactamos con la editorial el mes pasado",
+    "output": "Marcos, cuando digo compromiso es cumplir con las fechas de entrega pactadas con la editorial.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que las vacaciones se hacen cortas y ya solo nos quedan dos dias para volver a la rutina del trabajo",
+    "output": "Siempre digo que las vacaciones se hacen cortas y ya solo quedan dos días para volver.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo cerca es a menos de diez minutos caminando desde la estacion de metro porque no quiero coger ningun taxi",
+    "output": "Cuando digo cerca es a menos de diez minutos caminando desde el metro.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "a ver carmen siempre digo que eres muy despistada pero lo de hoy dejandote el horno encendido ya es demasiado para mi",
+    "output": "Carmen, siempre digo que eres despistada, pero dejarte el horno encendido es demasiado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que la salud es lo primero asi que por favor ve al medico a que te miren ese dolor de muela",
+    "output": "Siempre digo que la salud es lo primero, así que ve al médico por ese dolor de muela.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo opcion a me refiero a la propuesta mas barata del catalogo que es la que mas nos conviene ahora mismo",
+    "output": "Cuando digo opción A me refiero a la propuesta más barata del catálogo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "mira luis siempre digo que no prestes dinero a desconocidos y ahora mira en que problemas te has metido tu solo",
+    "output": "Luis, siempre digo que no prestes dinero a desconocidos y ahora tienes problemas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo terminar es dejar la oficina vacia y limpia no solo apagar los ordenadores y salir corriendo por la puerta",
+    "output": "Cuando digo terminar es dejar la oficina vacía y limpia, no solo apagar los ordenadores.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que me encanta cocinar para mis amigos y esta noche os voy a preparar una lasaña que esta increible",
+    "output": "Siempre digo que me encanta cocinar para mis amigos y hoy os prepararé una lasaña increíble.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo examen es una prueba seria de gramatica y vocabulario asi que estudiad mucho para el lunes por la mañana",
+    "output": "Cuando digo examen es una prueba seria de gramática y vocabulario, así que estudiad para el lunes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "hola patricia siempre digo que tienes mucho talento para la pintura y el cuadro que has terminado hoy es una maravilla",
+    "output": "Patricia, siempre digo que tienes mucho talento para la pintura y tu último cuadro es una maravilla.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo fuera es que el perro tiene que estar en el jardín y no dentro del salon manchando todos los sofas",
+    "output": "Cuando digo fuera es que el perro debe estar en el jardín y no en el salón.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que hay que leer los contratos antes de firmar pero parece que nadie me escucha en esta santa casa",
+    "output": "Siempre digo que hay que leer los contratos antes de firmar, pero nadie me escucha.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo ropa comoda me refiero a chandal y zapatillas de deporte porque vamos a estar caminando por el campo",
+    "output": "Cuando digo ropa cómoda me refiero a chándal y zapatillas para caminar por el campo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "a ver beatriz siempre digo que la paciencia es una virtud pero hoy me estas agotando con tantas preguntas sobre el viaje",
+    "output": "Beatriz, siempre digo que la paciencia es una virtud pero hoy me agotas con tantas preguntas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo equipo hablo de que todos tenemos que ayudarnos mutuamente y no ir cada uno por su lado en la empresa",
+    "output": "Cuando digo equipo hablo de ayudarnos mutuamente y no ir cada uno por su lado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "siempre digo que este pueblo es el mas bonito de la sierra y cada vez que vengo me gusta mucho mas",
+    "output": "Siempre digo que este pueblo es el más bonito de la sierra y cada vez me gusta más.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "hey mark can you pick up two loaves of sourdough actually just one should be plenty for the dinner tonight since sara is bringing rolls as well",
+    "output": "Mark, can you pick up one loaf of sourdough? Sara is bringing rolls as well.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i will be arriving at ten forty five actually it looks like the train is delayed so expect me closer to eleven fifteen sorry for the wait",
+    "output": "I will be arriving at 11:15, the train is delayed.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "please book the flight for monday morning actually wait no let us do tuesday afternoon instead so i can finish the report before i leave",
+    "output": "Please book the flight for Tuesday afternoon so I can finish the report before I leave.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "can you tell dr smith that i need to reschedule for thursday actually make that friday morning because i have a conflict on thursday now",
+    "output": "Can you tell Dr. Smith that I need to reschedule for Friday morning?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i want the walls painted ocean blue actually after looking at the swatches let's go with sky grey it will match the furniture much better",
+    "output": "I want the walls painted sky grey, it will match the furniture much better.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "let us meet at the library actually how about the coffee shop across the street it is much quieter for studying right now",
+    "output": "Let's meet at the coffee shop across the street, it's quieter for studying.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "remember to buy three cartons of milk actually just get two because the fridge is almost full and we might not have room",
+    "output": "Remember to buy two cartons of milk.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "send those invoices to the accounting department actually send them directly to julie she is handling all the payments this month",
+    "output": "Send those invoices directly to Julie, she is handling all the payments this month.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "we should start the presentation with the budget slides actually let's start with the user research it is a much more compelling opening",
+    "output": "We should start the presentation with the user research, it's a more compelling opening.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the password for the wifi is guest twenty twenty actually it was changed to guest twenty twenty four last week so use that one",
+    "output": "The wifi password is guest2024.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i think i left my keys in the kitchen actually they are on the hook by the front door i just saw them",
+    "output": "My keys are on the hook by the front door.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the deadline for the application is tomorrow actually it has been extended to next friday so we have a lot more time to polish it",
+    "output": "The application deadline has been extended to next Friday.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "set the thermostat to sixty eight actually make it seventy two i am feeling a bit of a chill in this room tonight",
+    "output": "Set the thermostat to 72.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "we need five hundred copies of the flyer actually let's just do three hundred since the venue is smaller than we originally anticipated",
+    "output": "We need 300 copies of the flyer since the venue is smaller than anticipated.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "tell jason to bring the hammer actually he should bring the cordless drill instead because we have a lot of screws to put in",
+    "output": "Tell Jason to bring the cordless drill.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the dinner reservation is for six people actually we added two more so it needs to be for eight people at seven o'clock",
+    "output": "The dinner reservation is for 8 people at 7:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i left the package on the porch actually i moved it into the garage so it stays dry from the rain that started",
+    "output": "I moved the package into the garage so it stays dry.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "can you grab me a turkey sandwich actually make it roast beef i had turkey yesterday for lunch and i want something different",
+    "output": "Can you grab me a roast beef sandwich?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i will wear the red dress tonight actually i think the black one is more appropriate for a formal gala like this one",
+    "output": "I will wear the black dress tonight.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "um let's go for a run at five actually let's do six thirty because the sun will be lower and it will be much cooler then",
+    "output": "Let's go for a run at 6:30.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the lecture is in room three hundred actually i misread the schedule and it is in room four twelve in the main building",
+    "output": "The lecture is in room 412 in the main building.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "put the meeting on my calendar for wednesday actually move it to thursday because i have a dental appointment on wednesday morning now",
+    "output": "Put the meeting on my calendar for Thursday.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "reserve a table for four actually make it a table for six because my parents decided to join us for brunch last minute",
+    "output": "Reserve a table for 6 for brunch.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i am bringing potato salad to the potluck actually i will bring a fruit platter instead since someone else is already bringing potato salad",
+    "output": "I am bringing a fruit platter to the potluck.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the total for the groceries was forty five dollars actually it was fifty two dollars I forgot that i picked up the laundry detergent too",
+    "output": "The grocery total was $52.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "tell samantha to call me back at noon actually tell her to call me at two because i will be in a meeting until then",
+    "output": "Tell Samantha to call me at 2:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "we should stay at the marriott actually let's book the hilton it is closer to the conference center and has better reviews online",
+    "output": "We should book the Hilton, it is closer to the conference center.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i need ten volunteers for the charity event actually we only need seven now that the tasks have been simplified by the committee",
+    "output": "I need seven volunteers for the charity event.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the package should arrive on tuesday actually the tracking says it will be here on monday instead so keep an eye out",
+    "output": "The package will arrive on Monday.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "let's watch the action movie actually let's watch the documentary about space i've heard it is really fascinating and educational for everyone",
+    "output": "Let's watch the documentary about space.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "buy the ticket for the seven o'clock show actually get the nine thirty tickets so we aren't rushing through our dinner beforehand",
+    "output": "Get the tickets for the 9:30 show.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i usually take two sugars in my coffee actually just give me one today i am trying to cut back on sweets",
+    "output": "I'll take one sugar in my coffee today.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the apartment number is thirty four actually it is building b unit forty two i always get those two mixed up in my head",
+    "output": "The apartment is building B unit 42.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "park the car in the driveway actually park it on the street so the contractors have room for their truck tomorrow morning",
+    "output": "Park the car on the street so the contractors have room for their truck.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "can you buy me a blue folder actually get a green one because i want to keep my science notes separate from math",
+    "output": "Can you buy me a green folder?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the test is on chapter five actually it covers chapters five and six so i need to study a lot more tonight",
+    "output": "The test covers chapters 5 and 6.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i will pay you back twenty dollars actually i owe you twenty five since you paid for my lunch as well as the coffee",
+    "output": "I will pay you back $25.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "put the flowers in the glass vase actually put them in the ceramic pot because it is much sturdier for these heavy lilies",
+    "output": "Put the flowers in the ceramic pot.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "we should leave at eight am actually let's leave at seven thirty to beat the heavy morning traffic on the highway",
+    "output": "Let's leave at 7:30 to beat the traffic.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i am ordering the salmon actually i will have the steak frites it looks delicious on the table next to us",
+    "output": "I am ordering the steak frites.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the repairman is coming on tuesday actually he pushed it to wednesday afternoon between two and four o'clock",
+    "output": "The repairman is coming on Wednesday afternoon between 2:00 and 4:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "i want to visit italy next summer actually let's plan a trip to japan instead i have always wanted to see the cherry blossoms",
+    "output": "Let's plan a trip to Japan next summer.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the meeting is in the conference room actually it is in the breakroom today because the main room is being painted",
+    "output": "The meeting is in the breakroom today.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "uh hey sarah just wanted to say i actually liked the draft you sent over earlier today despite the typos",
+    "output": "Sarah, I actually liked the draft you sent over earlier today despite the typos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "um tell mark that the train was actually on time for once so i should be at the office by nine",
+    "output": "Tell Mark that the train was actually on time for once, so I should be at the office by nine.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the red dress was actually cheaper than the blue one surprisingly when i checked the price tags at the mall",
+    "output": "The red dress was actually cheaper than the blue one surprisingly when I checked the price tags.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i just found out that my meeting actually starts at four instead of three like we originally thought yesterday morning",
+    "output": "I just found out that my meeting actually starts at four instead of three.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "it turns out the battery life is actually worse than the reviews said so i might return this new laptop",
+    "output": "It turns out the battery life is actually worse than the reviews said, so I might return this new laptop.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "hey luke the venue actually has a kitchen we can use if we want to cook the appetizers ourselves",
+    "output": "Luke, the venue actually has a kitchen we can use if we want to cook the appetizers ourselves.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the parking lot was actually empty when i arrived which is weird for a friday afternoon at the clinic",
+    "output": "The parking lot was actually empty when I arrived, which is weird for a Friday afternoon at the clinic.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i think the grey curtains actually look better in the light of the bedroom than the beige ones did",
+    "output": "I think the grey curtains actually look better in the light of the bedroom than the beige ones did.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "believe it or not the dog actually behaved at the vet today while he was getting his annual shots",
+    "output": "Believe it or not, the dog actually behaved at the vet today while he was getting his annual shots.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "tell jenna that the hike was actually quite easy even with the steep incline at the very beginning of the trail",
+    "output": "Tell Jenna that the hike was actually quite easy even with the steep incline at the beginning of the trail.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "so it looks like the wifi here is actually fast enough for me to join the video call from the cafe",
+    "output": "It looks like the wifi here is actually fast enough for me to join the video call from the cafe.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the pizza place is actually closed on mondays which i totally forgot when we were making plans for dinner",
+    "output": "The pizza place is actually closed on Mondays, which I totally forgot when we were making plans for dinner.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i realized that the old dishwasher was actually more quiet than this new model we just had installed",
+    "output": "I realized that the old dishwasher was actually more quiet than this new model we just had installed.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "just so you know the cake actually tastes better cold so keep it in the fridge until everyone arrives",
+    "output": "The cake actually tastes better cold, so keep it in the fridge until everyone arrives.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the biology exam was actually much harder than the practice test we did in class last week with professor smith",
+    "output": "The biology exam was actually much harder than the practice test we did in class last week with Professor Smith.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the flight was actually shorter than expected because of the tailwind so i will be landing twenty minutes early",
+    "output": "The flight was actually shorter than expected because of the tailwind, so I will be landing twenty minutes early.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "tell david that the contractor actually finished the floor today so we can move the furniture back tomorrow",
+    "output": "Tell David that the contractor actually finished the floor today, so we can move the furniture back tomorrow.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i noticed that the garden actually needs more water because the soil is looking really dry in this heat",
+    "output": "I noticed that the garden actually needs more water because the soil is looking really dry in this heat.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the hotel room was actually smaller than the pictures on the website made it look which is disappointing",
+    "output": "The hotel room was actually smaller than the pictures on the website made it look, which is disappointing.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "uh hey i think this key actually fits the side door instead of the main entrance to the warehouse",
+    "output": "I think this key actually fits the side door instead of the main entrance to the warehouse.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "it turns out that olive actually won the science fair prize for her project on plant growth and sunlight",
+    "output": "It turns out that Olive actually won the science fair prize for her project on plant growth and sunlight.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the soup was actually too spicy for me to finish even though i usually love hot food",
+    "output": "The soup was actually too spicy for me to finish even though I usually love hot food.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "let rachel know that the store actually had the heavy cream in stock after all despite the shortage",
+    "output": "Let Rachel know that the store actually had the heavy cream in stock after all despite the shortage.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the movie was actually quite boring despite all the great reviews i read online before we went",
+    "output": "The movie was actually quite boring despite all the great reviews I read online before we went.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "um the car actually makes a weird clicking noise when i turn the steering wheel to the left",
+    "output": "The car actually makes a weird clicking noise when I turn the steering wheel to the left.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the museum was actually free today because it is the first sunday of the month which was lucky",
+    "output": "The museum was actually free today because it is the first Sunday of the month.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i found out that the paint actually dries much darker than it looks when it is still wet in the bucket",
+    "output": "I found out that the paint actually dries much darker than it looks when it is still wet in the bucket.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the reservation was actually under my middle name instead of my last name when i checked with the host",
+    "output": "The reservation was actually under my middle name instead of my last name.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "it seems that the printer is actually out of ink again even though i just replaced the cartridge",
+    "output": "It seems that the printer is actually out of ink again even though I just replaced the cartridge.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the trail was actually blocked by a fallen tree so we had to turn around halfway through the walk",
+    "output": "The trail was actually blocked by a fallen tree, so we had to turn around halfway through the walk.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "tell ben that the speakers actually sound amazing in the living room now that we recalibrated the levels",
+    "output": "Tell Ben that the speakers actually sound amazing in the living room now that we recalibrated the levels.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i was surprised that the old map was actually more accurate than the gps in this remote area",
+    "output": "I was surprised that the old map was actually more accurate than the GPS in this remote area.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the jacket was actually a bit too tight across the shoulders so i am going to exchange it for a large",
+    "output": "The jacket was actually a bit too tight across the shoulders, so I am going to exchange it for a large.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "hey the dishwasher is actually leaking water from the bottom so don't run it until i get home",
+    "output": "The dishwasher is actually leaking water from the bottom, so don't run it until I get home.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the coffee here is actually better than the place down the street even though it is way cheaper",
+    "output": "The coffee here is actually better than the place down the street even though it is way cheaper.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i just realized that i actually have a spare key hidden in the flower pot near the porch",
+    "output": "I just realized that I actually have a spare key hidden in the flower pot near the porch.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "tell clara that the meeting actually went over by an hour so i am running late for lunch",
+    "output": "Tell Clara that the meeting actually went over by an hour, so I am running late for lunch.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the book was actually much longer than i anticipated so it might take me another week to finish it",
+    "output": "The book was actually much longer than I anticipated, so it might take me another week to finish it.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "it turns out the concert is actually outdoors so make sure you bring a warm coat tonight",
+    "output": "It turns out the concert is actually outdoors, so make sure you bring a warm coat tonight.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the bread was actually still warm when i bought it from the bakery around the corner",
+    "output": "The bread was actually still warm when I bought it from the bakery around the corner.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "my phone battery actually lasted the whole day without needing a charge which is quite a miracle",
+    "output": "My phone battery actually lasted the whole day without needing a charge, which is quite a miracle.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "tell kevin that the sink is actually fixed now so he doesn't need to call the plumber anymore",
+    "output": "Tell Kevin that the sink is actually fixed now, so he doesn't need to call the plumber anymore.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the view from the balcony was actually better than the one from the rooftop terrace at the hotel",
+    "output": "The view from the balcony was actually better than the one from the rooftop terrace at the hotel.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "i think the blue ink actually looks more professional on these documents than the black ink did",
+    "output": "I think the blue ink actually looks more professional on these documents than the black ink did.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "the class was actually cancelled because the professor was feeling unwell today so i am coming home early",
+    "output": "The class was actually cancelled because the professor was feeling unwell today, so I am coming home early.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "mira llama a javier y dile que llegaremos a las siete no perdón a las ocho porque hay mucho tráfico",
+    "output": "Llegaremos a las 8.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "pide dos pizzas medianas para llevar no perdón que sean tres grandes mejor con extra de queso",
+    "output": "Pide 3 pizzas grandes con extra de queso.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la cita con el dentista es el martes trece perdón es el miércoles catorce a las diez de la mañana",
+    "output": "La cita con el dentista es el miércoles 14 a las 10:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "envíame el informe a la dirección de correo personal perdón mándalo a la del trabajo que es más seguro",
+    "output": "Envíame el informe al correo del trabajo.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "necesitamos comprar cinco litros de pintura blanca perdón son siete litros para que nos alcance para todo el salón",
+    "output": "Necesitamos comprar 7 litros de pintura blanca.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "dile a maría que recoja a los niños a las cinco perdón a las cinco y media que hoy salen tarde",
+    "output": "Que María recoja a los niños a las 5:30.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el código de acceso al edificio es el cuatro cinco seis perdón es el cinco seis siete ocho",
+    "output": "El código de acceso es 5678.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "reserva una mesa para cuatro personas perdón que seremos seis al final para el viernes por la noche",
+    "output": "Reserva una mesa para 6 personas el viernes por la noche.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "compra un kilo de manzanas rojas no perdón trae dos kilos de manzanas verdes que están de oferta",
+    "output": "Compra 2 kilos de manzanas verdes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la reunión de equipo se ha pasado a la sala tres perdón a la sala cinco que es más amplia",
+    "output": "La reunión de equipo se ha pasado a la sala 5.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "dile al cliente que el presupuesto es de quinientos euros perdón de seiscientos cincuenta con el IVA incluido",
+    "output": "El presupuesto es de 650 euros con IVA incluido.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "estoy aparcando en la calle mayor número diez perdón es en la calle mayor número doce frente a la farmacia",
+    "output": "Estoy aparcando en la calle Mayor número 12.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "ponme con el departamento de ventas perdón con el de contabilidad que tengo una duda sobre la factura",
+    "output": "Ponme con el departamento de contabilidad.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el vuelo sale a las seis de la tarde no perdón sale a las ocho y cuarto del terminal cuatro",
+    "output": "El vuelo sale a las 20:15 del terminal 4.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "tráeme la llave fija del doce perdón la del catorce que la otra es muy pequeña para esta tuerca",
+    "output": "Tráeme la llave fija del 14.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "hemos quedado en la puerta del cine perdón en la cafetería de al lado para tomar algo antes",
+    "output": "Hemos quedado en la cafetería de al lado del cine.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la contraseña del wifi es casa uno dos tres perdón es jardin cuatro cinco seis todo en minúsculas",
+    "output": "La contraseña del wifi es jardin456.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "necesito que imprimas diez copias del contrato perdón imprime quince por si acaso vienen más socios",
+    "output": "Imprime 15 copias del contrato.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el paquete pesa cinco kilos perdón pesa ocho kilos según la báscula de la oficina ahora mismo",
+    "output": "El paquete pesa 8 kilos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "llámame al móvil terminado en cero cinco perdón al que termina en cero nueve que el otro no tiene batería",
+    "output": "Llámame al móvil terminado en 09.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la maleta es de color azul oscuro perdón es negra con una cinta roja para identificarla en la cinta",
+    "output": "La maleta es negra con una cinta roja.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "quedamos en la plaza de colón perdón en la plaza de españa a las seis para ir al concierto",
+    "output": "Quedamos en la Plaza de España a las 18:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el examen de historia es el lunes perdón es el jueves a primera hora en el aula de música",
+    "output": "El examen de historia es el jueves a primera hora en el aula de música.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "paga la factura de la luz de este mes perdón la del gas que vence mañana lunes sin falta",
+    "output": "Paga la factura del gas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la temperatura del horno debe estar a ciento ochenta grados perdón a doscientos para que el pollo quede crujiente",
+    "output": "La temperatura del horno debe estar a 200 grados.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "dile a lucía que traiga el postre perdón que traiga las bebidas que de la tarta me encargo yo",
+    "output": "Que Lucía traiga las bebidas.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la calle es san andrés número cuarenta perdón es san marcos número cuarenta y dos segundo derecha",
+    "output": "La calle es San Marcos número 42, 2º derecha.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "tenemos que comprar cartuchos de tinta negra perdón cartuchos de color que son los que se han agotado",
+    "output": "Tenemos que comprar cartuchos de tinta de color.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el tren llega al andén número dos perdón al andén número cinco según el panel de información",
+    "output": "El tren llega al andén número 5.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la película empieza a las diez de la noche perdón a las diez y cuarto en la sala tres",
+    "output": "La película empieza a las 22:15 en la sala 3.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "reserva el hotel para dos noches perdón para tres noches que queremos ver el museo con calma",
+    "output": "Reserva el hotel para 3 noches.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el coche de alquiler es un ford focus perdón es un seat león de color blanco metalizado",
+    "output": "El coche de alquiler es un Seat León blanco.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la receta lleva dos huevos perdón lleva cuatro huevos medianos para que la masa suba bien",
+    "output": "La receta lleva 4 huevos medianos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el regalo para pablo cuesta treinta euros perdón cuesta cuarenta y cinco euros entre todos los amigos",
+    "output": "El regalo para Pablo cuesta 45 euros.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "avisa a ricky que la cena es en el restaurante italiano perdón en el mexicano de la esquina",
+    "output": "La cena es en el restaurante mexicano de la esquina.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "mándame la foto por whatsapp perdón por telegram que mantiene mejor la calidad original de la imagen",
+    "output": "Mándame la foto por Telegram.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la talla del pantalón es la cuarenta perdón es la cuarenta y dos porque este modelo talla pequeño",
+    "output": "La talla del pantalón es la 42.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "mañana iré a verte a las nueve perdón iré a las diez que tengo una consulta médica antes",
+    "output": "Mañana iré a verte a las 10:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la furgoneta tiene matricula bcd perdón matrícula fgh para que la identifiques en la entrada del muelle",
+    "output": "La furgoneta tiene matrícula FGH.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el descuento es del diez por ciento perdón es del quince por ciento para clientes que ya están registrados",
+    "output": "El descuento es del 15% para clientes registrados.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "busca el documento en la carpeta de proyectos perdón en la carpeta de presupuestos del año pasado",
+    "output": "Busca el documento en la carpeta de presupuestos del año pasado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "compra leche desnatada perdón trae leche entera que gusta más a los niños para el desayuno",
+    "output": "Compra leche entera.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "el fontanero vendrá el miércoles perdón vendrá el viernes por la tarde después de las cuatro",
+    "output": "El fontanero vendrá el viernes por la tarde después de las 16:00.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "perdona sandra que te llame ahora pero es que necesito saber si tienes las llaves del trastero para bajar unas cajas que tengo aquí",
+    "output": "Perdona Sandra que te llame ahora, ¿tienes las llaves del trastero para bajar unas cajas?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola juan manuel perdona por el retraso con el informe de ventas es que tuve un error con el archivo de excel y se borró todo",
+    "output": "Juan Manuel, perdona por el retraso con el informe de ventas, tuve un error con el archivo de Excel.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "marta perdona que te escriba tan tarde pero no encuentro el cargador del portátil en la oficina por si lo habías visto tú antes de irte",
+    "output": "Marta, perdona que te escriba tan tarde, pero no encuentro el cargador del portátil, ¿lo has visto?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "dile a la abuela que me perdone por no haber pasado a verla esta tarde pero el trabajo se me ha alargado más de la cuenta",
+    "output": "Dile a la abuela que me perdone por no haber pasado a verla, el trabajo se ha alargado.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona mónica que no te haya contestado antes al mensaje sobre la cena del viernes pero es que he tenido un día de locos en casa",
+    "output": "Perdona Mónica que no te haya contestado antes sobre la cena del viernes, he tenido un día de locos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola carmen perdona las molestias pero quería preguntarte si podrías recogerme el paquete de correos que llega mañana por la mañana a mi casa",
+    "output": "Carmen, perdona las molestias, ¿podrías recogerme el paquete de correos que llega mañana por la mañana?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona que no te acompañe al médico mañana pero es que me han puesto una guardia obligatoria en el hospital y no puedo faltar",
+    "output": "Perdona que no te acompañe al médico mañana, me han puesto una guardia obligatoria.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola luis perdona que te interrumpa en tus vacaciones pero es que no encuentro la clave del servidor para subir el contenido nuevo de la web",
+    "output": "Luis, perdona que te interrumpa en tus vacaciones, no encuentro la clave del servidor para la web.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona alba por no haberte avisado de que la reunión se cancelaba pero es que me enteré justo cuando estaba entrando por la puerta ahora",
+    "output": "Perdona Alba por no haberte avisado de que la reunión se cancelaba, me acabo de enterar.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona por tardar tanto en decidirme sobre el viaje a canarias pero es que estaba mirando los precios de los hoteles en otras zonas",
+    "output": "Perdona por tardar tanto en decidirme sobre el viaje a Canarias, estaba mirando precios de hoteles.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola isa perdona que te hable por aquí pero no tengo saldo y necesito que me digas la dirección exacta del restaurante de esta noche",
+    "output": "Isa, perdona que te hable por aquí, ¿me das la dirección exacta del restaurante de esta noche?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona cristina si te he molestado con mis comentarios de ayer sobre el proyecto pero solo quería dar mi opinión sincera para mejorar el resultado",
+    "output": "Perdona Cristina si te he molestado con mis comentarios de ayer sobre el proyecto, solo quería dar mi opinión.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola pablo perdona que te pida esto ahora pero podrías pasarme el contacto del fontanero que vino a tu casa el mes pasado por favor",
+    "output": "Pablo, perdona que te pida esto ahora, ¿podrías pasarme el contacto del fontanero?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona lucía por haber olvidado nuestro aniversario de bodas de verdad que no tengo excusa y me siento fatal por lo que pasó",
+    "output": "Perdona Lucía por haber olvidado nuestro aniversario, no tengo excusa y me siento fatal.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye perdona por enviarte este audio tan largo pero es que tenía que explicarte bien toda la situación con los vecinos de arriba",
+    "output": "Perdona por enviarte este audio tan largo, tenía que explicarte la situación con los vecinos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona jorge que te moleste un domingo por la tarde pero es que no sé dónde dejaste guardadas las facturas del trimestral de enero",
+    "output": "Perdona Jorge que te moleste un domingo, ¿dónde dejaste las facturas del trimestral de enero?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola paula perdona por dejarte tirada esta mañana en el gimnasio pero me levanté con un dolor de cabeza insoportable y me volví a dormir",
+    "output": "Paula, perdona por dejarte tirada en el gimnasio, me levanté con mucho dolor de cabeza.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona ana que te escriba mientras trabajas pero es que no encuentro las llaves de casa y no sé si las tienes tú en el bolso",
+    "output": "Perdona Ana que te escriba mientras trabajas, no encuentro las llaves, ¿las tienes tú?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "dile a mateo que me perdone por no haber ido a su partido de fútbol pero es que tuve que llevar a mi madre a urgencias",
+    "output": "Dile a Mateo que me perdone por no haber ido a su partido de fútbol, tuve que llevar a mi madre a urgencias.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona por haber gritado antes en la oficina no era mi intención perder los papeles así delante de todos los compañeros de departamento",
+    "output": "Perdona por haber gritado antes en la oficina, no era mi intención perder los papeles.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye perdona que te pida este favor tan grande pero podrías cuidar a mi perro este fin de semana que me ha salido un viaje",
+    "output": "Perdona que te pida este favor, ¿podrías cuidar a mi perro este fin de semana? Me ha salido un viaje.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona sara por no haberte dado las gracias antes por el regalo de cumple me encantó el libro y la bufanda de lana azul",
+    "output": "Perdona Sara por no darte las gracias antes por el regalo, me encantó el libro y la bufanda.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona por no haberte avisado de que ya no quedaba leche en la nevera esta mañana cuando me he hecho el café para desayunar",
+    "output": "Perdona por no haberte avisado de que ya no quedaba leche en la nevera.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola fernando perdona por el lío con la reserva del hotel pero ya está todo solucionado y tenemos la habitación con vistas al mar confirmada",
+    "output": "Fernando, perdona por el lío con la reserva del hotel, ya está solucionado y la habitación confirmada.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona que te escriba a estas horas tan raras marta pero es que acabo de ver tu llamada perdida de esta tarde y no sabía si era urgente",
+    "output": "Marta, perdona que te escriba a estas horas, acabo de ver tu llamada y no sabía si era urgente.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona que no te haya llamado todavía raquel para lo del viaje a roma pero es que he estado muy liada con el cierre de mes",
+    "output": "Perdona que no te haya llamado todavía, Raquel, para lo de Roma, he estado liada con el cierre de mes.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona por haber llegado tarde a nuestra cita en el cine pero es que el tráfico estaba fatal por la lluvia de esta tarde",
+    "output": "Perdona por haber llegado tarde a nuestra cita en el cine, el tráfico estaba fatal por la lluvia.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona alicia por haberte contestado de forma tan cortante antes es que estaba muy nerviosa por la presentación con el cliente nuevo de madrid",
+    "output": "Perdona Alicia por haberte contestado de forma tan cortante, estaba nerviosa por la presentación.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "oye perdona que te moleste con este tema otra vez pero podrías recordarme a qué hora habíamos quedado para ir a ver el piso nuevo",
+    "output": "Perdona que te moleste otra vez, ¿podrías recordarme a qué hora quedamos para ver el piso?",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona sandra por no haberte pasado los apuntes de historia todavía pero es que no he tenido tiempo de escanear todas las páginas de la libreta",
+    "output": "Perdona Sandra por no haberte pasado los apuntes de historia, no he tenido tiempo de escanearlos.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "hola luis perdona que te escriba ahora pero es que me he dejado las luces del coche encendidas y necesito que me abras el garaje",
+    "output": "Luis, perdona que te escriba ahora, me dejé las luces del coche encendidas y necesito que me abras el garaje.",
+    "category": "ramble_with_correction",
+    "source": "twostage",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "el vuelo sale a las seis y cuarto no espera a las siete y cuarto así que salimos de casa a las cinco",
+    "output": "El vuelo sale a las 7:15, salimos de casa a las 5.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la reunión es el martes espera no el miércoles a las diez",
+    "output": "La reunión es el miércoles a las 10.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "ponme tres cafés espera cuatro que viene también Marta",
+    "output": "Ponme 4 cafés, que viene también Marta.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "te llamo a las ocho no espera a las nueve que salgo tarde del trabajo",
+    "output": "Te llamo a las 9, que salgo tarde del trabajo.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "la cita es en la clínica del centro espera no en la de la calle Goya",
+    "output": "La cita es en la clínica de la calle Goya.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "reserva para seis personas espera perdón para ocho",
+    "output": "Reserva para 8 personas.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "el pedido llega el jueves no espera el viernes por la mañana",
+    "output": "El pedido llega el viernes por la mañana.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "son cuarenta euros espera no cincuenta con el envío incluido",
+    "output": "Son 50 euros con el envío incluido.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_cue"
+  },
+  {
+    "input": "oye espera un momento antes de enviar el correo que quiero revisarlo",
+    "output": "Espera un momento antes de enviar el correo, quiero revisarlo.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "dile a Marcos que espera en la puerta que llego en cinco minutos",
+    "output": "Dile a Marcos que espere en la puerta, llego en 5 minutos.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "espera a que confirmen la reserva antes de comprar los billetes",
+    "output": "Espera a que confirmen la reserva antes de comprar los billetes.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "no espera nadie en la sala todavía puedes entrar cuando quieras",
+    "output": "No espera nadie en la sala todavía, puedes entrar cuando quieras.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "la lista de espera es de tres meses para esa consulta",
+    "output": "La lista de espera es de 3 meses para esa consulta.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "pues espera sentado porque no van a contestar hoy",
+    "output": "Espera sentado, no van a contestar hoy.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "me dijo que espera tu respuesta antes del viernes",
+    "output": "Me dijo que espera tu respuesta antes del viernes.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "hay mucha espera en urgencias esta tarde mejor vamos mañana",
+    "output": "Hay mucha espera en urgencias esta tarde, mejor vamos mañana.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "espera_word"
+  },
+  {
+    "input": "book the room for tuesday wait no wednesday at ten",
+    "output": "Book the room for Wednesday at 10.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "we need fifteen chairs wait twenty because the other team is joining",
+    "output": "We need 20 chairs, the other team is joining.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "send it to Priya wait no send it to Marcus he is covering this week",
+    "output": "Send it to Marcus, he's covering this week.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "the deploy is at midnight wait actually at two because of the maintenance window",
+    "output": "The deploy is at 2, because of the maintenance window.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "I'll be there at six wait make it seven traffic is bad",
+    "output": "I'll be there at 7, traffic is bad.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_cue"
+  },
+  {
+    "input": "tell Maya to wait for the health check to pass before deploying",
+    "output": "Tell Maya to wait for the health check to pass before deploying.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "the wait at the clinic was over an hour this morning",
+    "output": "The wait at the clinic was over an hour this morning.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "can you wait outside the meeting room until they finish",
+    "output": "Can you wait outside the meeting room until they finish?",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "we can't wait until friday the client needs it tomorrow",
+    "output": "We can't wait until Friday, the client needs it tomorrow.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "there is a three week wait for that appointment",
+    "output": "There's a 3-week wait for that appointment.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "wait_word"
+  },
+  {
+    "input": "quedamos el jueves no mejor el viernes que tengo menos lío",
+    "output": "Quedamos el viernes, tengo menos lío.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "mándalo por correo mejor por WhatsApp que lo veo antes",
+    "output": "Mándalo por WhatsApp, que lo veo antes.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "pide diez unidades no mejor quince que se acaban rápido",
+    "output": "Pide 15 unidades, que se acaban rápido.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_cue"
+  },
+  {
+    "input": "este método es mejor para los archivos grandes que el anterior",
+    "output": "Este método es mejor para los archivos grandes que el anterior.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "dile a Ana que el informe está mucho mejor que la primera versión",
+    "output": "Dile a Ana que el informe está mucho mejor que la primera versión.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "es mejor que llames tú porque a mí no me contestan",
+    "output": "Es mejor que llames tú, a mí no me contestan.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "cuanto antes mejor porque cierran a las seis",
+    "output": "Cuanto antes mejor, cierran a las 6.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "mejor_word"
+  },
+  {
+    "input": "necesito cinco cajas no perdón ocho cajas de guantes",
+    "output": "Necesito 8 cajas de guantes.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "la factura es la doscientos cuatro perdón la doscientos cuarenta",
+    "output": "La factura es la 240.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "perdon_cue"
+  },
+  {
+    "input": "dile a Laura perdón por lo de ayer que se me fue la cabeza",
+    "output": "Dile a Laura perdón por lo de ayer, se me fue la cabeza.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "perdona que te escriba tan tarde pero es urgente lo del contrato",
+    "output": "Perdona que te escriba tan tarde, pero lo del contrato es urgente.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "le pedí perdón por llegar tarde a la cena de ayer",
+    "output": "Le pedí perdón por llegar tarde a la cena de ayer.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "perdon_word"
+  },
+  {
+    "input": "let's meet at three actually make it four I have a call before",
+    "output": "Let's meet at 4, I have a call before.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "send the draft to Ben actually to Priya she is reviewing this sprint",
+    "output": "Send the draft to Priya, she's reviewing this sprint.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "actually_cue"
+  },
+  {
+    "input": "the numbers were actually better than we forecast for the quarter",
+    "output": "The numbers were actually better than we forecast for the quarter.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "I actually prefer the older interface it was faster to navigate",
+    "output": "I actually prefer the older interface, it was faster to navigate.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "tell Sam that the migration actually finished ahead of schedule",
+    "output": "Tell Sam the migration actually finished ahead of schedule.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "actually_word"
+  },
+  {
+    "input": "llego a las siete digo a las ocho que salgo tarde",
+    "output": "Llego a las 8, que salgo tarde.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "son tres semanas digo cuatro de plazo para la entrega",
+    "output": "Son 4 semanas de plazo para la entrega.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "digo_cue"
+  },
+  {
+    "input": "siempre digo lo mismo en estas reuniones y nunca me hacen caso",
+    "output": "Siempre digo lo mismo en estas reuniones y nunca me hacen caso.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "cuando digo mañana me refiero al martes no al lunes",
+    "output": "Cuando digo mañana me refiero al martes, no al lunes.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "digo_word"
+  },
+  {
+    "input": "oye dile a Carmen que la reunión es el lunes no espera el martes a las diez en la sala B",
+    "output": "Dile a Carmen que la reunión es el martes a las 10 en la sala B.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "embedded_cue"
+  },
+  {
+    "input": "pregúntale a Javier si puede traer cuatro sillas no seis para la presentación",
+    "output": "Pregúntale a Javier si puede traer 6 sillas para la presentación.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "embedded_cue"
+  },
+  {
+    "input": "tell Marcus the build is on version twelve wait thirteen and ask him not to deploy yet",
+    "output": "Tell Marcus the build is on version 13 and ask him not to deploy yet.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "embedded_cue"
+  },
+  {
+    "input": "dos cosas dile a Ana que llegamos a las ocho no a las nueve y que traiga el proyector",
+    "output": "Dos cosas: dile a Ana que llegamos a las 9 y que traiga el proyector.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "embedded_cue"
+  },
+  {
+    "input": "quería decirle a Sofía que el presupuesto es de treinta mil no perdón cuarenta mil y que lo revise antes del viernes",
+    "output": "Sofía, el presupuesto es de 40.000 y revísalo antes del viernes.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "embedded_cue"
+  },
+  {
+    "input": "necesito que llames al fisio y le digas que la cita del martes espera del miércoles la tengo que mover otra vez",
+    "output": "Llama al fisio y dile que tengo que mover la cita del miércoles otra vez.",
+    "category": "ramble_with_correction",
+    "source": "handwritten",
+    "contrast": "embedded_cue"
+  }
+]
