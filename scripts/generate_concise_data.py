@@ -29,6 +29,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
+from audit_corrections import kept_retraction  # noqa: E402
 from concise_invariants import check, compression, relay_preserved, relay_target  # noqa: E402
 
 MODEL = "google/gemini-3-flash-preview"  # override with --model
@@ -88,9 +89,25 @@ CATEGORIES = [
      "arrives at the very end. Output LEADS with the request, background after or dropped."),
     ("multi_topic", 1,
      "Two or three unrelated asks in one ramble. Output lists them compactly."),
-    ("ramble_with_correction", 1,
-     "A rambling message containing a self-correction of a number, day or name. "
-     "Output keeps only the corrected value."),
+    # Weight 3, not 1. At weight 1 this landed at 3.8% of the corpus and the
+    # trained model kept retracted values: "no espera" appeared in 10 of 2,715
+    # inputs, and `espera` is ambiguous (correction cue vs the verb "wait"), so
+    # ten examples cannot disambiguate it. Relay handling reached 100% at 25%
+    # coverage; corrections need comparable representation.
+    ("ramble_with_correction", 3,
+     "A rambling message containing a self-correction of a number, day, time or "
+     "name. The output keeps ONLY the corrected value and drops the retracted one "
+     "entirely.\n"
+     "Spread the retraction cue evenly across ALL of these — do not default to "
+     "'actually' and 'no perdón':\n"
+     "  Spanish: 'no espera', 'no perdón', 'no mejor', 'espera no', 'mejor dicho', "
+     "'o sea no', 'perdona', 'digo'\n"
+     "  English: 'no wait', 'wait no', 'no sorry', 'sorry I mean', 'actually', "
+     "'or rather', 'make it', 'scratch that'\n"
+     "Vary what is corrected: quantities, times, weekdays, dates, prices, names, "
+     "places, file or PR numbers. Some should correct twice in a row "
+     "('cinco no siete no perdón ocho').\n"
+     "CRITICAL: the retracted value must NOT appear anywhere in the output."),
     ("relay_message", 2,
      "The speaker is messaging one person and asking them to pass something to a "
      "third party: 'oye dile a Carmen que...', 'tell Marcos that...', 'pregúntale a "
@@ -254,6 +271,10 @@ def main():
     ap.add_argument("--output", default="concise_v1.json")
     ap.add_argument("--language", default="mixed", choices=["mixed", "es", "en"])
     ap.add_argument("--rounds", type=int, default=1)
+    ap.add_argument("--only", default=None,
+                    help="Generate one category only, e.g. ramble_with_correction. "
+                         "Lets a thin category be topped up without regenerating the "
+                         "whole corpus.")
     ap.add_argument("--model", default=None, help="Override the teacher model")
     ap.add_argument("--max-ratio", type=float, default=0.95,
                     help="Reject rewrites longer than this fraction of the input")
@@ -264,12 +285,15 @@ def main():
             if line.startswith("OPENROUTER_KEY"):
                 args.api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
 
-    total_w = sum(w for _, w, _ in CATEGORIES)
+    total_w = (next(w for n, w, _ in CATEGORIES if n == args.only)
+               if args.only else sum(w for _, w, _ in CATEGORIES))
     unit = max(1, args.count // (total_w * args.rounds))
     kept, rejected = [], {"invented": 0, "dropped_name": 0, "readdressed": 0, "contract": 0}
 
     for rnd in range(args.rounds):
         for name, weight, desc in CATEGORIES:
+            if args.only and name != args.only:
+                continue
             try:
                 batch = generate(name, desc, unit * weight, args.api_key, args.language, args.model)
             except Exception as exc:
@@ -286,6 +310,12 @@ def main():
                     continue
                 if v["dropped_names"]:
                     rejected["dropped_name"] += 1
+                    continue
+                if kept_retraction(raw, out):
+                    # Carried the value the speaker retracted. Both values are in
+                    # the input, so the entity check passes it.
+                    rej_key = "kept_retraction"
+                    rejected[rej_key] = rejected.get(rej_key, 0) + 1
                     continue
                 if not relay_preserved(raw, out):
                     # Re-addressed a relay message to the third party. Every

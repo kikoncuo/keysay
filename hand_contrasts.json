@@ -1,0 +1,2242 @@
+[
+  {
+    "input": "el vuelo sale a las seis y cuarto no espera a las siete y cuarto así que salimos de casa a las cinco",
+    "output": "El vuelo sale a las 7:15, salimos de casa a las 5.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye la cita del dentista es el martes espera no el miércoles a las nueve así que ese día llevo yo a los niños al cole",
+    "output": "La cita del dentista es el miércoles a las 9. Ese día llevo yo a los niños al cole.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues al final la lámpara me costó cuarenta euros espera perdón cincuenta euros y encima el envío lo pagué yo aparte",
+    "output": "La lámpara me costó 50 euros y encima el envío lo pagué yo aparte.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale bueno al final hemos pedido ocho cajas de folios espera que son doce cajas y llegan el jueves a primera hora a la oficina",
+    "output": "Al final hemos pedido 12 cajas de folios, llegan el jueves a primera hora a la oficina.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "quedamos en el bar de la esquina no espera mejor en la cafetería de la plaza que allí se puede aparcar y no hay tanto ruido",
+    "output": "Quedamos en la cafetería de la plaza, allí se puede aparcar y no hay tanto ruido.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye al final la presentación del lunes la hace carlos no espera la hace beatriz y dura como media hora nada más",
+    "output": "La presentación del lunes la hace Beatriz y dura media hora nada más.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "mi madre está en la habitación tres no espera en la cinco no espera en la siete planta segunda del hospital de la paz",
+    "output": "Mi madre está en la habitación 7, planta segunda del hospital de la Paz.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye cuando puedas revisa el pr cuarenta y dos no espera el pr cuarenta y ocho que es el que toca el login y corre prisa",
+    "output": "Cuando puedas revisa el PR 48, es el que toca el login y corre prisa.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el tren sale del andén cuatro espera no del andén seis y llega a atocha sobre las once y media más o menos",
+    "output": "El tren sale del andén 6 y llega a Atocha sobre las 11:30.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "dile a nuria que recoja a los niños a las cuatro no espera a las cuatro y media que hoy salen más tarde del cole",
+    "output": "Dile a Nuria que recoja a los niños a las 4:30, hoy salen más tarde del cole.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "empiezo las clases de pádel el lunes no espera el martes no espera el jueves por la tarde en el club que está al lado del río",
+    "output": "Empiezo las clases de pádel el jueves por la tarde, en el club que está al lado del río.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "para la cena del sábado somos diez espera perdón somos doce porque vienen también los primos de mi cuñada desde zaragoza",
+    "output": "Para la cena del sábado somos 12, vienen también los primos de mi cuñada desde Zaragoza.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el piso que vimos ayer sale por setecientos al mes espera que son ochocientos con la comunidad incluida y la fianza son dos meses",
+    "output": "El piso que vimos ayer sale por 800 al mes con la comunidad incluida, y la fianza son 2 meses.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es en la calle goya número treinta espera no en el treinta y cuatro segundo derecha el portal es el que tiene la puerta verde",
+    "output": "Es en la calle Goya 34, segundo derecha. El portal es el que tiene la puerta verde.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la reunión de mañana es en la sala grande no espera en la sala pequeña la de arriba y empieza a las diez en punto",
+    "output": "La reunión de mañana es en la sala pequeña, la de arriba, y empieza a las 10 en punto.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el médico le ha dicho a mi padre que tome una pastilla cada ocho horas no espera cada doce horas y siempre después de comer",
+    "output": "El médico le ha dicho a mi padre que tome una pastilla cada 12 horas, siempre después de comer.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "para llegar a mi casa coges el autobús cinco espera no el once y te bajas en la tercera parada justo enfrente del mercado",
+    "output": "Para llegar a mi casa coge el autobús 11 y bájate en la tercera parada, justo enfrente del mercado.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "coméntale a raúl que el informe hay que entregarlo el viernes no espera el lunes y que lo mande en pdf no en word",
+    "output": "Coméntale a Raúl que el informe hay que entregarlo el lunes y que lo mande en PDF, no en Word.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "al final el presupuesto del fontanero es de cien euros no espera de doscientos no espera de trescientos y el iva va aparte",
+    "output": "Al final el presupuesto del fontanero es de 300 euros y el IVA va aparte.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la cita en la notaría es a las nueve no espera a las diez no espera a las once de la mañana y hay que llevar el dni original",
+    "output": "La cita en la notaría es a las 11 de la mañana y hay que llevar el DNI original.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "para la paella necesitamos tres kilos de arroz no espera dos kilos no espera kilo y medio que al final somos menos gente",
+    "output": "Para la paella necesitamos kilo y medio de arroz, al final somos menos gente.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la mudanza la hacemos el viernes no espera el sábado no espera el domingo por la mañana y nos ayuda mi cuñado con la furgoneta",
+    "output": "La mudanza la hacemos el domingo por la mañana, nos ayuda mi cuñado con la furgoneta.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el turno de guardia del puente lo cubre marta no espera lo cubre iván no espera lo cubre sonia y ya está avisada",
+    "output": "El turno de guardia del puente lo cubre Sonia y ya está avisada.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la boda es en toledo no espera en segovia no espera en ávila y el autobús sale de la plaza a las ocho de la mañana",
+    "output": "La boda es en Ávila y el autobús sale de la plaza a las 8 de la mañana.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el expediente es el número cuatro no espera el número seis no espera el número nueve y está en la carpeta azul del archivador",
+    "output": "El expediente es el número 9 y está en la carpeta azul del archivador.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la reunión de padres del cole es el jueves a las cinco espera perdón a las seis en el aula de tercero y dura una hora",
+    "output": "La reunión de padres del cole es el jueves a las 6 en el aula de tercero y dura una hora.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el análisis de sangre me lo hacen el ocho espera no el nueve y tengo que ir en ayunas al centro de salud de la calle mayor",
+    "output": "El análisis de sangre me lo hacen el 9 y tengo que ir en ayunas al centro de salud de la calle Mayor.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "cuando bajes compra pan en la panadería de siempre no espera mejor en la del súper que la otra cierra a las dos",
+    "output": "Cuando bajes compra pan en la panadería del súper, la otra cierra a las 2.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el hotel lo he reservado dos noches espera que son tres noches del jueves al domingo y el desayuno va incluido",
+    "output": "He reservado el hotel 3 noches, del jueves al domingo, y el desayuno va incluido.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "avisa a los de sistemas que la incidencia es la del servidor uno no espera la del servidor dos que es el que está caído desde ayer",
+    "output": "Avisa a los de sistemas que la incidencia es la del servidor 2, que es el que está caído desde ayer.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "he dejado las llaves encima de la mesa del salón espera no encima del mueble de la entrada al lado del cargador",
+    "output": "He dejado las llaves encima del mueble de la entrada, al lado del cargador.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la entrada del concierto cuesta veinte euros espera perdón treinta euros y hay que comprarla antes del viernes que se agotan",
+    "output": "La entrada del concierto cuesta 30 euros y hay que comprarla antes del viernes, que se agotan.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "a la excursión viene mi prima lucía espera que viene mi prima elena y trae ella la nevera y las sillas plegables",
+    "output": "A la excursión viene mi prima Elena y trae ella la nevera y las sillas plegables.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el examen de mates es en el aula doce espera no en el aula veinte y hay que llevar calculadora y el carné del instituto",
+    "output": "El examen de mates es en el aula 20, hay que llevar calculadora y el carné del instituto.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "sube los cambios a la rama de pruebas no espera mejor a la rama principal y abre el pr para que lo vea el equipo",
+    "output": "Sube los cambios a la rama principal y abre el PR para que lo vea el equipo.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el ferry a formentera sale a las once espera no a las doce y el trayecto dura media hora más o menos",
+    "output": "El ferry a Formentera sale a las 12 y el trayecto dura media hora más o menos.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "en la reunión de mañana seremos cinco personas no espera seis que también viene el de marketing y hay que pedir comida",
+    "output": "En la reunión de mañana seremos 6 personas, también viene el de marketing y hay que pedir comida.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "dile a tu madre que la revisión del corazón es el martes no espera el jueves a las nueve y que vaya con el informe antiguo",
+    "output": "Dile a tu madre que la revisión del corazón es el jueves a las 9 y que vaya con el informe antiguo.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "en la farmacia me han cobrado ocho euros por la crema espera no once euros porque he cogido también ese jabón de manos",
+    "output": "En la farmacia me han cobrado 11 euros por la crema, porque he cogido también ese jabón de manos.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la formación se hace en la oficina de barcelona no espera en la de bilbao y son dos días completos con comida incluida",
+    "output": "La formación se hace en la oficina de Bilbao, son 2 días completos con comida incluida.",
+    "contrast": "espera_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye oye espera un momento antes de enviar el correo ese que quiero revisarlo yo primero que creo que falta adjuntar el anexo",
+    "output": "Espera un momento antes de enviar ese correo, quiero revisarlo yo primero, creo que falta adjuntar el anexo.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues nada que estamos en lista de espera para la guardería de la calle olmo y nos han dicho que hay veinte niños por delante",
+    "output": "Estamos en lista de espera para la guardería de la calle Olmo, nos han dicho que hay 20 niños por delante.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "estoy en la sala de espera del dentista y esto va con retraso así que llego tarde a comer no me esperéis",
+    "output": "Estoy en la sala de espera del dentista y esto va con retraso, llego tarde a comer, no me esperéis.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "no puedo quedar ahora porque me espera mi jefe en la sala grande para repasar los números del trimestre y va a durar un rato",
+    "output": "No puedo quedar ahora, me espera mi jefe en la sala grande para repasar los números del trimestre y va a durar un rato.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que tu hermana está esperando abajo en el portal desde hace diez minutos y dice que no le coges el teléfono",
+    "output": "Tu hermana está esperando abajo en el portal desde hace 10 minutos y dice que no le coges el teléfono.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "si esperas que juan te devuelva el dinero este mes espera sentado que lleva así desde diciembre y siempre pone la misma excusa",
+    "output": "Si esperas que Juan te devuelva el dinero este mes, espera sentado: lleva así desde diciembre y siempre pone la misma excusa.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "chicos esperad en la puerta del cine que voy a comprar las entradas y llego en cinco minutos como mucho vale",
+    "output": "Chicos, esperad en la puerta del cine, voy a comprar las entradas y llego en 5 minutos como mucho.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "puedes ir tranquilo a la reunión que allí no espera nadie a nadie o sea que si llegas cinco minutos tarde no pasa nada",
+    "output": "Puedes ir tranquilo a la reunión, allí no espera nadie a nadie, si llegas 5 minutos tarde no pasa nada.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "al final la espera en urgencias fue de tres horas pero ya nos han dado el alta y volvemos a casa en taxi",
+    "output": "La espera en urgencias fue de 3 horas, ya nos han dado el alta y volvemos a casa en taxi.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "creo que lo mejor es esperar a que salgan las notas antes de matricularse en nada porque si no igual pagamos dos veces",
+    "output": "Lo mejor es esperar a que salgan las notas antes de matricularse en nada, si no igual pagamos 2 veces.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "dile a mercedes que la espera para el trasplante puede ser larga pero que la doctora la llamará en cuanto haya novedades",
+    "output": "Dile a Mercedes que la espera para el trasplante puede ser larga, pero que la doctora la llamará en cuanto haya novedades.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "eh quería decirle a rubén que me espera un cliente a las diez así que quedamos a las once para ver lo del contrato",
+    "output": "Rubén, me espera un cliente a las 10, así que quedamos a las 11 para ver lo del contrato.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "espera a que te confirmen la transferencia antes de mandar el paquete que el mes pasado nos la jugaron con un pago falso",
+    "output": "Espera a que te confirmen la transferencia antes de mandar el paquete, el mes pasado nos la jugaron con un pago falso.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "llevo esperando los resultados del tac desde el lunes y todavía no me han llamado del hospital así que voy a ir en persona",
+    "output": "Llevo esperando los resultados del TAC desde el lunes y todavía no me han llamado del hospital, voy a ir en persona.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "nos han metido en lista de espera para el curso de excel de marzo y si se cae alguien nos avisan por correo la semana antes",
+    "output": "Nos han metido en lista de espera para el curso de Excel de marzo, si se cae alguien nos avisan por correo la semana antes.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "si crees que la empresa va a pagar las horas extra de diciembre espera sentado que ya lo intentamos el año pasado y nada",
+    "output": "Si crees que la empresa va a pagar las horas extra de diciembre, espera sentado: ya lo intentamos el año pasado y nada.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "niños esperad a que se enfríe la pizza antes de coger un trozo que ayer os quemasteis los dos y luego lloros",
+    "output": "Niños, esperad a que se enfríe la pizza antes de coger un trozo, ayer os quemasteis los dos y luego lloros.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "no puedo ir a cenar el viernes porque me espera mi madre en el pueblo y me quedo allí hasta el domingo por la tarde",
+    "output": "No puedo ir a cenar el viernes, me espera mi madre en el pueblo y me quedo allí hasta el domingo por la tarde.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "en la itv la espera fue de hora y media pero el coche ha pasado sin problemas y me han puesto la pegatina nueva",
+    "output": "En la ITV la espera fue de hora y media, el coche ha pasado sin problemas y me han puesto la pegatina nueva.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vamos a esperar a que bajen los vuelos a nápoles antes de reservar nada que en septiembre suelen ponerlos más baratos",
+    "output": "Vamos a esperar a que bajen los vuelos a Nápoles antes de reservar nada, en septiembre suelen ponerlos más baratos.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "espera un segundo que estoy mirando el excel y te digo cuántas facturas quedan sin pagar de la campaña de mayo",
+    "output": "Espera un segundo, estoy mirando el Excel y te digo cuántas facturas quedan sin pagar de la campaña de mayo.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vete tranquila al médico que aquí no espera nadie y si llega algún cliente ya le atiendo yo mientras tanto sin problema",
+    "output": "Vete tranquila al médico, aquí no espera nadie, y si llega algún cliente ya le atiendo yo mientras tanto.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "te dejo que ya me llaman que estaba en la sala de espera del pediatra con el niño y hemos entrado por fin",
+    "output": "Te dejo, ya me llaman. Estaba en la sala de espera del pediatra con el niño y hemos entrado por fin.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "dile a paco que se espera mucha gente en la feria el sábado así que mejor que llegue pronto y aparque en el parking de fuera",
+    "output": "Dile a Paco que se espera mucha gente en la feria el sábado, que llegue pronto y aparque en el parking de fuera.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "estoy esperando al del gas desde las nueve y no ha aparecido todavía así que voy a llamar otra vez a la compañía",
+    "output": "Estoy esperando al del gas desde las 9 y no ha aparecido todavía, voy a llamar otra vez a la compañía.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "creo que deberíamos esperar al informe de ventas de junio antes de contratar a nadie más para el equipo de soporte",
+    "output": "Deberíamos esperar al informe de ventas de junio antes de contratar a nadie más para el equipo de soporte.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "el restaurante ese no coge reservas y hay que hacer cola pero te digo que la espera merece la pena porque la carne está brutal",
+    "output": "El restaurante ese no coge reservas y hay que hacer cola, pero la espera merece la pena, la carne está brutal.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "espera a que pase el ci antes de mergear el pr que ayer se rompieron los tests y tuvimos que revertir todo",
+    "output": "Espera a que pase el CI antes de mergear el PR, ayer se rompieron los tests y tuvimos que revertir todo.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "si esperas que hacienda te devuelva los cuatrocientos euros antes de agosto espera sentado que el año pasado tardaron seis meses",
+    "output": "Si esperas que Hacienda te devuelva los 400 euros antes de agosto, espera sentado: el año pasado tardaron 6 meses.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "esperad a que confirme el hotel antes de comprar los billetes de tren que si no encontramos sitio cambiamos el finde entero",
+    "output": "Esperad a que confirme el hotel antes de comprar los billetes de tren, si no encontramos sitio cambiamos el finde entero.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "no me puedo quedar al café que me espera el cliente en la sala dos a las cinco y todavía no he impreso el contrato",
+    "output": "No me puedo quedar al café, me espera el cliente en la sala 2 a las 5 y todavía no he impreso el contrato.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "la profe dice que está esperando el justificante de la falta de marcos desde hace dos semanas y que lo mandemos hoy",
+    "output": "La profe dice que está esperando el justificante de la falta de Marcos desde hace 2 semanas y que lo mandemos hoy.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "me han apuntado en la lista de espera del traumatólogo y me han dicho que igual tardan tres meses en darme cita",
+    "output": "Me han apuntado en la lista de espera del traumatólogo, me han dicho que igual tardan 3 meses en darme cita.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pregúntale a silvia que cuánto se espera de cola para entrar al museo el domingo por la mañana que ella fue el mes pasado",
+    "output": "Pregúntale a Silvia cuánta cola se espera para entrar al museo el domingo por la mañana, que ella fue el mes pasado.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "prefiero esperar a que llegue mi hermana para abrir los regalos así que empezad vosotros a cenar sin nosotros que llegamos tarde",
+    "output": "Prefiero esperar a que llegue mi hermana para abrir los regalos, empezad vosotros a cenar sin nosotros, que llegamos tarde.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "llevo veinte minutos en espera con el banco escuchando la musiquita y todavía no me ha cogido nadie el teléfono qué desesperación",
+    "output": "Llevo 20 minutos en espera con el banco escuchando la musiquita y todavía no me ha cogido nadie el teléfono.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "espera espera no mandes todavía el presupuesto a los de valencia que quiero cambiar el precio del transporte antes de que lo vean",
+    "output": "Espera, no mandes todavía el presupuesto a los de Valencia, quiero cambiar el precio del transporte antes de que lo vean.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "en correos hay que esperar cola hasta la calle así que voy a ir mañana a primera hora antes de entrar a trabajar",
+    "output": "En Correos hay que esperar cola hasta la calle, voy a ir mañana a primera hora antes de entrar a trabajar.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "avisa a laura que estoy en la sala de espera de la planta tres y que suba directamente cuando llegue sin preguntar en recepción",
+    "output": "Avisa a Laura que estoy en la sala de espera de la planta 3 y que suba directamente cuando llegue, sin preguntar en recepción.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye espera para pagar la matrícula que mi padre dice que igual nos hacen descuento si somos dos hermanos matriculados en el mismo curso",
+    "output": "Espera para pagar la matrícula, mi padre dice que igual nos hacen descuento si somos 2 hermanos matriculados en el mismo curso.",
+    "contrast": "espera_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so um can you book the the meeting room for tuesday wait no wednesday at ten i mixed up the days when i wrote it down",
+    "output": "Can you book the meeting room for Wednesday at 10? I mixed up the days.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey i wanted to tell dad that the flight lands at six wait no at seven so he doesnt leave for the airport too early",
+    "output": "Hey Dad! The flight lands at 7, so don't leave for the airport too early.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "okay so i think we should order twenty chairs for the workshop no wait thirty chairs because the second group joined as well",
+    "output": "We should order 30 chairs for the workshop, the second group joined as well.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "tell priya the the deploy window is on thursday wait sorry friday night after the release freeze lifts on our side",
+    "output": "Tell Priya the deploy window is Friday night, after the release freeze lifts on our side.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the invoice total was uh two hundred hold on wait three hundred i really dont want to send the client the wrong figure",
+    "output": "The invoice total was 300, I don't want to send the client the wrong figure.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "okay so lets do the standup at nine fifteen wait actually nine thirty james is on a call with the vendor until then",
+    "output": "Let's do standup at 9:30, James is on a call with the vendor until then.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "can you pick up my prescription from the pharmacy on king street wait no on queen street they moved the whole shop last month",
+    "output": "Can you pick up my prescription from the pharmacy on Queen Street? They moved the whole shop last month.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "please tell marco that the client call is with the lisbon team wait no the porto team i confused the two offices again",
+    "output": "Tell Marco the client call is with the Porto team, I confused the two offices again.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so im going to the dentist on monday wait sorry tuesday morning so i wont be at the team sync that day",
+    "output": "I'm going to the dentist Tuesday morning, so I won't be at the team sync that day.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "can you bring the blue folder from my desk wait no the red one its the one with all the tax papers inside",
+    "output": "Can you bring the red folder from my desk? It's the one with all the tax papers inside.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the the rent is due on the fifth wait actually the eighth this month because of the bank holiday weekend",
+    "output": "The rent is due on the 8th this month, because of the bank holiday weekend.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um can you ask hannah to send the report to the finance inbox wait no to the ops inbox finance already has a copy",
+    "output": "Ask Hannah to send the report to the ops inbox, finance already has a copy.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "we need four extra badges for the visitors on site hold on wait six because the two drivers need them as well",
+    "output": "We need 6 extra badges for the visitors on site, the two drivers need them as well.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the the wifi password starts with a capital m wait no a capital n let me double check it before you type it in",
+    "output": "The wifi password starts with a capital N, let me double check it before you type it in.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "basically lets ship the newsletter on saturday wait actually sunday way more people open the thing on a sunday",
+    "output": "Let's ship the newsletter on Sunday, way more people open it then.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "could you water the plants on the balcony wait no the ones in the kitchen the balcony ones already got plenty of rain",
+    "output": "Could you water the plants in the kitchen? The balcony ones already got plenty of rain.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "tell the landlord that the leak is in the upstairs bathroom wait sorry the downstairs one right under the sink",
+    "output": "Tell the landlord the leak is in the downstairs bathroom, right under the sink.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i booked the table for eight people wait no for ten dani and his brother said they are coming after all",
+    "output": "I booked the table for 10 people, Dani and his brother said they're coming after all.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um the training programme starts in march wait actually in april they pushed the whole cohort back by a month",
+    "output": "The training programme starts in April, they pushed the whole cohort back by a month.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey can you take the dog out at five wait no at six ill be home late because im going to the gym after work",
+    "output": "Can you take the dog out at 6? I'm going to the gym after work and will be home late.",
+    "contrast": "wait_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so can you tell maya to wait for the health check to pass before she deploys anything to production this evening",
+    "output": "Tell Maya to wait for the health check to pass before deploying anything to production this evening.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "the wait at the walk in clinic was like an hour and a half so i gave up and left ill try again tomorrow morning",
+    "output": "The wait at the walk-in clinic was an hour and a half, so I gave up and left. I'll try again tomorrow morning.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "honestly i cant wait until friday were finally going to see my sister after like three months of postponing it",
+    "output": "I can't wait until Friday! We're finally seeing my sister after 3 months of postponing it.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so theyre going to put us in the waiting room until the doctor is free so we might be sitting there a while",
+    "output": "They'll put us in the waiting room until the doctor is free, so we might be sitting there a while.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um can you wait outside the school gate for a bit im running about ten minutes behind because of the traffic",
+    "output": "Can you wait outside the school gate for a bit? I'm running about 10 minutes behind because of the traffic.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so there is a three week wait for the mri so i went ahead and booked the private one for next month instead",
+    "output": "There's a 3 week wait for the MRI, so I booked the private one for next month instead.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "im still waiting on approval from legal so the contract wont go out today ill ping you the second it lands in my inbox",
+    "output": "I'm still waiting on approval from legal, so the contract won't go out today. I'll ping you the second it lands in my inbox.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "please tell the courier to wait at reception because the badge desk closes at six and he wont be able to get up here",
+    "output": "Tell the courier to wait at reception, the badge desk closes at 6 and he won't be able to get up here.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the wait for a table at that ramen place was forty minutes so we just ate at the taco spot next door instead",
+    "output": "The wait for a table at that ramen place was 40 minutes, so we ate at the taco spot next door instead.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i asked sofia to wait for my review before merging that branch since i found two edge cases in it yesterday",
+    "output": "I asked Sofia to wait for my review before merging that branch, I found 2 edge cases in it yesterday.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so we had to wait for the tow truck for almost two hours on the motorway and my phone died about halfway through",
+    "output": "We had to wait almost 2 hours for the tow truck on the motorway, and my phone died about halfway through.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "tell the the team that the migration script should wait for the backup job to finish or well end up losing the deltas",
+    "output": "Tell the team the migration script should wait for the backup job to finish, or we'll end up losing the deltas.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "the waiting list for the swimming lessons is really long so put lucas on it now even if he only starts in september",
+    "output": "The waiting list for the swimming lessons is really long, so put Lucas on it now even if he only starts in September.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "just wait for me at the north exit of the station im coming up the escalator with the big suitcase right now",
+    "output": "Wait for me at the north exit of the station. I'm coming up the escalator with the big suitcase right now.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "honestly the wait was worth it the concert was the best one ive seen since the reunion tour back in twenty nineteen",
+    "output": "Honestly, the wait was worth it. The concert was the best one I have seen since the reunion tour back in 2019.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i had to wait forty minutes on hold with the bank and they still didnt fix the direct debit on the account",
+    "output": "I had to wait 40 minutes on hold with the bank, and they still didn't fix the direct debit on the account.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um can you ask the plumber to wait until im back from the school run before he shuts the water off for the building",
+    "output": "Can you ask the plumber to wait until I get back from the school run before he shuts the water off for the building?",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the three month wait for the visa appointment is brutal but the consulate said cancellations tend to pop up on mondays",
+    "output": "The 3 month wait for the visa appointment is brutal, but the consulate said cancellations tend to pop up on Mondays.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "im waiting on the lab results before i change anything about the medication so lets talk about it on thursday",
+    "output": "I'm waiting on the lab results before changing anything about the medication, so let's talk about it Thursday.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so we can wait a couple of days on the refund but if nothing lands by monday im opening a dispute with the card company",
+    "output": "We can wait a couple of days on the refund, but if nothing lands by Monday I will open a dispute with the card company.",
+    "contrast": "wait_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so lets meet at three actually make it four i have a call right before that always finishes late",
+    "output": "Let's meet at 4, I have a call right before that always finishes late.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um can you grab oat milk on the way home actually make it almond milk i finished the whole carton yesterday",
+    "output": "Can you grab almond milk on the way home? I finished the whole carton yesterday.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "send the deck to the the whole mailing list actually just send it to the leads first i want a sanity check on the numbers",
+    "output": "Send the deck to the leads first, I want a sanity check on the numbers.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so book the flight for the eleventh actually the twelfth the conference starts a day later than i had written down",
+    "output": "Book the flight for the 12th, the conference starts a day later than I had written down.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "im pretty sure the deposit was five hundred actually it was six hundred i just checked it on the bank app",
+    "output": "The deposit was 600, I just checked it on the bank app.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "tell rafa that the standup moved to nine actually to nine thirty so he doesnt log on early for nothing",
+    "output": "Tell Rafa the standup moved to 9:30, so he doesn't log on early for nothing.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i think ill take the bus actually ill take the train it goes straight to the terminal without a change",
+    "output": "I'll take the train, it goes straight to the terminal without a change.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "put me down for two tickets actually for three my flatmate said she wants to come to the show as well",
+    "output": "Put me down for 3 tickets, my flatmate wants to come to the show as well.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "okay so lets do the retro on monday actually on wednesday half the team is off at the offsite that day",
+    "output": "Let's do the retro on Wednesday, half the team is off at the offsite that day.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the meeting is in the small room actually in the big one upstairs we need the space for the whiteboard",
+    "output": "The meeting is in the big room upstairs, we need the space for the whiteboard.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i wanted to tell nina that i can host dinner on saturday actually on sunday my parents leave in the morning",
+    "output": "Hey Nina! I can host dinner on Sunday, my parents leave in the morning.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um can you pay the electric bill today actually pay it tomorrow the salary hasnt landed in the account yet",
+    "output": "Can you pay the electric bill tomorrow? The salary hasn't landed in the account yet.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "use the staging api key for the demo actually use the sandbox key the demo laptop is offline half the time anyway",
+    "output": "Use the sandbox API key for the demo, the demo laptop is offline half the time anyway.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the appointment is with doctor ferrer actually with doctor okoye the practice called this morning to swap it over",
+    "output": "The appointment is with Doctor Okoye, the practice called this morning to swap it over.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i paid twenty euros for the taxi actually thirty with the tip so add it to the shared spreadsheet when you can",
+    "output": "I paid 30 euros for the taxi with the tip, add it to the shared spreadsheet when you can.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so ping the vendor on email actually ping them on the shared slack channel they usually reply there within an hour",
+    "output": "Ping the vendor on the shared Slack channel, they usually reply there within an hour.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i think we should hire two juniors actually one senior the onboarding load is just too much for the team right now",
+    "output": "We should hire one senior, the onboarding load is too much for the team right now.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "leave the keys with the neighbour actually leave them under the plant pot by the back door when you head out",
+    "output": "Leave the keys under the plant pot by the back door when you head out.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the interview is scheduled for forty five minutes actually an hour they added a coding exercise at the end of it",
+    "output": "The interview is an hour, they added a coding exercise at the end of it.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "im bringing the red wine actually the white one it goes a lot better with the fish that youre making",
+    "output": "I'm bringing the white wine, it goes a lot better with the fish you're making.",
+    "contrast": "actually_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the numbers were actually better than we forecast for the quarter which nobody on the team was expecting",
+    "output": "The numbers were actually better than we forecast for the quarter, which nobody on the team was expecting.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i know it sounds weird but the the cheap wireless mouse is actually more reliable than the expensive one i returned",
+    "output": "It sounds weird, but the cheap wireless mouse is actually more reliable than the expensive one I returned.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um tell dad the physio exercises are actually helping my knee a lot more than the pills ever did",
+    "output": "Tell Dad the physio exercises are actually helping my knee a lot more than the pills ever did.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the flat by the station looked tiny in the photos but it is actually bigger than the one we saw on sunday",
+    "output": "The flat by the station looked tiny in the photos, but it's actually bigger than the one we saw on Sunday.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um so i checked the logs and the timeout is actually coming from the database and not from the api gateway",
+    "output": "I checked the logs, the timeout is actually coming from the database and not from the API gateway.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "she said the course was hard but i actually finished the first module in one sitting on the train home",
+    "output": "She said the course was hard, but I actually finished the first module in one sitting on the train home.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so dont worry about the parking fine i actually paid it last week when i was sorting out the insurance stuff",
+    "output": "Don't worry about the parking fine, I actually paid it last week when I was sorting out the insurance.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "the client didnt hate the redesign they actually asked whether we could ship it before the summer campaign",
+    "output": "The client didn't hate the redesign, they actually asked whether we could ship it before the summer campaign.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i thought the recipe needed buttermilk but yoghurt actually works fine and it is what we already have in the fridge",
+    "output": "I thought the recipe needed buttermilk, but yoghurt actually works fine, and it's what we already have in the fridge.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so can you tell priya that the new intern is actually doing the migration faster than the contractor ever did",
+    "output": "Tell Priya the new intern is actually doing the migration faster than the contractor ever did.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so basically the noise from upstairs is actually the boiler and not the neighbours kid running around like we thought",
+    "output": "The noise from upstairs is actually the boiler, and not the neighbours' kid running around like we thought.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i went to the walk in clinic and the nurse said my blood pressure is actually normal now after the diet change",
+    "output": "I went to the walk-in clinic and the nurse said my blood pressure is actually normal now, after the diet change.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "we assumed the bug was in the frontend but it is actually in the caching layer that dario wrote last year",
+    "output": "We assumed the bug was in the frontend, but it's actually in the caching layer that Dario wrote last year.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "honestly the train to milan is actually cheaper than flying once you count the bags and the transfer to the airport",
+    "output": "Honestly, the train to Milan is actually cheaper than flying, once you count the bags and the transfer to the airport.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the landlord replied really quickly for once and he actually agreed to fix the boiler before the winter",
+    "output": "The landlord replied really quickly for once, and he actually agreed to fix the boiler before the winter.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "i i thought the presentation went badly but two people actually emailed me afterwards to say it was useful",
+    "output": "I thought the presentation went badly, but 2 people actually emailed me afterwards to say it was useful.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um ask tomas whether the sensor readings are actually wrong or the dashboard is just rounding them weirdly",
+    "output": "Ask Tomas whether the sensor readings are actually wrong, or the dashboard is just rounding them weirdly.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "the gym at the office is actually decent so cancel my other membership before it renews again in october",
+    "output": "The gym at the office is actually decent, so cancel my other membership before it renews again in October.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "she looked tired on the call but she told me she is actually sleeping better since the baby started nursery",
+    "output": "She looked tired on the call, but she told me she's actually sleeping better since the baby started nursery.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i was dreading the drive but the motorway was empty and we actually got to the coast before lunch time",
+    "output": "I was dreading the drive, but the motorway was empty and we actually got to the coast before lunch.",
+    "contrast": "actually_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye vale que al final quedamos el jueves eh no mejor el viernes que tengo bastante menos lío",
+    "output": "Quedamos el viernes, que tengo bastante menos lío.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye pues nada llámame luego a las seis eh no mejor a las siete que hasta entonces estoy en el médico",
+    "output": "Llámame a las 7, que hasta entonces estoy en el médico.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues nos vemos en el en el bar de siempre bueno mejor en la cafetería de la plaza que allí se oye menos",
+    "output": "Nos vemos en la cafetería de la plaza, que allí se oye menos.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a javier que le llevo el taladro el sábado bueno no mejor el domingo que estoy más libre",
+    "output": "Dile a Javier que le llevo el taladro el domingo, que estoy más libre.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "a ver que que yo reservo mesa para cuatro personas no mejor para seis que al final se apuntan los de valencia",
+    "output": "Reservo mesa para 6 personas, que al final se apuntan los de Valencia.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues mira yo le mando el presupuesto por correo o sea mejor por whatsapp que así lo ve enseguida y me contesta",
+    "output": "Le mando el presupuesto por WhatsApp, que así lo ve enseguida y me contesta.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye eh apunta ahí que compres doscientos folios para la impresora no mejor quinientos que se acaban enseguida",
+    "output": "Compra quinientos folios para la impresora, que se acaban enseguida.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es que el regalo de la jefa lo pagamos entre tres bueno mejor entre cinco que así sale mucho más barato",
+    "output": "El regalo de la jefa lo pagamos entre 5, que así sale mucho más barato.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "bueno pues me paso por tu casa después de comer eh no mejor antes de comer que luego voy a por los niños",
+    "output": "Me paso por tu casa antes de comer, que luego voy a por los niños.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye pregúntale a rocío si puede venir el martes eh no mejor el miércoles que me han cambiado el fisio",
+    "output": "Pregúntale a Rocío si puede venir el miércoles, que me han cambiado el fisio.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "yo creo que al final pintamos el salón de gris eh mejor de verde que da mucha más luz por la mañana",
+    "output": "Pintamos el salón de verde, que da mucha más luz por la mañana.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues yo te recojo en el coche bueno mejor vamos en metro que aparcar por allí es imposible a esa hora",
+    "output": "Vamos en metro, que aparcar por allí es imposible a esa hora.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye lo del cumpleaños al final lo hacemos en mi casa bueno mejor en casa de mis padres que tienen jardín",
+    "output": "El cumpleaños lo hacemos en casa de mis padres, que tienen jardín.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "apunta ahí que somos ocho para la cena del sábado no mejor nueve que al final viene también el novio de sara",
+    "output": "Apunta que para la cena del sábado somos 9, que al final viene también el novio de Sara.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues nada que al final salimos el veinte de agosto no mejor el veintidós que hay vuelos bastante más baratos",
+    "output": "Salimos el 22 de agosto, que hay vuelos bastante más baratos.",
+    "contrast": "mejor_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a ana que el informe está mucho mejor que la primera versión que se ha currado un montón el resumen",
+    "output": "Dile a Ana que el informe está mucho mejor que la primera versión, que se ha currado un montón el resumen.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye yo creo que es mejor que llames tú al del seguro que a mí no me hacen ni caso por teléfono",
+    "output": "Es mejor que llames tú al del seguro, que a mí no me hacen ni caso por teléfono.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues eso que me mandes las fotos del bautizo cuando puedas pero vamos que cuanto antes mejor que las quiero imprimir",
+    "output": "Mándame las fotos del bautizo cuando puedas, cuanto antes mejor, que las quiero imprimir.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "bueno pues ya está el niño este año tiene el el mejor profesor del colegio con diferencia y se le nota un montón",
+    "output": "El niño este año tiene el mejor profesor del colegio con diferencia y se le nota un montón.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a mi madre que ya me encuentro mejor que la fiebre me bajó anoche y que no se preocupe tanto",
+    "output": "Dile a mi madre que ya me encuentro mejor, que la fiebre me bajó anoche y que no se preocupe tanto.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el hotel ese de la playa tiene mejor calidad precio que el del centro según las opiniones de internet",
+    "output": "El hotel de la playa tiene mejor calidad precio que el del centro, según las opiniones de internet.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "yo creo que lo mejor sería que hablases tú directamente con el casero antes de firmar nada eh que tú tienes más mano",
+    "output": "Lo mejor sería que hablases tú directamente con el casero antes de firmar nada, que tú tienes más mano.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues mira de todos los sitios que probamos el arroz de ese bar es el mejor de todos sin ninguna duda",
+    "output": "De todos los sitios que probamos, el arroz de ese bar es el mejor de todos sin ninguna duda.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "eh comentale a pablo que el portátil nuevo va mucho mejor que el viejo aunque pesa un poquito más eh",
+    "output": "Coméntale a Pablo que el portátil nuevo va mucho mejor que el viejo, aunque pesa un poquito más.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye una cosa que el médico dice que estoy mucho mejor pero que siga con las pastillas otro mes más",
+    "output": "El médico dice que estoy mucho mejor, pero que siga con las pastillas otro mes más.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye pregúntale a diego que qué es mejor para el suelo de la cocina si el vinilo o la tarima que él entiende",
+    "output": "Pregúntale a Diego qué es mejor para el suelo de la cocina, si el vinilo o la tarima, que él entiende.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "bueno pues nada que la reunión de esta mañana ha ido mucho mejor de lo que esperaba y me han subido el presupuesto",
+    "output": "La reunión de esta mañana ha ido mucho mejor de lo que esperaba y me han subido el presupuesto.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es que cuanto mejor le explico las cosas al chaval menos caso me hace o sea que ya no sé qué hacer con él",
+    "output": "Cuanto mejor le explico las cosas al chaval, menos caso me hace. Ya no sé qué hacer con él.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues yo la verdad es que lo veo mejor así que como estaba antes o sea que no lo toques más",
+    "output": "La verdad es que lo veo mejor así que como estaba antes. No lo toques más.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "eh dile a tu hermano que su tarta de queso está mejor que la de la pastelería de abajo en serio que no exagero",
+    "output": "Dile a tu hermano que su tarta de queso está mejor que la de la pastelería de abajo, en serio, que no exagero.",
+    "contrast": "mejor_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que llego a las siete digo a las ocho que hoy salgo bastante tarde del curro vale",
+    "output": "Llego a las 8, que hoy salgo bastante tarde del curro.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que la cita del dentista al final es el martes digo el jueves que me lo apuntaron mal en la clínica",
+    "output": "La cita del dentista es el jueves, que me lo apuntaron mal en la clínica.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues cuando bajes compra tres barras de pan digo dos que ya tenemos una congelada en el congelador",
+    "output": "Cuando bajes compra 2 barras de pan, que ya tenemos una congelada en el congelador.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues te dejo las las llaves en el buzón digo debajo del felpudo que es mucho más fácil para ti",
+    "output": "Te dejo las llaves debajo del felpudo, que es mucho más fácil para ti.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el vuelo sale a las seis y media digo a las siete y media que lo acabo de mirar ahora",
+    "output": "El vuelo sale a las 7:30, que lo acabo de mirar ahora.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a carmen que la reunión es en la sala grande digo en la pequeña que la otra está ocupada",
+    "output": "Dile a Carmen que la reunión es en la sala pequeña, que la otra está ocupada.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues nada que necesitamos veinte sillas para el sábado digo treinta que se ha apuntado más gente de la que pensábamos",
+    "output": "Necesitamos 30 sillas para el sábado, que se ha apuntado más gente de la que pensábamos.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues quedamos en la puerta del cine digo en la cafetería de al lado que hace mucho frío fuera",
+    "output": "Quedamos en la cafetería de al lado, que hace mucho frío fuera.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el pedido de la lavadora llega el lunes digo el martes que me acaban de avisar por mensaje",
+    "output": "El pedido de la lavadora llega el martes, que me acaban de avisar por mensaje.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que la clase de natación de julia empieza a las cinco digo a las cuatro y media este trimestre",
+    "output": "La clase de natación de Julia empieza a las 4:30 este trimestre.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues mira al final le he dado el número de andrea digo el de patricia al chico del taller",
+    "output": "Le he dado el número de Patricia al chico del taller.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el cumple de mi sobrino es el sábado digo el domingo por la mañana en el parque de siempre",
+    "output": "El cumple de mi sobrino es el domingo por la mañana en el parque de siempre.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale apunta ahí que que al final somos cuatro para la comida del viernes digo cinco contando conmigo",
+    "output": "Apunta que para la comida del viernes somos 5 contando conmigo.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que ahora te transfiero cincuenta euros digo cien que también tengo que darte lo del regalo de marta",
+    "output": "Ahora te transfiero 100 euros, que también tengo que darte lo del regalo de Marta.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye pregúntale al fontanero si puede venir el miércoles digo el jueves por la tarde que yo estaré en casa",
+    "output": "Pregúntale al fontanero si puede venir el jueves por la tarde, que yo estaré en casa.",
+    "contrast": "digo_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es que yo siempre digo lo mismo en estas reuniones y nunca me hacen ni caso o sea que ya paso de hablar",
+    "output": "Siempre digo lo mismo en estas reuniones y nunca me hacen ni caso, así que ya paso de hablar.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que cuando digo mañana es mañana eh no el fin de semana que luego pasa lo que pasa contigo",
+    "output": "Cuando digo mañana es mañana, no el fin de semana, que luego pasa lo que pasa contigo.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye te lo digo en serio que como no te tomes las pastillas que te mandó el médico te va a dar algo",
+    "output": "Te lo digo en serio, que como no te tomes las pastillas que te mandó el médico te va a dar algo.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "a ver yo no digo que esté mal hecho digo que hay que repasarlo bien antes de mandárselo al cliente",
+    "output": "No digo que esté mal hecho, digo que hay que repasarlo bien antes de mandárselo al cliente.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "ya te digo yo que ese piso lo alquilan en dos días así que como no te des prisa lo vas a perder",
+    "output": "Ya te digo yo que ese piso lo alquilan en 2 días, que como no te des prisa lo vas a perder.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a tu padre que se lo digo yo que ese coche no lo arregla nadie y que lo venda cuanto antes",
+    "output": "Dile a tu padre que se lo digo yo, que ese coche no lo arregla nadie y que lo venda cuanto antes.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues eso es lo que digo siempre que hay que reservar con tiempo si queremos ir en agosto a la playa",
+    "output": "Es lo que digo siempre: hay que reservar con tiempo si queremos ir en agosto a la playa.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es que digo las cosas y se me olvidan al momento estoy fatal de la cabeza últimamente de verdad te lo juro",
+    "output": "Digo las cosas y se me olvidan al momento. Estoy fatal de la cabeza últimamente, de verdad.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que yo lo digo por tu bien no por fastidiar eh que ese jefe te está exprimiendo vivo",
+    "output": "Lo digo por tu bien, no por fastidiar, que ese jefe te está exprimiendo vivo.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye pregúntale a marcos que si le digo yo lo del cambio de turno o se lo dices tú directamente",
+    "output": "Pregúntale a Marcos si le digo yo lo del cambio de turno o se lo dices tú directamente.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es que cada vez que digo que voy a apuntarme al gimnasio se ríe de mí toda la familia pero esta vez voy en serio",
+    "output": "Cada vez que digo que voy a apuntarme al gimnasio se ríe de mí toda la familia, pero esta vez voy en serio.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues ya se lo digo yo a la profesora mañana cuando lleve a los niños al colegio y te cuento",
+    "output": "Ya se lo digo yo a la profesora mañana cuando lleve a los niños al colegio y te cuento.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "que yo no digo que no vengas eh digo que avises antes que la casa está siempre patas arriba",
+    "output": "No digo que no vengas, digo que avises antes, que la casa está siempre patas arriba.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye una cosa si te digo la verdad ese sitio no me gustó nada la comida estaba fría y el trato regular",
+    "output": "Si te digo la verdad, ese sitio no me gustó nada: la comida estaba fría y el trato regular.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye comentale a tu jefa lo que te digo del contrato que si no lo firmas ahora luego va a ser peor",
+    "output": "Coméntale a tu jefa lo que te digo del contrato, que si no lo firmas ahora luego va a ser peor.",
+    "contrast": "digo_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que necesito cinco cajas de guantes para la clínica no perdón ocho cajas que se gastan volando",
+    "output": "Necesito 8 cajas de guantes para la clínica, que se gastan volando.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que la reunión de mañana es en el segundo piso perdón en el tercero que han movido el despacho",
+    "output": "La reunión de mañana es en el tercero, que han movido el despacho.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues quedamos a las nueve perdona a las diez que el tren sale más tarde de lo que yo pensaba",
+    "output": "Quedamos a las 10, que el tren sale más tarde de lo que pensaba.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a raúl que le devuelvo el libro el lunes perdón el martes que el finde estaré fuera de madrid",
+    "output": "Dile a Raúl que le devuelvo el libro el martes, que el finde estaré fuera de Madrid.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues nada que he pedido dos pizzas para la cena no perdón tres que al final cena aquí mi hermano",
+    "output": "He pedido 3 pizzas para la cena, que al final cena aquí mi hermano.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el niño tiene la la revisión con la pediatra a las once perdón a las doce y media",
+    "output": "El niño tiene la revisión con la pediatra a las 12:30.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues te hago la transferencia a la cuenta del santander perdón a la de bbva que la otra la cerré",
+    "output": "Te hago la transferencia a la cuenta de BBVA, que la otra la cerré.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el cumpleaños de mi madre es el veinte perdón el veintiuno de mayo que siempre me lío",
+    "output": "El cumpleaños de mi madre es el 21 de mayo, que siempre me lío.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues mira lo he dejado encima de la mesa del salón perdón en la de la cocina que no cabía en ningún sitio",
+    "output": "Lo he dejado encima de la mesa de la cocina, que no cabía en ningún sitio.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye apúntame para el turno de tarde no perdón para el de mañana que luego tengo clase de inglés",
+    "output": "Apúntame para el turno de mañana, que luego tengo clase de inglés.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues el presupuesto sube a mil doscientos euros perdón mil quinientos con el iva ya incluido eh",
+    "output": "El presupuesto sube a 1500 euros con el IVA ya incluido.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que al final la boda es en granada perdón en málaga que me he liado con lo del hotel",
+    "output": "La boda es en Málaga, que me he liado con lo del hotel.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues cuando vengas coge la salida veintitrés no perdón la veinticuatro que si no te metes en la autopista",
+    "output": "Coge la salida veinticuatro, que si no te metes en la autopista.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a la profe que el trabajo se lo entrego el viernes perdón el jueves que ya lo tengo casi acabado",
+    "output": "Dile a la profe que el trabajo se lo entrego el jueves, que ya lo tengo casi acabado.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que al final somos seis para el bautizo no perdón siete que viene también mi cuñada con el bebé",
+    "output": "Somos 7 para el bautizo, que viene también mi cuñada con el bebé.",
+    "contrast": "perdon_cue",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a laura perdón por lo de ayer que se me fue la cabeza y no quería decir eso de verdad",
+    "output": "Dile a Laura perdón por lo de ayer, que se me fue la cabeza y no quería decir eso, de verdad.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "perdona que te escriba tan tarde pero es que acabo de llegar del hospital y no me daba la vida",
+    "output": "Perdona que te escriba tan tarde, pero acabo de llegar del hospital y no me daba la vida.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que al final le pedí perdón a mi hermana por lo del sábado y ya está todo bien entre nosotras",
+    "output": "Al final le pedí perdón a mi hermana por lo del sábado y ya está todo bien entre nosotras.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye diles a los del taller perdón por el retraso que se me ha complicado la mañana con los niños",
+    "output": "Diles a los del taller perdón por el retraso, que se me ha complicado la mañana con los niños.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye una cosa pide perdón a tu hermana que la has dejado llorando y eso no es plan la verdad",
+    "output": "Pide perdón a tu hermana, que la has dejado llorando y eso no es plan.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "perdóname pero es que al final no puedo ir a la cena del viernes que se me ha juntado todo esta semana",
+    "output": "Perdóname, pero al final no puedo ir a la cena del viernes, que se me ha juntado todo esta semana.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues perdón por el lío que te he montado con lo de las entradas del concierto ya lo arreglo yo",
+    "output": "Perdón por el lío que te he montado con lo de las entradas del concierto, ya lo arreglo yo.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "es que el del seguro ni pidió perdón ni nada se quedó tan ancho después de rayarme el coche entero",
+    "output": "El del seguro ni pidió perdón ni nada, se quedó tan ancho después de rayarme el coche entero.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "perdona el mensaje tan largo pero es que necesitaba contárselo a alguien y tú eres la única que me entiende",
+    "output": "Perdona el mensaje tan largo, pero necesitaba contárselo a alguien y tú eres la única que me entiende.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a jorge que perdón por no haber ido al entierro que estaba de viaje y me enteré muy tarde",
+    "output": "Dile a Jorge que perdón por no haber ido al entierro, que estaba de viaje y me enteré muy tarde.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "perdón perdón que se me ha olvidado por completo llamar al fontanero para lo de la caldera lo hago ahora mismo",
+    "output": "Perdón, se me ha olvidado por completo llamar al fontanero para lo de la caldera. Lo hago ahora mismo.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye perdona por lo de anoche que estaba de un humor de perros y al final lo pagué contigo sin motivo",
+    "output": "Perdona por lo de anoche, que estaba de un humor de perros y al final lo pagué contigo sin motivo.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que le digas a la vecina perdón por el ruido del domingo que estábamos montando los muebles del cuarto",
+    "output": "Dile a la vecina perdón por el ruido del domingo, que estábamos montando los muebles del cuarto.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "yo creo que ella se merece un perdón en condiciones no un mensaje de whatsapp de dos líneas y ya está",
+    "output": "Ella se merece un perdón en condiciones, no un mensaje de WhatsApp de 2 líneas.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye pídele perdón al profesor mañana en cuanto llegues al colegio que te has pasado tres pueblos con lo de hoy",
+    "output": "Pídele perdón al profesor mañana en cuanto llegues al colegio, que te has pasado tres pueblos con lo de hoy.",
+    "contrast": "perdon_word",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a carmen que la reunión de producto es el lunes no espera el martes a las diez en la sala b vale gracias",
+    "output": "Dile a Carmen que la reunión de producto es el martes a las 10 en la sala B.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues nada dile a nacho que el pedido son ocho cajas no perdón nueve cajas y que las deje en el almacén de abajo cuando llegue",
+    "output": "Dile a Nacho que el pedido son 9 cajas y que las deje en el almacén de abajo cuando llegue.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "eh pregúntale a lorena que si puede mover la reunión al jueves no mejor al viernes que por la tarde me viene bastante mejor",
+    "output": "Pregúntale a Lorena si puede mover la reunión al viernes por la tarde.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale dile a marta que el presupuesto sube a tres mil no espera a cuatro mil euros y que lo mande hoy si puede ser",
+    "output": "Dile a Marta que el presupuesto sube a 4.000 euros y que lo mande hoy si puede ser.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye avisa a borja que el vuelo sale a las seis y media no perdón a las siete y media y que salga de casa con tiempo",
+    "output": "Avisa a Borja que el vuelo sale a las 7:30 y que salga de casa con tiempo.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "bueno pues dile a raquel que la entrega es en la calle goya no espera en la calle serrano el número doce y que llame al llegar",
+    "output": "Dile a Raquel que la entrega es en la calle Serrano número 12 y que llame al llegar.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye coméntale a sergio que la reunión con el cliente la movemos al miércoles no perdón al jueves a las nueve y que prepare el informe",
+    "output": "Coméntale a Sergio que movemos la reunión con el cliente al jueves a las 9 y que prepare el informe.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "eh dile a inma que necesitamos veinte sillas para el evento no espera treinta sillas que al final viene bastante más gente de la prevista",
+    "output": "Dile a Inma que necesitamos 30 sillas para el evento, que al final viene más gente de la prevista.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pregúntale a curro que cuánto cuesta el cambio de aceite del coche el gris digo el blanco el que tiene aparcado en la puerta",
+    "output": "Pregúntale a Curro cuánto cuesta el cambio de aceite del coche blanco, el que tiene aparcado en la puerta.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye dile a yolanda que el taller de fotografía empieza el dos de marzo no perdón el nueve de marzo y que quedan cuatro plazas libres",
+    "output": "Dile a Yolanda que el taller de fotografía empieza el 9 de marzo y que quedan 4 plazas libres.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey um tell marcus that the standup is moving to nine thirty no wait ten fifteen starting monday and that he should update the invite",
+    "output": "Tell Marcus that standup moves to 10:15 starting Monday and that he should update the invite.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so uh ask priya to send the invoice to the finance inbox by thursday actually by wednesday because friday is a bank holiday over there",
+    "output": "Ask Priya to send the invoice to the finance inbox by Wednesday — Friday is a bank holiday over there.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey can you tell dana that the workshop is in room four no sorry room six and that it starts right after lunch",
+    "output": "Tell Dana that the workshop is in room 6 and that it starts right after lunch.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um let tobias know that we need the deck by tuesday scratch that by monday morning and that the client wants ten slides max",
+    "output": "Let Tobias know we need the deck by Monday morning and that the client wants 10 slides max.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so tell nadine that the delivery guy is coming between two and four no hang on between three and five and someone has to be home",
+    "output": "Tell Nadine the delivery guy is coming between 3 and 5 and someone has to be home.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey uh ask colin to book the meeting room for twelve people no make it fifteen and to order coffee for the afternoon session",
+    "output": "Ask Colin to book the meeting room for 15 people and to order coffee for the afternoon session.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so please tell rhea that the invoice number is four two nine no wait four nine two and that accounting needs it before friday",
+    "output": "Tell Rhea that the invoice number is 492 and that accounting needs it before Friday.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey tell owen that the gym class he asked about is on wednesday at seven no actually at eight and he needs to bring his own mat",
+    "output": "Tell Owen the gym class is on Wednesday at 8 and he needs to bring his own mat.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um ask beth to drop the keys to the flat on green street no hold on on grove street and to leave them with the neighbour",
+    "output": "Ask Beth to drop the keys to the flat on Grove Street and to leave them with the neighbour.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so tell kwame that the shipment left the warehouse on the sixth no sorry on the eighth and that tracking will update tomorrow",
+    "output": "Tell Kwame that the shipment left the warehouse on the 8th and that tracking will update tomorrow.",
+    "contrast": "embedded_relay",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale dos cosas dile a ana que llegamos a las ocho no a las nueve y otra cosa que traiga el proyector que el suyo va mejor",
+    "output": "Dos cosas: dile a Ana que llegamos a las 9 y que traiga el proyector, que el suyo va mejor.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye te pido dos favores el primero cancelar la mesa del sábado no perdón la del domingo y el segundo comprar pan para el desayuno",
+    "output": "Dos favores: cancela la mesa del domingo y compra pan para el desayuno.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues mira necesito que hagas tres cosas mandar el contrato firmado reservar el hotel para cinco noches no espera para seis noches y avisar a la agencia",
+    "output": "Tres cosas: manda el contrato firmado, reserva el hotel para 6 noches y avisa a la agencia.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye antes de que se me olvide dile a guille que el partido es a las cinco no mejor a las siete y aparte recuérdale que me debe las entradas",
+    "output": "Dile a Guille que el partido es a las 7 y recuérdale que me debe las entradas.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale dos temas el informe lo mando yo el lunes y el otro tema es que la factura son mil doscientos euros no perdón mil quinientos",
+    "output": "Dos temas: el informe lo mando yo el lunes y la factura son 1.500 euros.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "bueno son dos cosas rápidas pregúntale a pilar que si tiene el acta de la reunión y dile a chema que la visita es el martes no espera el jueves",
+    "output": "Dos cosas: pregúntale a Pilar si tiene el acta de la reunión y dile a Chema que la visita es el jueves.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye por un lado hay que pagar la matrícula antes del diez y por otro lado el examen es en el aula tres no perdón en el aula ocho",
+    "output": "Dos cosas: hay que pagar la matrícula antes del 10 y el examen es en el aula 8.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "a ver te cuento un par de cosas la primera que mañana no puedo ir a recogerte y la segunda que la cena es a las nueve no espera a las diez en casa de silvia",
+    "output": "Un par de cosas: mañana no puedo ir a recogerte y la cena es a las 10 en casa de Silvia.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale apunta dos cosas hay que renovar el seguro del coche este mes y llamar al fontanero el miércoles no mejor el viernes por la mañana",
+    "output": "Dos cosas: renovar el seguro del coche este mes y llamar al fontanero el viernes por la mañana.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye tres cositas confirma el taxi para las siete no perdón para las ocho imprime los billetes y no te olvides del cargador del móvil",
+    "output": "Tres cosas: confirma el taxi para las 8, imprime los billetes y no te olvides del cargador del móvil.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey two things can you order more printer paper and also tell devin that the design review is on the fourteenth no wait the sixteenth",
+    "output": "Two things: order more printer paper and tell Devin that the design review is on the 16th.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so um a couple of things the car is booked for saturday no actually for sunday and we still need to sort out who is picking up your mum",
+    "output": "A couple of things: the car is booked for Sunday, and we still need to sort out who's picking up your mum.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey uh three quick things the flight lands at six forty no sorry at seven forty i need a lift from the airport and can you feed the cat",
+    "output": "Three things: the flight lands at 7:40, I need a lift from the airport, and can you feed the cat?",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so two asks please forward me the lease pdf and tell hollis that the rent goes up by thirty euros no hang on by fifty from january",
+    "output": "Two asks: forward me the lease PDF and tell Hollis that the rent goes up by 50 euros from January.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey there are two bits the venue holds a hundred people no wait a hundred and twenty and the deposit is due at the end of the month",
+    "output": "Two bits: the venue holds 120 people and the deposit is due at the end of the month.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um can you do two things for me chase the plumber about tuesday and let naomi know the book club moved to the eleventh no make it the eighteenth",
+    "output": "Two things: chase the plumber about Tuesday and let Naomi know the book club moved to the 18th.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey a few things the hotel is confirmed for three nights no sorry four nights breakfast is included and we still need to book the train",
+    "output": "A few things: the hotel is confirmed for 4 nights, breakfast is included, and we still need to book the train.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so two updates i sent the deposit this morning and the electrician is coming on the twenty second at eleven no wait at twelve",
+    "output": "Two updates: I sent the deposit this morning, and the electrician is coming on the 22nd at 12.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey couple things ask grant to bring the projector cable and also the team lunch is at noon no actually at one so book the table for then",
+    "output": "A couple of things: ask Grant to bring the projector cable, and the team lunch is at 1, so book the table for then.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um two things for tomorrow bring the extension lead and remind camille that the shoot starts at nine no wait at ten at the studio",
+    "output": "Two things for tomorrow: bring the extension lead and remind Camille that the shoot starts at 10 at the studio.",
+    "contrast": "embedded_multi",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "he estado mirando lo del catering y los precios y tal y bueno el caso es que necesito confirmar veinte menús no perdón veinticinco antes del viernes",
+    "output": "Confirma 25 menús del catering antes del viernes.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "o sea llevo toda la mañana con el tema del alquiler y el casero no contesta y tal así que necesito que me pases el contrato antes del martes no espera del lunes",
+    "output": "Pásame el contrato del alquiler antes del lunes.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues nada que he estado hablando con el del gimnasio y me ha contado un montón de cosas pero lo importante es que apuntes a los niños al turno de las cinco no mejor al de las seis",
+    "output": "Apunta a los niños al turno de las 6 del gimnasio.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale te cuento he mirado tres pisos esta semana y bueno el que más me gusta es el de arriba total que necesito que me prestes ochocientos euros no perdón novecientos para la fianza",
+    "output": "¿Me prestas 900 euros para la fianza del piso?",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que estuve ayer en la ferretería y no tenían el modelo ese que buscábamos y bueno al final el tema es que hay que pedir cuatro botes de pintura no espera seis para el sábado",
+    "output": "Hay que pedir 6 botes de pintura para el sábado.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "a ver que llevo desde el lunes intentando cuadrar la agenda con todo el mundo y es imposible pero vamos que lo que te quería pedir es que reserves la sala grande para el jueves no perdón para el viernes",
+    "output": "Reserva la sala grande para el viernes.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "bueno pues resulta que el chico de la mudanza me ha llamado esta mañana y me ha liado un poco pero en resumen hay que estar en el piso a las ocho no mejor a las nueve del sábado",
+    "output": "Hay que estar en el piso el sábado a las 9.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "te comento que he estado repasando las cuentas del viaje y hay bastante lío con los tickets pero lo que necesito de ti es que me devuelvas los cuarenta euros no perdón los cincuenta de la gasolina",
+    "output": "Devuélveme los 50 euros de la gasolina.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i've been going back and forth with the landlord about the boiler all week and honestly it's a mess but what i need from you is to be home for the engineer on tuesday no wait on thursday",
+    "output": "Be home for the boiler engineer on Thursday.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um so i was looking at the flights and the prices keep jumping around and it's driving me mad anyway the point is i need your passport number by the twelfth no sorry by the tenth",
+    "output": "I need your passport number for the flights by the 10th.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "okay so i talked to the venue people and they were a bit vague about the whole thing but bottom line we need to pay the deposit of two hundred quid no actually three hundred before the end of the month",
+    "output": "We need to pay the 300 quid venue deposit before the end of the month.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey so uh the thing with the school trip is they sent about five emails with different details and i got confused but basically you need to sign the form and send twenty pounds no wait twenty five by friday",
+    "output": "Sign the school trip form and send 25 pounds by Friday.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i've been on hold with the bank for about forty minutes and they transferred me twice and it was a nightmare but anyway can you move three hundred no make it four hundred into the joint account today",
+    "output": "Move 400 into the joint account today.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "right so the design agency sent over the mockups and there are like four versions and they all look the same to me honestly but what i actually need is your feedback on version two no sorry version three by monday",
+    "output": "I need your feedback on version 3 of the agency mockups by Monday.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so um the whole wedding gift thing got complicated because everyone wants to chip in different amounts and it took ages but the ask is simple can you put in fifteen no actually twenty and i'll sort the rest",
+    "output": "Can you put in 20 for the wedding gift? I'll sort the rest.",
+    "contrast": "embedded_buried",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye la cita del dentista es el martes no espera el miércoles y es con el doctor garcía no perdón con la doctora ruiz la de siempre",
+    "output": "La cita del dentista es el miércoles con la doctora Ruiz, la de siempre.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale entonces quedamos en la plaza mayor no mejor en la plaza del sol a las seis no perdón a las siete que salgo tarde del curro",
+    "output": "Quedamos en la plaza del Sol a las 7, que salgo tarde del curro.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "dile a fernando que el paquete llega el jueves no espera el viernes y que son tres cajas no perdón cuatro cajas para el almacén",
+    "output": "Dile a Fernando que el paquete llega el viernes y que son 4 cajas para el almacén.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "pues la reunión la hacemos en la sala dos no mejor en la sala cuatro y que venga marisa no espera que venga óscar que él lleva el tema",
+    "output": "La reunión la hacemos en la sala 4 y que venga Óscar, que él lleva el tema.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "oye que el pago lo hacemos por transferencia no perdón por bizum y son ciento veinte euros no espera ciento cincuenta que faltaba la propina",
+    "output": "El pago lo hacemos por Bizum y son 150 euros, que faltaba la propina.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "apunta que el cumple de lidia es el día once no espera el doce y que hemos quedado en el italiano ese no mejor en el japonés del centro",
+    "output": "El cumple de Lidia es el día 12 y hemos quedado en el japonés del centro.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "vale pues el vuelo lo cojo desde barajas no perdón desde el prat y aterrizo a las diez y media no espera a las once y media de la noche",
+    "output": "Cojo el vuelo desde El Prat y aterrizo a las 11:30 de la noche.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "eh pregúntale a noelia que si puede venir el sábado no mejor el domingo y que traiga a su hermana no perdón a su prima que es la que canta",
+    "output": "Pregúntale a Noelia si puede venir el domingo y que traiga a su prima, la que canta.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey so the appointment is on tuesday no wait on wednesday with doctor patel no sorry with doctor lin at the clinic on high street",
+    "output": "The appointment is on Wednesday with Doctor Lin at the clinic on High Street.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um so the order is for six boxes no wait eight boxes and send it to the warehouse actually send it to the shop instead",
+    "output": "The order is for 8 boxes — send it to the shop.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey the training session moved to friday no hang on to thursday and it's in room twelve no sorry room nine on the second floor",
+    "output": "The training session moved to Thursday, room 9 on the second floor.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so i booked the table for four people no actually for six and for eight o'clock no wait for nine at the italian place",
+    "output": "I booked the table at the Italian place for 6 people at 9.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "hey tell lena that the deadline is friday no sorry monday and that she should send the draft to me no wait to jonas he's reviewing it",
+    "output": "Tell Lena that the deadline is Monday and that she should send the draft to Jonas, he's reviewing it.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "so the plan is we leave at seven no make it eight and we take the motorway no actually the coast road because the views are better",
+    "output": "We leave at 8 and we take the coast road, the views are better.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  },
+  {
+    "input": "um the invoice goes to accounts payable no sorry to procurement and it's for two thousand no wait three thousand pounds",
+    "output": "The invoice goes to procurement and it's for 3,000 pounds.",
+    "contrast": "embedded_double",
+    "category": "ramble_with_correction",
+    "source": "handwritten"
+  }
+]

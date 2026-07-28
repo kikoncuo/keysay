@@ -88,7 +88,10 @@ def main():
         pred, dt = run(r["system"], r["raw"])
         if "</think>" in pred:
             pred = pred.split("</think>")[-1].strip()
-        v = check(r["raw"], pred)
+        # Pass the reference: raw ASR is often all-lowercase, and proper nouns
+        # are detected by capitalisation, so a dropped name is invisible from
+        # the input alone. The reference supplies the ground-truth entity set.
+        v = check(r["raw"], pred, reference=r["ref"])
         out.append({
             **r, "pred": pred, "latency": dt,
             "hallucinated": v["invented_names"],

@@ -56,8 +56,14 @@ _SENTENCE_STARTERS = {
 
 
 def _fold(word: str) -> str:
-    """Case- and accent-insensitive key for comparison."""
-    w = unicodedata.normalize("NFD", word.lower())
+    """Case-, accent- and apostrophe-insensitive key for comparison.
+
+    Apostrophes are dropped because ASR writes contractions without them while a
+    rewrite restores them: raw "im running late" becomes "I'm running late".
+    Without folding them away, the capitalised "I'm" reads as a proper noun the
+    speaker never said, and every contraction gets reported as a hallucination.
+    """
+    w = unicodedata.normalize("NFD", word.lower()).replace("'", "").replace("’", "")
     return "".join(c for c in w if unicodedata.category(c) != "Mn")
 
 
@@ -102,7 +108,7 @@ def entities(text: str) -> set[str]:
     return found
 
 
-def check(raw: str, concise: str) -> dict:
+def check(raw: str, concise: str, reference: str | None = None) -> dict:
     """Compare entities between a rambling input and its concise rewrite.
 
     `invented` is the important one — entities appearing in the output that the
@@ -117,6 +123,17 @@ def check(raw: str, concise: str) -> dict:
     src, out = entities(raw), entities(concise)
     raw_words = {_fold(_strip_possessive(w)) for w in re.findall(r"[\w'’]+", raw, re.UNICODE)}
     out_words = {_fold(_strip_possessive(w)) for w in re.findall(r"[\w'’]+", concise, re.UNICODE)}
+
+    # Proper nouns are found by capitalisation, which raw ASR often does not
+    # supply — an all-lowercase input yields no entities at all, so a dropped
+    # name cannot be detected from `raw` alone. When a reference rewrite is
+    # available (evaluation, not generation) its entities name the facts that
+    # were really in the utterance, so use those as the ground truth.
+    if reference is not None:
+        for e in entities(reference):
+            if e in raw_words:
+                src.add(e)
+
     new = {e for e in out - src if e not in raw_words}
 
     # Severity is not uniform. Inventing a name or company sends a message

@@ -27,6 +27,7 @@ import sys
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
+from audit_corrections import kept_retraction  # noqa: E402
 from concise_invariants import check, compression, relay_preserved  # noqa: E402
 from generate_concise_data import (  # noqa: E402
     CATEGORIES, RULES, STYLE, TOPICS, fewshot_block,
@@ -131,6 +132,10 @@ def main():
     ap.add_argument("--output", default="twostage.json")
     ap.add_argument("--language", default="mixed", choices=["mixed", "es", "en"])
     ap.add_argument("--rounds", type=int, default=1)
+    ap.add_argument("--only", default=None,
+                    help="Generate one category only, e.g. ramble_with_correction. "
+                         "Lets a thin category be topped up without regenerating the "
+                         "whole corpus.")
     ap.add_argument("--max-ratio", type=float, default=0.95)
     ap.add_argument("--api-key", default=os.environ.get("OPENROUTER_KEY"))
     args = ap.parse_args()
@@ -139,13 +144,16 @@ def main():
             if line.startswith("OPENROUTER_KEY"):
                 args.api_key = line.split("=", 1)[1].strip().strip('"').strip("'")
 
-    total_w = sum(w for _, w, _ in CATEGORIES)
+    total_w = (next(w for n, w, _ in CATEGORIES if n == args.only)
+               if args.only else sum(w for _, w, _ in CATEGORIES))
     unit = max(1, args.count // (total_w * args.rounds))
     kept, rej = [], {"invented": 0, "dropped_name": 0, "readdressed": 0,
-                     "contract": 0, "unrewritten": 0}
+                     "kept_retraction": 0, "contract": 0, "unrewritten": 0}
 
     for rnd in range(args.rounds):
         for name, weight, desc in CATEGORIES:
+            if args.only and name != args.only:
+                continue
             n = unit * weight
             if name == "already_tight":
                 # No rewriting involved: the message is already the message.
@@ -176,6 +184,11 @@ def main():
                     continue
                 if v["dropped_names"]:
                     rej["dropped_name"] += 1
+                    continue
+                if kept_retraction(raw, out):
+                    # Carried the value the speaker retracted. Both values appear
+                    # in the input, so the entity check passes it.
+                    rej["kept_retraction"] = rej.get("kept_retraction", 0) + 1
                     continue
                 if not relay_preserved(raw, out):
                     rej["readdressed"] += 1
