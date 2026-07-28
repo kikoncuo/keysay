@@ -41,10 +41,14 @@ DAYS = {
 }
 
 # A retraction cue sits between the wrong value and the right one.
+# Only unambiguous retraction markers. A bare "no " matches ordinary negation
+# ("la factura no incluye el IVA") and a bare "digo"/"espera" matches the verb,
+# both of which produced phantom retractions and flagged correct pairs.
 CUE = re.compile(
-    r"\b(no\s+perd[óo]n|no\s+espera|no\s+mejor|perd[óo]n|mejor\s+dicho|"
-    r"no\s+wait|wait\s+no|no\s+sorry|sorry\s+no|actually|"
-    r"no,?\s|wait,?\s|espera,?\s|mejor,?\s)", re.IGNORECASE)
+    r"\b(no\s+perd[óo]n|no\s+espera|espera\s+no|no\s+mejor|mejor\s+dicho|"
+    r"o\s+sea\s+no|no\s+wait|wait\s+no|no\s+sorry|sorry\s+i\s+mean|"
+    r"scratch\s+that|or\s+rather|make\s+it|perd[óo]n\s+|actually\s+make)",
+    re.IGNORECASE)
 
 
 def _tokens(text):
@@ -72,34 +76,54 @@ def find_correction(raw):
     if not m:
         return None
     before, after = _tokens(raw[:m.start()]), _tokens(raw[m.end():])
-    pre = [_value(t) for t in before]
-    pre = [v for v in pre if v]
-    post = [_value(t) for t in after]
-    post = [v for v in post if v]
+    pre = [(i, _value(t)) for i, t in enumerate(before) if _value(t)]
+    post = [(i, _value(t)) for i, t in enumerate(after) if _value(t)]
     if not pre or not post:
         return None
-    retracted, corrected = pre[-1], post[0]
+    (bi, retracted), (ai, corrected) = pre[-1], post[0]
     if retracted[0] != corrected[0] or retracted[1] == corrected[1]:
+        return None
+    # Compound numerals ("six forty" -> "seven forty") parse token-by-token as
+    # 40 -> 7, which is not the correction the speaker made. Check the token
+    # ADJACENT TO THE VALUE, not the end of the segment. Rather than guess at
+    # multi-token numbers, decline to judge — a missed check beats a wrong one.
+    if retracted[0] == "num" and bi > 0 and _value(before[bi - 1]):
+        return None
+    if corrected[0] == "num" and ai + 1 < len(after) and _value(after[ai + 1]):
         return None
     return retracted, corrected
 
 
 def kept_retraction(raw, out):
-    """True if the output carries the retracted value instead of the corrected one."""
+    """True if the output still carries the value the speaker retracted.
+
+    Presence of the retracted value is the failure, regardless of whether the
+    corrected one also appears. An earlier version required the corrected value
+    to be absent, which let the real-world case through:
+
+        "sale a las seis y cuarto no espera a las siete y cuarto"
+        -> "El vuelo sale a las 6:15, así que no esperamos a las 7:15."
+
+    Both times are in the output, so the old check passed it — while the message
+    states the wrong departure time. A retracted value has no business appearing
+    at all.
+    """
     found = find_correction(raw)
     if not found:
         return False
     (kind, bad), (_, good) = found
-    toks = _tokens(out)
-    vals = [v for v in (_value(t) for t in toks) if v]
+    # Mask clock times before extracting values: "7:40" tokenises to 7 and 40,
+    # so the minutes would register as a surviving retracted "forty".
+    # Keep the hour, drop the minutes: "7:40" must not register a surviving
+    # "forty", but "6:15" must still expose a retracted 6.
+    masked = re.sub(r"\b(\d{1,2})[:.]\d{2}\b", r"\1", out)
+    vals = [v for v in (_value(t) for t in _tokens(masked)) if v]
     has_bad = any(k == kind and v == bad for k, v in vals)
-    has_good = any(k == kind and v == good for k, v in vals)
-    # Digits normalise number words, so also look for the bare numeral.
-    if kind == "num" and not has_good:
-        has_good = str(good) in out
+    # Number words normalise to digits, so also look for the bare numeral —
+    # including as the hour of a time ("6:15" carries the retracted 6).
     if kind == "num" and not has_bad:
-        has_bad = bool(re.search(rf"\b{bad}\b", out))
-    return has_bad and not has_good
+        has_bad = bool(re.search(rf"(?<![:\d]){bad}\b(?!\s*[:.]\d)", masked))
+    return has_bad
 
 
 def load(path):

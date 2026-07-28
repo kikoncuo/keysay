@@ -186,7 +186,8 @@ _COMPOSE_RE = re.compile(
 # to the wrong person.
 _RELAY_RE = re.compile(
     r"\b(d[íi]le a|d[íi]les a|preg[úu]ntale a|com[ée]ntale a|av[íi]sa a|"
-    r"please tell|tell|ask|let)\s+(\w+)\s+(que|that|to|know)\b",
+    r"please tell|tell|ask|let)\s+(\w+)\s+(que|that|to|know|the|his|her|their|"
+    r"about|if|whether|i|we|it|there|el|la|los|las|si|lo)\b",
     re.IGNORECASE)
 
 

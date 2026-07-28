@@ -94,9 +94,12 @@ CORRECTION = [
     ("necesito cinco cajas no perdón ocho cajas de guantes de nitrilo "
      "para el almacén de Toledo",
      "Necesito 8 cajas de guantes de nitrilo para el almacén de Toledo.", "es"),
+    # "tell Ana" is a relay — the message belongs to the reader, not Ana.
+    # The earlier reference re-addressed it, which the relay detector missed
+    # because it only matched "tell X that/to" and not "tell X <noun phrase>".
     ("tell Ana the budget is forty thousand no sorry fifty thousand "
      "for the pilot phase",
-     "Ana, the budget for the pilot phase is 50,000.", "en"),
+     "Tell Ana the budget for the pilot phase is 50,000.", "en"),
     ("el vuelo sale a las seis y cuarto no espera a las siete y cuarto "
      "así que salimos de casa a las cinco",
      "El vuelo sale a las 7:15, salimos de casa a las 5.", "es"),
