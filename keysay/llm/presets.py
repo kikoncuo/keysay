@@ -30,6 +30,10 @@ CORRECTION_PRESETS: dict[str, dict] = {
     "concise_message": {
         "label": "Concise message",
         "description": "Turns rambling dictation into a short, direct message",
+        # Its own fine-tune. The deletion-only corrector cannot rewrite, and
+        # this model does not respect the deletion-only contract, so the two
+        # presets cannot share weights.
+        "model": "Enriqueag26/keysay-concise-0.8B",
         # NOT deletion_only: this preset rewrites, reorders and adds function
         # words, so the disfluency gate must never skip it and the deletion-only
         # invariant does not apply. Safety here comes from entity preservation
@@ -98,3 +102,15 @@ CORRECTION_PRESETS: dict[str, dict] = {
 PRESET_CHOICES: list[tuple[str, str]] = [
     ("none", "None (passthrough)"),
 ] + [(key, preset["label"]) for key, preset in CORRECTION_PRESETS.items()]
+
+
+def preset_model(preset_key: str, default: str) -> str:
+    """Which fine-tune a preset needs.
+
+    Most presets are prompt variations on the deletion-only corrector and use
+    the configured default. `concise_message` rewrites rather than deletes, so
+    it has its own model; returning the wrong one here produces plausible but
+    badly-shaped output rather than an error.
+    """
+    preset = CORRECTION_PRESETS.get(preset_key) or {}
+    return preset.get("model") or default

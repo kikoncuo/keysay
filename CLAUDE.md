@@ -75,8 +75,11 @@ cp -R dist/keysay.app /Applications/
 
 - **ASR:** Qwen3-ASR via `mlx-qwen3-asr` (MLX)
 - **VLM:** Qwen3.5 via `mlx-vlm` (MLX). Uses base models, not instruct. 0.8B loops in thinking, 2B without thinking works best.
-- **Correction:** Fine-tuned Qwen3.5-0.8B via `mlx_lm` (`Enriqueag26/keysay-transcription-cleaner-0.8B-v2`). Deletion-only; see
-  `docs/corrector-report.md` for eval sets and results.
+- **Correction:** two fine-tunes, selected per preset by `presets.preset_model()`
+  - `Enriqueag26/keysay-transcription-cleaner-0.8B-v2` — deletion-only, default
+  - `Enriqueag26/keysay-concise-0.8B` — rewrites rambling into a short message
+  They cannot share weights: the corrector cannot rewrite, and the concise model
+  does not honour the deletion-only contract. See `docs/corrector-report.md`.
 
 ## Training
 

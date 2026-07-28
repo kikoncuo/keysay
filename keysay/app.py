@@ -279,7 +279,9 @@ class KeysayApp(QObject):
                         self._sig_download_started.emit(self._config.correction_model)
                     if self._loading_cancelled:
                         return
-                    self._corrector.load_model(self._config.correction_model)
+                    from keysay.llm.presets import preset_model
+                    self._corrector.load_model(preset_model(
+                        self._config.correction_preset, self._config.correction_model))
                     if not self._loading_cancelled:
                         self._sig_corrector_loaded.emit()
                 except Exception as exc:
@@ -322,7 +324,9 @@ class KeysayApp(QObject):
 
     def _load_corrector_async(self):
         self._corrector_ready = False
-        correction_model = self._config.correction_model
+        from keysay.llm.presets import preset_model
+        correction_model = preset_model(self._config.correction_preset,
+                                        self._config.correction_model)
 
         def _load():
             try:
@@ -534,6 +538,16 @@ class KeysayApp(QObject):
                                 correction_preset, preset["system"]
                             )
                             logger.info("Correcting with preset: %s", correction_preset)
+                            # Presets are not all prompt variations on one model:
+                            # concise_message has its own fine-tune. Load the
+                            # right weights before generating.
+                            from keysay.llm.presets import preset_model
+                            want = preset_model(correction_preset,
+                                                self._config.correction_model)
+                            if self._corrector._model_id != want:
+                                logger.info("Switching correction model to %s", want)
+                                with self._gpu_lock:
+                                    self._corrector.load_model(want)
                             deletion_only = preset.get("deletion_only", False)
                             before = text
                             # The regex gate skips the model when no filler or
