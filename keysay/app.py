@@ -27,6 +27,10 @@ class KeysayApp(QObject):
     _sig_corrector_error = pyqtSignal(str)
     _sig_download_started = pyqtSignal(str)
     _sig_history_updated = pyqtSignal()
+    # Emitted from the auto-learn watcher THREAD. Its only job is to get the
+    # derived rules onto the main thread — the watcher must never touch a
+    # widget itself (that segfaulted the app during development).
+    _sig_autolearn_rules = pyqtSignal(list, str)
 
     def __init__(self):
         super().__init__()
@@ -88,6 +92,9 @@ class KeysayApp(QObject):
         # GPU lock — prevent concurrent MLX operations (Metal crashes)
         self._gpu_lock = threading.Lock()
 
+        # Auto-learn: at most one watcher alive at a time (see _cancel_autolearn)
+        self._autolearn_watcher = None
+
         # What startup is doing, surfaced in the pill tooltip. A first run
         # downloads several GB and then loads it; without this the pill said
         # "loading" for minutes and said the same thing after a hard failure.
@@ -122,6 +129,7 @@ class KeysayApp(QObject):
         self._sig_corrector_loaded.connect(self._on_corrector_loaded)
         self._sig_corrector_error.connect(self._on_corrector_error)
         self._sig_download_started.connect(self._on_download_started)
+        self._sig_autolearn_rules.connect(self._on_autolearn_rules)
 
         # UI signals
         self._tray.open_settings.connect(self._show_settings)
@@ -455,6 +463,10 @@ class KeysayApp(QObject):
         if self._recording:
             return
 
+        # A new dictation ends the previous one's learning window: whatever the
+        # user is about to do belongs to the new paste, not the old one.
+        self._cancel_autolearn()
+
         # Capture the frontmost app BEFORE we do anything — this is where
         # the transcribed text will be pasted after recording.
         try:
@@ -721,6 +733,8 @@ class KeysayApp(QObject):
             else:
                 logger.info("Pasted.")
                 self._pill.set_state("idle")
+
+            self._start_autolearn_watcher()
         else:
             logger.info("No speech detected.")
             self._pill.set_state("idle")
@@ -736,6 +750,77 @@ class KeysayApp(QObject):
 
         if self._config.dynamic_loading:
             self._unload_all_models()
+
+    # ------------------------------------------------------------------
+    # Auto-learn (dark launch: rules are journalled, never applied yet)
+    # ------------------------------------------------------------------
+
+    def _start_autolearn_watcher(self):
+        """Watch the text we just pasted for a correction, if we may.
+
+        There is nothing to watch unless the paste landed somewhere readable —
+        paster only records a capture for a real text field that is not a
+        password field or the Google Docs canvas.
+        """
+        if not getattr(self._config, "autolearn_enabled", True):
+            return
+        try:
+            from keysay.paste.paster import get_last_capture
+
+            capture = get_last_capture()
+            if capture is None:
+                return
+
+            from keysay.autolearn.ax import make_reader
+            from keysay.autolearn.watcher import EditWatcher
+
+            self._cancel_autolearn()
+            app_name = capture.app_name
+
+            def _on_rules(rules):
+                # Runs on the watcher thread. Emitting a signal is the only Qt
+                # call that is legal here; everything else waits for the slot.
+                self._sig_autolearn_rules.emit(
+                    [[find, replace] for find, replace in rules], app_name
+                )
+
+            watcher = EditWatcher(
+                pasted_text=capture.pasted_text,
+                reader=make_reader(capture),
+                on_rules=_on_rules,
+            )
+            self._autolearn_watcher = watcher
+            watcher.start()
+            self._dbg(f"autolearn: watching {app_name}")
+        except Exception as exc:
+            logger.debug("Auto-learn watcher not started: %s", exc)
+
+    def _cancel_autolearn(self):
+        """Drop the current learning window. Safe to call when there is none."""
+        watcher = self._autolearn_watcher
+        self._autolearn_watcher = None
+        if watcher is not None:
+            watcher.cancel()
+
+    @pyqtSlot(list, str)
+    def _on_autolearn_rules(self, rules: list, app_name: str):
+        """Main thread. Dark launch: record the rule, change nothing.
+
+        Only the first rule is kept — a single edit is allowed to teach one
+        thing, which is also all the pill will be able to show in the next
+        phase.
+        """
+        self._autolearn_watcher = None
+        if not rules:
+            return
+        first = rules[0]
+        logger.info("Auto-learn detected rule in %s: %r", app_name, first)
+        try:
+            from keysay.autolearn.journal import append_decision
+
+            append_decision(app=app_name, rules=[first], decision="detected")
+        except Exception as exc:
+            logger.debug("Auto-learn journal failed: %s", exc)
 
     # ------------------------------------------------------------------
     # Model unloading
@@ -849,6 +934,7 @@ class KeysayApp(QObject):
                     self._load_vlm_and_corrector_async()
         else:
             self._loading_cancelled = True  # Stop any in-flight model loads
+            self._cancel_autolearn()
             self._config.pill_x, self._config.pill_y = self._pill.save_position()
             self._config.save()
             self._poll_timer.stop()
@@ -862,6 +948,7 @@ class KeysayApp(QObject):
 
     def _quit(self):
         self._poll_timer.stop()
+        self._cancel_autolearn()
         if self._pill.isVisible():
             self._config.pill_x, self._config.pill_y = self._pill.save_position()
             self._config.save()

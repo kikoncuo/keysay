@@ -373,6 +373,42 @@ def _simulate_cmd_v():
     CGEventPost(kCGHIDEventTap, up)
 
 
+# Where the last successful paste landed, for auto-learning. Module state
+# rather than a return value on purpose: paste_text's three-way status string is
+# consumed in several places, and widening it to a tuple would touch all of
+# them for something only one caller cares about.
+_last_capture = None
+
+
+def get_last_capture():
+    """The AXCapture for the most recent successful paste, or None.
+
+    None means "do not watch this one": the paste failed, the target was a
+    password field, the Google Docs canvas, or an Electron app whose AX tree
+    did not exist yet. Cleared at the start of every paste, so it can never
+    describe an older dictation than the one that just happened.
+    """
+    return _last_capture
+
+
+def _record_capture(text: str, target_app) -> None:
+    """Note where `text` landed so the auto-learn watcher can re-read it.
+
+    Best-effort by construction: a capture that fails costs one dictation's
+    worth of learning and must never cost the paste itself.
+    """
+    global _last_capture
+    try:
+        from keysay.autolearn.ax import capture
+
+        _last_capture = capture(target_app, text)
+        if _last_capture is not None:
+            _dbg(f"autolearn: capture at caret {_last_capture.caret_range[0]}")
+    except Exception as exc:
+        _last_capture = None
+        logger.debug("autolearn capture failed: %s", exc)
+
+
 def _restore_clipboard_later(saved: str | None, delay: float = 1.5) -> None:
     """Put the previous clipboard back once the paste has landed.
 
@@ -416,6 +452,9 @@ def paste_text(
         "clipboard" — text copied to clipboard only (preserve mode)
         "failed"    — nothing worked
     """
+    global _last_capture
+    _last_capture = None
+
     if not text:
         return "failed"
 
@@ -428,6 +467,7 @@ def paste_text(
         _dbg("preserve_clipboard: trying AX insertion")
         if _insert_via_accessibility(text, target_app):
             _dbg("AX insertion succeeded")
+            _record_capture(text, target_app)
             return "pasted"
 
         # AX fails wherever there is no real text field to target: Google Docs
@@ -443,6 +483,10 @@ def paste_text(
             time.sleep(0.05)
             _simulate_cmd_v()
             _restore_clipboard_later(saved)
+            # The caret read here can still be the pre-paste one in a Chromium
+            # app, which the capture's read window is sized to tolerate. Waiting
+            # for it to settle would block the main thread for no benefit.
+            _record_capture(text, target_app)
             return "pasted"
 
         _dbg("AX failed and no clipboard fallback — text stored for Fn+V")
@@ -456,6 +500,7 @@ def paste_text(
         time.sleep(0.05)
         _simulate_cmd_v()
         _dbg("Cmd+V sent")
+        _record_capture(text, target_app)
         return "pasted"
 
     return "clipboard"

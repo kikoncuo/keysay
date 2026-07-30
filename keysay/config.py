@@ -110,6 +110,13 @@ class Config:
     preserve_clipboard: bool = True  # Save and restore clipboard around paste
     dynamic_loading: bool = False  # Load models on demand, unload after each transcription
     developer_mode: bool = False  # Show live system logs in settings
+    # Watch the pasted text for ~20 s and learn a substitution rule from any
+    # correction the user makes to it. On by default: the whole value is that
+    # the user never has to think about teaching it a name, and the rule
+    # derivation refuses to learn anything it cannot fully explain (see
+    # autolearn/learner.py). What it reads is bounded to the pasted region and
+    # never persisted.
+    autolearn_enabled: bool = True
 
     def save(self):
         os.makedirs(CONFIG_DIR, exist_ok=True)
