@@ -56,6 +56,46 @@ _BAR_SMOOTHING = 0.35
 _BAR_DECAY = 0.85
 
 
+
+def _overlay_collection_behavior() -> int:
+    """Collection behaviour for a floating overlay visible on every Space.
+
+    Built from named AppKit constants rather than hand-written bit shifts. The
+    previous code used `1 << 9` with the comment "fullScreenAuxiliary", but
+    1 << 9 is FullScreenNone (512) — FullScreenAuxiliary is 1 << 8 (256). The
+    pill was therefore flagged as ineligible for full-screen Spaces, which is
+    exactly why it never came back after a swipe into a full-screen app while
+    ordinary Space switching worked.
+
+    Note that setCollectionBehavior_ ASSIGNS rather than ORs, and Qt already
+    sets FullScreenAuxiliary by default (258) — so the old call actively
+    removed correct behaviour rather than merely failing to add it.
+
+    The three full-screen bits are mutually exclusive; Spaces, Exposé and
+    full-screen bits belong to independent groups, so this combination is legal.
+    """
+    from AppKit import (
+        NSWindowCollectionBehaviorCanJoinAllSpaces,
+        NSWindowCollectionBehaviorFullScreenAuxiliary,
+        NSWindowCollectionBehaviorStationary,
+    )
+
+    behavior = (
+        NSWindowCollectionBehaviorCanJoinAllSpaces      # every ordinary Space
+        | NSWindowCollectionBehaviorStationary          # do not shift in Exposé
+        | NSWindowCollectionBehaviorFullScreenAuxiliary  # allowed over full-screen apps
+    )
+
+    # Deliberately NOT set: NSWindowCollectionBehaviorCanJoinAllApplications.
+    # Apple's header recommends it for "floating windows and system overlays",
+    # but on macOS 26.5 it was MEASURED to disqualify a Regular-policy app's
+    # window from other apps' full-screen Spaces: an otherwise-passing
+    # configuration (level 1000, CanJoinAllSpaces|Transient|FullScreenAuxiliary,
+    # non-activating panel — visible over full-screen at every sample) failed
+    # at every sample the moment this bit was added. The documentation and the
+    # window server disagree; the window server wins.
+    return behavior
+
 class FloatingPill(QWidget):
     """Horizontal capsule with inline bar waveform when recording."""
 
@@ -92,6 +132,12 @@ class FloatingPill(QWidget):
         # Notify state
         self._notify_text: str = ""
         self._notify_timer: QTimer | None = None
+        self._tooltip_timer: QTimer | None = None
+        self._progress = None
+        self._ns_window = None
+        # Safety net: Spaces changes and display reconfiguration can also reset
+        # the window's collection behavior without any state change of ours.
+        self._space_timer: QTimer | None = None
 
         # Optional loading text (e.g. "Downloading...")
         self._loading_text: str = ""
@@ -130,6 +176,34 @@ class FloatingPill(QWidget):
     # Public API
     # ------------------------------------------------------------------
 
+    def set_startup_progress(self, progress) -> None:
+        """Attach the StartupProgress the tooltip reads from.
+
+        The pill only ever showed one word, so a first run (several GB of
+        downloads, then a minute of loading) was indistinguishable from a hang —
+        and a hard failure looked identical to slow progress. Hovering now shows
+        every step, which is done, which is running, and the remaining download.
+        """
+        self._progress = progress
+        if self._tooltip_timer is None:
+            self._tooltip_timer = QTimer(self)
+            self._tooltip_timer.setInterval(1000)
+            self._tooltip_timer.timeout.connect(self._refresh_tooltip)
+        self._tooltip_timer.start()
+        self._refresh_tooltip()
+
+    def _refresh_tooltip(self) -> None:
+        progress = getattr(self, "_progress", None)
+        if progress is None:
+            return
+        self.setToolTip(progress.tooltip())
+        if self._state == "loading":
+            # Keep the pill's own caption in step with the tooltip.
+            self.set_loading_text(progress.short_line())
+        if progress.all_done and self._tooltip_timer is not None:
+            # Stop polling once there is nothing left to report.
+            self._tooltip_timer.stop()
+
     def set_state(self, state: str) -> None:
         """Switch visual state: 'idle', 'loading', 'recording', 'processing', 'notify', or 'not_ready'."""
         logger.debug("Pill state: %s -> %s", self._state, state)
@@ -137,6 +211,10 @@ class FloatingPill(QWidget):
             return
         self._loading_text = ""  # Clear loading text on state change
         self._state = state
+
+        # A state change resizes the window, which can drop the collection
+        # behavior that keeps the pill on every Space.
+        self._apply_macos_window_flags()
 
         self._anim_timer.stop()
 
@@ -470,9 +548,36 @@ class FloatingPill(QWidget):
         if self.pos().x() <= 0 and self.pos().y() <= 0:
             self._center_on_screen()
         self._apply_macos_window_flags()
+        self._start_space_watchdog()
+
+    def _start_space_watchdog(self) -> None:
+        """Re-assert the overlay behaviour periodically.
+
+        Kept as a cheap safety net for Space switches and display
+        reconfiguration, which have no Qt signal to hook. Note that the original
+        justification — Qt rebuilding the NSWindow on resize — could not be
+        reproduced: hide()/show(), setFixedSize and setWindowFlags all left the
+        level and collection behaviour untouched on Qt 6.10. So this guards
+        against something not yet demonstrated; it is retained because the poll
+        is a few ObjC calls every 3 s, not because the failure is confirmed.
+        """
+        if self._space_timer is not None:
+            return
+        self._space_timer = QTimer(self)
+        self._space_timer.setInterval(3000)
+        self._space_timer.timeout.connect(self._apply_macos_window_flags)
+        self._space_timer.start()
 
     def _apply_macos_window_flags(self) -> None:
-        """Make the pill float above all apps and appear on all desktops."""
+        """Make the pill float above all apps and appear on all desktops.
+
+        Re-applied rather than set once. The pill resizes on every state change
+        (setFixedSize in _animate_to), and Qt can rebuild the native NSWindow
+        underneath — taking collectionBehavior with it, at which point the pill
+        stops following the user across Spaces and appears to vanish when they
+        switch desktop. Re-asserting is a handful of cheap ObjC calls, so the
+        safe thing is to do it whenever the window may have changed.
+        """
         try:
             import objc
             from AppKit import NSStatusWindowLevel
@@ -485,11 +590,16 @@ class FloatingPill(QWidget):
             if ns_window is None:
                 return
             ns_window.setLevel_(NSStatusWindowLevel)
-            ns_window.setCollectionBehavior_(
-                1 << 0   # canJoinAllSpaces
-                | 1 << 4  # stationary
-                | 1 << 9  # fullScreenAuxiliary
-            )
+            ns_window.setCollectionBehavior_(_overlay_collection_behavior())
+            # REQUIRED for full-screen visibility, not just focus hygiene. A
+            # Regular-policy app's window is only admitted to another app's
+            # full-screen Space when the non-activating panel bit is set —
+            # measured on macOS 26.5: identical configs pass with it and fail
+            # without it. (Electron reaches the same conclusion: its "panel"
+            # windows override styleMask to force this bit, which is how
+            # Granola's and Wispr Flow's overlays survive the swipe.) It also
+            # stops the pill stealing focus from the app being dictated into.
+            ns_window.setStyleMask_(ns_window.styleMask() | (1 << 7))
             ns_window.setIgnoresMouseEvents_(False)
             ns_window.setHidesOnDeactivate_(False)
             self._ns_window = ns_window
@@ -503,9 +613,8 @@ class FloatingPill(QWidget):
                     if (abs(frame.size.width - geo.width()) < 5
                             and abs(frame.size.height - geo.height()) < 5):
                         window.setLevel_(NSStatusWindowLevel)
-                        window.setCollectionBehavior_(
-                            1 << 0 | 1 << 4 | 1 << 9
-                        )
+                        window.setCollectionBehavior_(_overlay_collection_behavior())
+                        window.setStyleMask_(window.styleMask() | (1 << 7))
                         window.setIgnoresMouseEvents_(False)
                         window.setHidesOnDeactivate_(False)
                         self._ns_window = window

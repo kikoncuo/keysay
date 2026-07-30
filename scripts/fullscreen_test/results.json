@@ -1,0 +1,1311 @@
+[
+  {
+    "variant": "V0_current",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41176,
+    "overlay_info": {
+      "windowNumber": 76485,
+      "pid": 41176,
+      "variant": "V0_current",
+      "styleMask": 14,
+      "level": 25,
+      "cb": 262417,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 41180
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V1_accessory",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41287,
+    "overlay_info": {
+      "windowNumber": 76585,
+      "pid": 41287,
+      "variant": "V1_accessory",
+      "styleMask": 14,
+      "level": 25,
+      "cb": 262417,
+      "policy": 1,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "Notes",
+      "pid": 41378
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V2_nonact",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41476,
+    "overlay_info": {
+      "windowNumber": 76735,
+      "pid": 41476,
+      "variant": "V2_nonact",
+      "styleMask": 142,
+      "level": 25,
+      "cb": 262417,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 41482
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V3_qtfocus",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41540,
+    "overlay_info": {
+      "windowNumber": 76834,
+      "pid": 41540,
+      "variant": "V3_qtfocus",
+      "styleMask": 14,
+      "level": 25,
+      "cb": 262417,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 41553
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V4_acc_nonact",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41677,
+    "overlay_info": {
+      "windowNumber": 76910,
+      "pid": 41677,
+      "variant": "V4_acc_nonact",
+      "styleMask": 142,
+      "level": 25,
+      "cb": 262417,
+      "policy": 1,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 41693
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V5_native",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 52.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41751,
+    "overlay_info": {
+      "windowNumber": 76997,
+      "pid": 41751,
+      "variant": "V5_native",
+      "styleMask": 128,
+      "level": 25,
+      "cb": 262417,
+      "policy": 1
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 2340.0,
+      "Height": 60.0,
+      "Y": -273.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "Notes",
+      "pid": 41820
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V0_current+obs",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41893,
+    "overlay_info": {
+      "windowNumber": 77139,
+      "pid": 41893,
+      "variant": "V0_current+obs",
+      "styleMask": 14,
+      "level": 25,
+      "cb": 262417,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 41897
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V1_accessory+obs",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 41953,
+    "overlay_info": {
+      "windowNumber": 77235,
+      "pid": 41953,
+      "variant": "V1_accessory+obs",
+      "styleMask": 14,
+      "level": 25,
+      "cb": 262417,
+      "policy": 1,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 41962
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V7_electron",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 43465,
+    "overlay_info": {
+      "windowNumber": 77329,
+      "pid": 43465,
+      "variant": "V7_electron",
+      "styleMask": 142,
+      "level": 1000,
+      "cb": 265,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 1000,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 43486
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V8_lvl1000",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 43554,
+    "overlay_info": {
+      "windowNumber": 77425,
+      "pid": 43554,
+      "variant": "V8_lvl1000",
+      "styleMask": 14,
+      "level": 1000,
+      "cb": 262417,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 1000,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 43559
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V7_electron+obs",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 1000,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 43638,
+    "overlay_info": {
+      "windowNumber": 77521,
+      "pid": 43638,
+      "variant": "V7_electron+obs",
+      "styleMask": 142,
+      "level": 1000,
+      "cb": 265,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 1000,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 43643
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V9_no_nonact",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 43852,
+    "overlay_info": {
+      "windowNumber": 77617,
+      "pid": 43852,
+      "variant": "V9_no_nonact",
+      "styleMask": 14,
+      "level": 1000,
+      "cb": 265,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 1000,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 43859
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V10_lvl25",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 43908,
+    "overlay_info": {
+      "windowNumber": 77713,
+      "pid": 43908,
+      "variant": "V10_lvl25",
+      "styleMask": 142,
+      "level": 25,
+      "cb": 265,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 43914
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V11_cb_cjaa",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": false,
+        "overlay_layer": null,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 43981,
+    "overlay_info": {
+      "windowNumber": 77809,
+      "pid": 43981,
+      "variant": "V11_cb_cjaa",
+      "styleMask": 142,
+      "level": 1000,
+      "cb": 262409,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 1000,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 43991
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V12_stationary",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 44133,
+    "overlay_info": {
+      "windowNumber": 77905,
+      "pid": 44133,
+      "variant": "V12_stationary",
+      "styleMask": 142,
+      "level": 25,
+      "cb": 273,
+      "policy": 0,
+      "class": "QNSPanel"
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 1508.0,
+      "Height": 60.0,
+      "Y": 50.0,
+      "Width": 200.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 44137
+    },
+    "recovered_on_normal_space": true
+  },
+  {
+    "variant": "V13_realpill",
+    "valid": true,
+    "samples": [
+      {
+        "t": 3.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 4.0,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 5.1,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      },
+      {
+        "t": 6.1,
+        "overlay_present": true,
+        "overlay_layer": 25,
+        "target_fullscreen": true,
+        "target_frontmost": true,
+        "target_bounds": {
+          "X": 0.0,
+          "Height": 32.0,
+          "Y": 33.0,
+          "Width": 1728.0
+        }
+      }
+    ],
+    "notes": [],
+    "overlay_pid": 44417,
+    "overlay_info": {
+      "windowNumber": 78014,
+      "pid": 44417,
+      "variant": "V13_realpill",
+      "cb": 273,
+      "styleMask": 142,
+      "level": 25
+    },
+    "sanity_layer": 25,
+    "sanity_bounds": {
+      "X": 2978.0,
+      "Height": 16.0,
+      "Y": -135.0,
+      "Width": 60.0
+    },
+    "target": {
+      "app": "TextEdit",
+      "pid": 44423
+    },
+    "recovered_on_normal_space": true
+  }
+]
