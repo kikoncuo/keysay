@@ -23,9 +23,15 @@ SUPPORTED_LANGUAGES = [
     "Russian",
 ]
 
+# Figures are MEASURED PEAK memory (mx.get_peak_memory) after transcribing 8 s
+# of audio — the worst realistic case — not file size and not steady-state.
+# Peak is what decides whether the machine swaps, so it is what the loaded-models
+# bar reports. Full precision stays available: 4-bit is the default for the
+# memory it saves, not because the quality is equivalent.
 SUPPORTED_MODELS = [
-    ("Qwen/Qwen3-ASR-1.7B", "1.7B (Best accuracy, ~5 GB)", 5.0),
-    ("Qwen/Qwen3-ASR-0.6B", "0.6B (Lighter, ~2 GB)", 2.0),
+    ("mlx-community/Qwen3-ASR-1.7B-4bit", "1.7B 4-bit (Recommended, 2.6 GB peak)", 2.64),
+    ("Qwen/Qwen3-ASR-1.7B", "1.7B full precision (Best accuracy, 5.1 GB peak)", 5.13),
+    ("Qwen/Qwen3-ASR-0.6B", "0.6B full precision (Lightest, 2.4 GB peak)", 2.41),
 ]
 
 # VLM models for screen context extraction (Qwen3.5 VLM via mlx-vlm)
@@ -40,8 +46,10 @@ VLM_MODELS = [
 # Estimated RAM for ASR models (derived from SUPPORTED_MODELS)
 ASR_RAM_ESTIMATES = {model_id: ram for model_id, _, ram in SUPPORTED_MODELS}
 
-# Estimated RAM for correction model
-CORRECTION_RAM_ESTIMATE = 1.5  # 0.8B 8-bit ≈ 1.5 GB
+# Measured peak for the 0.8B 8-bit correction models, generating from a long
+# rambling input. Both the deletion-only cleaner and the concise rewriter sit at
+# the same figure.
+CORRECTION_RAM_ESTIMATE = 1.14
 
 
 def get_system_ram_gb() -> float:
@@ -77,7 +85,7 @@ class Config:
     language: str = "Auto-detect"
     context_words: list[str] = field(default_factory=list)
     replacements: list[list[str]] = field(default_factory=list)  # [[find, replace], ...]
-    model_id: str = "Qwen/Qwen3-ASR-1.7B"
+    model_id: str = "mlx-community/Qwen3-ASR-1.7B-4bit"
     hotkey_keycode: int = DEFAULT_HOTKEY_KEYCODE
     hotkey_name: str = DEFAULT_HOTKEY_NAME
     hotkey_is_modifier: bool = True

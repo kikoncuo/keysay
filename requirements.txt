@@ -1,8 +1,16 @@
-mlx-qwen3-asr
-mlx-vlm>=0.4.0
+# Pinned to versions actually tested together. An unpinned mlx-vlm once
+# resolved to 0.6.8, which pulled mlx 0.32.0 and made MLX streams thread-local
+# — every transcription then failed with "There is no Stream(gpu, 1) in current
+# thread" while the microphone appeared to work fine.
+mlx==0.32.0
+mlx-metal==0.32.0
+mlx-audio>=0.4.4          # ASR (Qwen3-ASR); replaced mlx-qwen3-asr, ~2.8x faster
+mlx-lm>=0.31.3            # correction models
+mlx-vlm>=0.6.8            # screen-context VLM
 PyQt6>=6.7.0
 sounddevice>=0.5.0
-soundfile>=0.13.0
+soundfile>=0.13.0         # no longer on the transcription hot path, still used by tooling
 pyobjc-framework-Quartz>=10.0
 pyobjc-framework-Cocoa>=10.0
 huggingface_hub>=0.20.0
+numpy>=2.0

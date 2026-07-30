@@ -3,7 +3,7 @@
 import logging
 import os
 
-from PyQt6.QtCore import Qt, QTimer, pyqtSignal
+from PyQt6.QtCore import QObject, Qt, QTimer, pyqtSignal
 from PyQt6.QtGui import QColor, QFont, QIcon, QPainter, QPen, QPixmap, QTextCursor
 from PyQt6.QtWidgets import (
     QApplication,
@@ -557,17 +557,39 @@ class _RamStatusBar(QWidget):
 # Qt-compatible log handler — appends log records to a QPlainTextEdit
 # ---------------------------------------------------------------------------
 
+class _LogBridge(QObject):
+    """Carries log lines from any thread to the GUI thread."""
+
+    line = pyqtSignal(str)
+
+
 class _QtLogHandler(logging.Handler):
-    """Logging handler that appends formatted records to a QPlainTextEdit."""
+    """Logging handler that appends formatted records to a QPlainTextEdit.
+
+    Records arrive from every thread keysay runs — the ASR worker, the model
+    loaders, the download watcher, the audio callback — and Qt widgets may only
+    be touched from the GUI thread. Appending directly mutated the text document
+    while the main thread was laying it out, which corrupted memory and crashed
+    the app inside QPlainTextDocumentLayout::layoutBlock (SIGSEGV), usually
+    while developer mode was open and logging was busy.
+
+    The signal hop makes the append happen on the GUI thread: a queued
+    connection is used automatically because the emitting thread differs from
+    the receiver's thread.
+    """
 
     def __init__(self, text_widget: QPlainTextEdit):
         super().__init__()
         self._widget = text_widget
+        self._bridge = _LogBridge()
+        self._bridge.line.connect(text_widget.appendPlainText)
+        # Bound the document. An unbounded DEBUG log grows without limit, and
+        # every append re-lays-out a larger document.
+        text_widget.setMaximumBlockCount(2000)
 
     def emit(self, record: logging.LogRecord) -> None:
         try:
-            msg = self.format(record)
-            self._widget.appendPlainText(msg)
+            self._bridge.line.emit(self.format(record))
         except RuntimeError:
             pass  # widget deleted
 

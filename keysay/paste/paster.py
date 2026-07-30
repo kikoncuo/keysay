@@ -160,6 +160,28 @@ def _simulate_cmd_v():
     CGEventPost(kCGHIDEventTap, up)
 
 
+def _restore_clipboard_later(saved: str | None, delay: float = 1.5) -> None:
+    """Put the previous clipboard back once the paste has landed.
+
+    The delay matters: restoring immediately races the target app's own read of
+    the pasteboard, and the user gets their old clipboard pasted instead.
+    """
+    import threading
+
+    def _restore():
+        time.sleep(delay)
+        try:
+            if saved is not None:
+                _copy_to_clipboard(saved)
+                _dbg(f"clipboard restored ({len(saved)} chars)")
+            else:
+                _dbg("nothing to restore — clipboard was empty")
+        except Exception as exc:
+            _dbg(f"clipboard restore failed: {exc}")
+
+    threading.Thread(target=_restore, daemon=True, name="clip-restore").start()
+
+
 def paste_text(
     text: str,
     clipboard_fallback: bool = True,
@@ -189,12 +211,28 @@ def paste_text(
     _activate_app(target_app)
 
     if preserve_clipboard:
-        # Don't touch the real clipboard — try AX insertion only
+        # Try AX insertion first — it never touches the clipboard at all.
         _dbg("preserve_clipboard: trying AX insertion")
         if _insert_via_accessibility(text, target_app):
             _dbg("AX insertion succeeded")
             return "pasted"
-        _dbg("AX failed — text stored for Fn+V")
+
+        # AX fails wherever there is no real text field to target: Google Docs
+        # and similar canvas-rendered editors expose no AXTextArea, so the
+        # insertion silently does nothing. Previously this gave up here and the
+        # text was never pasted. "Preserve clipboard" means restore it
+        # afterwards, not refuse to use it — so fall back to Cmd+V and put the
+        # old contents back.
+        if clipboard_fallback:
+            saved = _get_clipboard()
+            _dbg(f"AX failed — Cmd+V fallback, saved clipboard ({len(saved or '')} chars)")
+            _copy_to_clipboard(text)
+            time.sleep(0.05)
+            _simulate_cmd_v()
+            _restore_clipboard_later(saved)
+            return "pasted"
+
+        _dbg("AX failed and no clipboard fallback — text stored for Fn+V")
         return "clipboard"  # caller shows "Fn+V to paste"
 
     # Normal flow: put on clipboard + Cmd+V

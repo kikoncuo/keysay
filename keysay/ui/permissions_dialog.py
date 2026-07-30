@@ -200,7 +200,7 @@ class PermissionsDialog(QDialog):
 
         self._cont_btn = QPushButton("Quit & Reopen")
         self._cont_btn.setFont(sans(13))
-        self._cont_btn.clicked.connect(self._quit_app)
+        self._cont_btn.clicked.connect(self._quit_and_reopen)
         btn_row.addWidget(self._cont_btn)
 
         outer.addLayout(btn_row)
@@ -347,6 +347,35 @@ class PermissionsDialog(QDialog):
             app.quit()
         sys.exit(0)
 
+    def _quit_and_reopen(self):
+        """Relaunch the app after quitting.
+
+        macOS caches an app's TCC grants against its code signature and only
+        re-reads them on a fresh launch, so a restart is genuinely required
+        after granting. Previously this button called _quit_app and nothing
+        else — the app vanished and the user had to find it again, which reads
+        as a crash at exactly the moment they expect it to come back.
+
+        The relaunch has to outlive this process, so it is handed to a detached
+        shell that waits for exit before reopening. `open -n` forces a new
+        instance rather than reactivating the one that is shutting down.
+        """
+        self._poll_timer.stop()
+        target = _bundle_path()
+        try:
+            if target:
+                cmd = f'sleep 2; open -n "{target}"'
+            else:
+                # Running from source: re-exec the same interpreter and module.
+                import shlex
+                exe = shlex.quote(sys.executable)
+                cmd = f'sleep 2; {exe} -m keysay'
+            subprocess.Popen(["/bin/sh", "-c", cmd], start_new_session=True,
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        except Exception as exc:
+            logger.error("Relaunch failed, quitting without reopening: %s", exc)
+        self._quit_app()
+
     @staticmethod
     def _open_accessibility():
         subprocess.Popen([
@@ -370,6 +399,16 @@ class PermissionsDialog(QDialog):
         subprocess.Popen([
             "open", "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
         ])
+
+
+def _bundle_path() -> str | None:
+    """Path to the enclosing .app bundle, or None when running from source."""
+    import os
+    exe = os.path.realpath(sys.executable)
+    marker = ".app/Contents/"
+    if marker in exe:
+        return exe[: exe.index(marker) + len(".app")]
+    return None
 
 
 def _is_bundled_app() -> bool:

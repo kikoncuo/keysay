@@ -88,11 +88,23 @@ class KeysayApp(QObject):
         # GPU lock — prevent concurrent MLX operations (Metal crashes)
         self._gpu_lock = threading.Lock()
 
+        # What startup is doing, surfaced in the pill tooltip. A first run
+        # downloads several GB and then loads it; without this the pill said
+        # "loading" for minutes and said the same thing after a hard failure.
+        from keysay.startup_progress import StartupProgress
+        self._progress = StartupProgress()
+        self._progress.define("asr", "Speech recognition")
+        if self._config.correction_preset != "none":
+            self._progress.define("corrector", "Message cleanup")
+        if self._config.vlm_enabled:
+            self._progress.define("vlm", "Screen context")
+
         # UI
         from keysay.ui.pill import FloatingPill
         from keysay.ui.tray import TrayIcon
 
         self._pill = FloatingPill()
+        self._pill.set_startup_progress(self._progress)
         self._tray = TrayIcon(active=self._config.active)
 
         # Single poll timer: hotkey transitions + RMS forwarding (60fps)
@@ -197,6 +209,49 @@ class KeysayApp(QObject):
     # ASR model loading
     # ------------------------------------------------------------------
 
+    def _estimated_bytes(self, model_id: str) -> int:
+        """Rough download size, from the RAM estimates already in config.
+
+        Only used to give the progress bar a denominator; the HF API does not
+        expose a cheap total up front, and a slightly-wrong denominator still
+        beats an unbounded spinner.
+        """
+        from keysay.config import (ASR_RAM_ESTIMATES, CORRECTION_RAM_ESTIMATE,
+                                    VLM_MODELS)
+        vlm_ram = {mid: ram for mid, _label, ram in VLM_MODELS}
+        gb = (ASR_RAM_ESTIMATES.get(model_id)
+              or vlm_ram.get(model_id)
+              or CORRECTION_RAM_ESTIMATE)
+        return int(gb * 1e9)
+
+    def _watch_download(self, model_id: str, key: str):
+        """Poll the HuggingFace cache directory and report bytes downloaded.
+
+        huggingface_hub offers no callback we can hook from here, so the size on
+        disk is the honest signal — it is what the user is actually waiting for.
+        """
+        import os, threading as _t
+        from keysay.startup_progress import State
+
+        def _poll():
+            repo_dir = os.path.expanduser(
+                "~/.cache/huggingface/hub/models--" + model_id.replace("/", "--"))
+            while not self._loading_cancelled:
+                cur = self._progress.current
+                if cur is None or cur.key != key or cur.state is not State.DOWNLOADING:
+                    return
+                total = 0
+                for root, _d, files in os.walk(repo_dir):
+                    for f in files:
+                        try:
+                            total += os.path.getsize(os.path.join(root, f))
+                        except OSError:
+                            pass
+                self._progress.update(key, bytes_done=total)
+                _t.Event().wait(1.0)
+
+        _t.Thread(target=_poll, daemon=True, name=f"dl-watch-{key}").start()
+
     def _load_model_async(self):
         self._model_ready = False
         self._loading_cancelled = False
@@ -206,19 +261,30 @@ class KeysayApp(QObject):
         model_id = self._config.model_id
 
         def _load():
+            from keysay.startup_progress import State
             try:
                 self._dbg("ASR load thread started")
                 from keysay.models import is_model_cached
-                if not is_model_cached(model_id):
+                cached = is_model_cached(model_id)
+                if not cached:
                     self._sig_download_started.emit(model_id)
+                    self._progress.update("asr", state=State.DOWNLOADING,
+                                          bytes_total=self._estimated_bytes(model_id))
+                    self._watch_download(model_id, "asr")
+                else:
+                    self._progress.update("asr", state=State.LOADING)
                 if self._loading_cancelled:
                     return
+                self._progress.update("asr", state=State.LOADING)
                 self._engine.load_model(model_id)
                 if self._loading_cancelled:
                     return
                 self._dbg("ASR model loaded OK")
+                self._progress.update("asr", state=State.READY)
                 self._sig_model_loaded.emit()
             except Exception as exc:
+                from keysay.startup_progress import State as _S
+                self._progress.update("asr", state=_S.FAILED, error=str(exc)[:80])
                 if self._loading_cancelled:
                     return
                 self._dbg(f"ASR load FAILED: {exc}")
@@ -275,18 +341,32 @@ class KeysayApp(QObject):
 
             if self._config.correction_preset != "none":
                 try:
-                    if not is_model_cached(self._config.correction_model):
-                        self._sig_download_started.emit(self._config.correction_model)
+                    from keysay.startup_progress import State
+                    from keysay.llm.presets import preset_model
+                    _cm = preset_model(self._config.correction_preset,
+                                       self._config.correction_model)
+                    if not is_model_cached(_cm):
+                        self._sig_download_started.emit(_cm)
+                        self._progress.update("corrector", state=State.DOWNLOADING,
+                                              bytes_total=self._estimated_bytes(_cm))
+                        self._watch_download(_cm, "corrector")
+                    else:
+                        self._progress.update("corrector", state=State.LOADING)
                     if self._loading_cancelled:
                         return
                     from keysay.llm.presets import preset_model
                     self._corrector.load_model(preset_model(
                         self._config.correction_preset, self._config.correction_model))
                     if not self._loading_cancelled:
+                        from keysay.startup_progress import State as _S
+                        self._progress.update("corrector", state=_S.READY)
                         self._sig_corrector_loaded.emit()
                 except Exception as exc:
                     if not self._loading_cancelled:
                         logger.error("Failed to load corrector: %s", exc)
+                        from keysay.startup_progress import State as _S
+                        self._progress.update("corrector", state=_S.FAILED,
+                                              error=str(exc)[:80])
                         self._sig_corrector_error.emit(str(exc))
 
         threading.Thread(target=_load_both, daemon=True).start()
