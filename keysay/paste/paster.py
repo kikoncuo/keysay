@@ -3,11 +3,16 @@
 Primary path: AX insertion via AXSelectedText (works for native + many web fields).
 Fallback: clipboard + Cmd+V (only when AX fails, target app must be focused).
 
+An AX insert is only believed once it has been read back: the Chromium family
+returns success without inserting anything, which lost whole dictations. See
+insertion_verdict().
+
 Returns status: "pasted", "clipboard", or "failed".
 """
 
 import logging
 import os
+import re
 import time
 
 logger = logging.getLogger(__name__)
@@ -73,6 +78,179 @@ def _copy_to_clipboard(text: str):
     pb.setString_forType_(text, NSPasteboardTypeString)
 
 
+def _import_ax_range():
+    """Import the pieces needed for a bounded (parameterized) text read.
+
+    Kept apart from _import_ax: these live in different modules depending on
+    the pyobjc build, and a missing one must only cost us the bounded read,
+    never break insertion.
+    """
+    try:
+        from ApplicationServices import (
+            AXUIElementCopyParameterizedAttributeValue,
+            AXValueCreate,
+            AXValueGetValue,
+            kAXValueCFRangeType,
+        )
+    except ImportError:
+        from Quartz import (
+            AXUIElementCopyParameterizedAttributeValue,
+            AXValueCreate,
+            AXValueGetValue,
+            kAXValueCFRangeType,
+        )
+    from CoreFoundation import CFRange
+
+    return (
+        AXUIElementCopyParameterizedAttributeValue,
+        AXValueCreate,
+        AXValueGetValue,
+        kAXValueCFRangeType,
+        CFRange,
+    )
+
+
+# How much of the surrounding document the read-back looks at, on each side of
+# the insertion. Deliberately small: confirming our own paste needs no more of
+# the user's text than the paste itself plus a margin for caret slop.
+_VERIFY_MARGIN = 64
+
+# Chromium web views apply AX writes asynchronously — the AX probes only saw a
+# settled value ~0.6 s after the write. Polling instead of a flat sleep keeps
+# the working path free: a native field verifies on the first read and pays
+# nothing, only the broken path spends the whole budget before falling back.
+_VERIFY_BUDGET_S = 0.5
+_VERIFY_POLL_S = 0.08
+
+_VERIFY_TOKEN_RE = re.compile(r"\w+", re.UNICODE)
+
+
+def insertion_verdict(
+    inserted: str, readback: str | None, before: str | None = None
+) -> str:
+    """Decide whether an AX insert that *reported* success actually landed.
+
+    Pure, so it can be exercised without AX. `readback` is the text read back
+    from the focused element after the write (None when the read itself
+    failed); `before` is the same read taken before the write, when available.
+
+    Returns:
+        "verified" — the inserted text is present in the read-back.
+        "missing"  — the read worked and the text is not there. This is the
+                     Chromium family (Chrome, Slack, Teams, Dia, WhatsApp):
+                     AXUIElementSetAttributeValue(AXSelectedText) returns
+                     err == 0 without inserting anything, so the dictation was
+                     silently dropped and we must use Cmd+V instead.
+        "unknown"  — nothing could be read back, so the insert can be neither
+                     confirmed nor refuted.
+
+    An unchanged read-back is "missing" whatever the text says. Without that,
+    dictating the same phrase twice in a row into a Chromium app would verify
+    off the *previous* paste — which sits exactly at the caret, where ours
+    would have gone — and be lost silently.
+
+    Comparison is on casefolded word tokens rather than the raw string. Rich
+    editors rewrite what they receive — smart quotes, dash substitution,
+    whitespace normalisation, autocapitalisation — and every one of those would
+    read as "missing" on a substring test. A false "missing" costs the user a
+    duplicated paste, so the check is deliberately the loose one.
+    """
+    if readback is None:
+        return "unknown"
+    if before is not None and readback == before:
+        return "missing"
+
+    want = [t.casefold() for t in _VERIFY_TOKEN_RE.findall(inserted)]
+    if not want:
+        # Punctuation or whitespace only: no tokens to match on, so fall back
+        # to a literal search. Nothing at all to look for counts as verified.
+        probe = inserted.strip()
+        if not probe:
+            return "verified"
+        return "verified" if probe in readback else "missing"
+
+    got = [t.casefold() for t in _VERIFY_TOKEN_RE.findall(readback)]
+    n = len(want)
+    for i in range(len(got) - n + 1):
+        if got[i:i + n] == want:
+            return "verified"
+    return "missing"
+
+
+def _read_ax_value(focused) -> str | None:
+    """Read the element's whole value. Used transiently, never logged."""
+    try:
+        _, AXCopy, _ = _import_ax()
+        err, val = AXCopy(focused, "AXValue", None)
+        if err == 0 and val is not None:
+            return str(val)
+    except Exception as e:
+        logger.debug("AXValue read failed: %s", e)
+    return None
+
+
+def _read_back_near_caret(focused, inserted_len: int) -> str | None:
+    """Read the text around the caret, bounded to the insertion plus a margin.
+
+    Falls back to the element's whole AXValue when the parameterized read is
+    unsupported — many fields expose AXValue and nothing else.
+    """
+    try:
+        _, AXCopy, _ = _import_ax()
+        (
+            AXCopyParam,
+            AXValueCreate,
+            AXValueGetValue,
+            kAXValueCFRangeType,
+            CFRange,
+        ) = _import_ax_range()
+
+        err, sel = AXCopy(focused, "AXSelectedTextRange", None)
+        caret = None
+        if err == 0 and sel is not None:
+            ok, r = AXValueGetValue(sel, kAXValueCFRangeType, None)
+            if ok and r is not None:
+                caret = int(r[0]) if isinstance(r, tuple) else int(r.location)
+
+        if caret is not None:
+            # The insert ends at the caret, so start a margin before where it
+            # began; the whole inserted text sits inside the window with slack
+            # on both sides and can never be clipped by it.
+            start = max(0, caret - inserted_len - _VERIFY_MARGIN)
+            length = inserted_len + 2 * _VERIFY_MARGIN
+            err, n_chars = AXCopy(focused, "AXNumberOfCharacters", None)
+            if err == 0 and n_chars is not None:
+                # Several apps error out rather than truncate when the range
+                # runs past the end of the document.
+                n_chars = int(n_chars)
+                start = min(start, n_chars)
+                length = max(0, min(length, n_chars - start))
+            cf_range = AXValueCreate(kAXValueCFRangeType, CFRange(start, length))
+            err, val = AXCopyParam(focused, "AXStringForRange", cf_range, None)
+            if err == 0 and val is not None:
+                return str(val)
+    except Exception as e:
+        logger.debug("bounded read-back failed: %s", e)
+
+    return _read_ax_value(focused)
+
+
+def _poll_verify(text: str, reader, before: str | None = None) -> str:
+    """Re-read until the insert is confirmed or the time budget runs out.
+
+    Measured end to end: TextEdit verifies on the first read (~100 ms for the
+    whole AX insert), Chrome never verifies and spends the full budget
+    (~575 ms) before handing over to Cmd+V — the path that used to lose the
+    dictation outright, so the wait buys the text back.
+    """
+    deadline = time.time() + _VERIFY_BUDGET_S
+    while True:
+        verdict = insertion_verdict(text, reader(), before)
+        if verdict == "verified" or time.time() >= deadline:
+            return verdict
+        time.sleep(_VERIFY_POLL_S)
+
+
 def _insert_via_accessibility(text: str, target_app=None) -> bool:
     """Try to insert text at the cursor using the Accessibility API.
 
@@ -112,11 +290,36 @@ def _insert_via_accessibility(text: str, target_app=None) -> bool:
         err, sel_range = AXCopy(focused, "AXSelectedTextRange", None)
         _dbg(f"AX: AXSelectedTextRange err={err}, has_range={sel_range is not None}")
         if err == 0 and sel_range is not None:
+            # Snapshot the field first: an insert that changes nothing at all
+            # is the signature of the Chromium lie, even when the same words
+            # happen to be sitting at the caret already.
+            before = _read_back_near_caret(focused, len(text))
             err = AXSet(focused, "AXSelectedText", text)
             _dbg(f"AX: AXSelectedText set err={err}")
             if err == 0 or err is None:
-                _dbg(f"AX: insertion OK via AXSelectedText in {app_name}")
-                return True
+                # err == 0 is not proof. Chromium-family apps (Chrome, Slack,
+                # Teams, Dia, WhatsApp) report success and insert nothing, so
+                # the dictation vanished — with preserve_clipboard on there was
+                # no second attempt. Read it back before believing them.
+                verdict = _poll_verify(
+                    text,
+                    lambda: _read_back_near_caret(focused, len(text)),
+                    before,
+                )
+                _dbg(f"AX: AXSelectedText read-back {verdict} in {app_name}")
+                if verdict != "missing":
+                    # "unknown" (nothing readable) is trusted: an element that
+                    # accepts the write but exposes no text at all was never
+                    # observed, and treating it as a failure would double-paste
+                    # every dictation there.
+                    _dbg(f"AX: insertion OK via AXSelectedText in {app_name}")
+                    return True
+                # Do NOT try AXValue after a missing verdict: that path appends
+                # at the end of the document, so a false negative would both
+                # duplicate the text and put the copy in the wrong place. Cmd+V
+                # inserts at the caret and is the safe fallback.
+                _dbg(f"AX: AXSelectedText lied (err=0, nothing inserted) in {app_name}")
+                return False
 
         # Try setting AXValue directly as alternative (some fields support this)
         err, current_val = AXCopy(focused, "AXValue", None)
@@ -126,8 +329,18 @@ def _insert_via_accessibility(text: str, target_app=None) -> bool:
             err = AXSet(focused, "AXValue", new_val)
             _dbg(f"AX: AXValue set err={err}")
             if err == 0 or err is None:
-                _dbg(f"AX: insertion OK via AXValue in {app_name}")
-                return True
+                # Same lie is possible here. Verify against the whole value,
+                # not a caret window: this path appends at the end, which the
+                # caret window would not cover. current_val is the before-shot.
+                verdict = _poll_verify(
+                    text, lambda: _read_ax_value(focused), str(current_val)
+                )
+                _dbg(f"AX: AXValue read-back {verdict} in {app_name}")
+                if verdict != "missing":
+                    _dbg(f"AX: insertion OK via AXValue in {app_name}")
+                    return True
+                _dbg(f"AX: AXValue set reported success but text is absent in {app_name}")
+                return False
 
         _dbg(f"AX: all methods failed for {app_name} (role={role_str})")
         return False

@@ -2,6 +2,7 @@
 
 import json
 import os
+import re
 from dataclasses import dataclass, field, asdict
 
 
@@ -140,8 +141,27 @@ class Config:
         return " ".join(self.context_words)
 
     def apply_replacements(self, text: str) -> str:
-        """Apply find→replace pairs to transcribed text."""
+        """Apply find→replace pairs to transcribed text, whole words only.
+
+        This used to be plain str.replace, which matches substrings: the rule
+        Luis→Lluis turned "Luisa" into "Lluisa" (verified). Every pair is a
+        vocabulary fix for a word the ASR mis-spells, so it must only fire on
+        a whole word.
+
+        (?<!\\w) / (?!\\w) is used instead of \\b because \\b is itself
+        context-dependent: a find side that starts or ends with a non-word
+        character ("c++", "@luis") gets a boundary assertion that can never
+        match. Python's Unicode \\w keeps accented letters inside the word, so
+        "José" is not treated as ending after "Jos" and "josefa" is not a
+        match for "jose".
+
+        Semantics otherwise unchanged: case-sensitive, pairs applied in order.
+        """
         for pair in self.replacements:
             if len(pair) == 2 and pair[0]:
-                text = text.replace(pair[0], pair[1])
+                find, repl = pair[0], pair[1]
+                pattern = r"(?<!\w)" + re.escape(find) + r"(?!\w)"
+                # The replacement is user text: route it through a lambda so
+                # backslashes and \g<...> in it are never expanded as escapes.
+                text = re.sub(pattern, lambda _m, r=repl: r, text)
         return text
