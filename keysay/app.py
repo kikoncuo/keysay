@@ -94,6 +94,10 @@ class KeysayApp(QObject):
 
         # Auto-learn: at most one watcher alive at a time (see _cancel_autolearn)
         self._autolearn_watcher = None
+        # The rule currently counting down on the pill: (find, replace, app).
+        # It is only written to the config when the countdown expires, so this
+        # is the whole of the feature's pending state.
+        self._pending_rule: tuple[str, str, str] | None = None
 
         # What startup is doing, surfaced in the pill tooltip. A first run
         # downloads several GB and then loads it; without this the pill said
@@ -136,6 +140,8 @@ class KeysayApp(QObject):
         self._tray.toggle_active.connect(self._set_active)
         self._tray.quit_app.connect(self._quit)
         self._pill.settings_requested.connect(self._show_settings)
+        self._pill.learn_expired.connect(self._on_learn_expired)
+        self._pill.learn_cancelled.connect(self._on_learn_cancelled)
 
     def _dbg(self, msg: str):
         """Write directly to a debug log file (bypasses logging framework)."""
@@ -464,8 +470,11 @@ class KeysayApp(QObject):
             return
 
         # A new dictation ends the previous one's learning window: whatever the
-        # user is about to do belongs to the new paste, not the old one.
+        # user is about to do belongs to the new paste, not the old one. Any
+        # rule still counting down on the pill goes with it — the user is
+        # dictating, not reading a countdown, so it cannot be taken as consent.
         self._cancel_autolearn()
+        self._discard_pending_rule()
 
         # Capture the frontmost app BEFORE we do anything — this is where
         # the transcribed text will be pasted after recording.
@@ -752,7 +761,7 @@ class KeysayApp(QObject):
             self._unload_all_models()
 
     # ------------------------------------------------------------------
-    # Auto-learn (dark launch: rules are journalled, never applied yet)
+    # Auto-learn
     # ------------------------------------------------------------------
 
     def _start_autolearn_watcher(self):
@@ -802,25 +811,79 @@ class KeysayApp(QObject):
         if watcher is not None:
             watcher.cancel()
 
+    def _journal_autolearn(self, app_name: str, rule, decision: str):
+        """Record what auto-learning decided. Never raises — it is diagnostics.
+
+        The journal keeps the app name, the rule pair and the outcome, and
+        nothing else; see autolearn/journal.py for why that list is exactly
+        this short.
+        """
+        try:
+            from keysay.autolearn.journal import append_decision
+
+            append_decision(app=app_name, rules=[rule], decision=decision)
+        except Exception as exc:
+            logger.debug("Auto-learn journal failed: %s", exc)
+
     @pyqtSlot(list, str)
     def _on_autolearn_rules(self, rules: list, app_name: str):
-        """Main thread. Dark launch: record the rule, change nothing.
+        """Main thread. Offer the rule on the pill; save nothing yet.
 
-        Only the first rule is kept — a single edit is allowed to teach one
-        thing, which is also all the pill will be able to show in the next
-        phase.
+        Only the first rule is surfaced — one edit teaches one thing, and a
+        single caption with a single cancel target is the only thing a 30 px
+        capsule can ask about honestly.
         """
         self._autolearn_watcher = None
         if not rules:
             return
-        first = rules[0]
-        logger.info("Auto-learn detected rule in %s: %r", app_name, first)
-        try:
-            from keysay.autolearn.journal import append_decision
+        find, replace = rules[0][0], rules[0][1]
+        logger.info("Auto-learn detected rule in %s: %r → %r", app_name, find, replace)
+        self._journal_autolearn(app_name, (find, replace), "detected")
+        self._pending_rule = (find, replace, app_name)
+        self._pill.show_learned(find, replace)
 
-            append_decision(app=app_name, rules=[first], decision="detected")
+    @pyqtSlot()
+    def _on_learn_expired(self):
+        """The countdown ran out: silence is consent, so the rule is saved."""
+        pending = self._pending_rule
+        self._pending_rule = None
+        if pending is None:
+            return
+        find, replace, app_name = pending
+        try:
+            from keysay.autolearn.commit import commit_rule
+
+            self._config = commit_rule(self._config, find, replace)
+            self._config.save()
         except Exception as exc:
-            logger.debug("Auto-learn journal failed: %s", exc)
+            logger.error("Auto-learn commit failed: %s", exc)
+            return
+        logger.info("Auto-learn saved %r → %r", find, replace)
+        self._journal_autolearn(app_name, (find, replace), "saved")
+
+    @pyqtSlot()
+    def _on_learn_cancelled(self):
+        """The user clicked the pill during the countdown: drop the rule."""
+        pending = self._pending_rule
+        self._pending_rule = None
+        if pending is None:
+            return
+        logger.info("Auto-learn cancelled %r → %r", pending[0], pending[1])
+        self._journal_autolearn(pending[2], (pending[0], pending[1]), "cancelled")
+
+    def _discard_pending_rule(self):
+        """Forget a rule still on the pill without saving or cancelling it.
+
+        Distinct from a cancel: the user never answered, so the journal records
+        that the offer was withdrawn rather than refused.
+        """
+        pending = self._pending_rule
+        self._pending_rule = None
+        self._pill.interrupt_learned()
+        if pending is not None:
+            self._journal_autolearn(
+                pending[2], (pending[0], pending[1]), "discarded"
+            )
 
     # ------------------------------------------------------------------
     # Model unloading
@@ -935,6 +998,9 @@ class KeysayApp(QObject):
         else:
             self._loading_cancelled = True  # Stop any in-flight model loads
             self._cancel_autolearn()
+            # The pill is about to be hidden; a countdown nobody can see must
+            # not go on to save a rule behind the user's back.
+            self._discard_pending_rule()
             self._config.pill_x, self._config.pill_y = self._pill.save_position()
             self._config.save()
             self._poll_timer.stop()

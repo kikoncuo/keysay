@@ -1493,6 +1493,13 @@ class SettingsWindow(QDialog):
             mic_device=mic_data if mic_data is not None else -1,
             context_words=self._tag_input.get_tags(),
             replacements=self._replacements.get_pairs(),
+            # Carried, not read from a widget: this dialog rebuilds the whole
+            # Config from its controls, so any field without one is silently
+            # reset to its default. Auto-learned rules have no control (yet),
+            # and dropping them would erase everything the app has learned the
+            # first time the user touches any other setting.
+            learned_replacements=self._config.learned_replacements,
+            autolearn_enabled=self._config.autolearn_enabled,
             model_id=self._model_combo.currentData(),
             hotkey_keycode=hk_keycode,
             hotkey_name=hk_name,

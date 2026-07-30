@@ -90,6 +90,11 @@ class Config:
     language: str = "Auto-detect"
     context_words: list[str] = field(default_factory=list)
     replacements: list[list[str]] = field(default_factory=list)  # [[find, replace], ...]
+    # Rules auto-learned from the user's own edits, kept apart from the manual
+    # list above so the two are never confused: what the user typed in Settings
+    # is theirs, and what auto-learning wrote may be capped and evicted
+    # (keysay/autolearn/commit.py) without ever touching their rules.
+    learned_replacements: list[list[str]] = field(default_factory=list)
     model_id: str = "mlx-community/Qwen3-ASR-1.7B-4bit"
     hotkey_keycode: int = DEFAULT_HOTKEY_KEYCODE
     hotkey_name: str = DEFAULT_HOTKEY_NAME
@@ -160,8 +165,13 @@ class Config:
         learner's idempotence gate checks its rules with the same function
         that will later apply them.
 
+        Manual rules run first, so if both lists carry the same find-side the
+        user's own rule is the one that decides the output.
+
         Semantics: case-sensitive, pairs applied in order, whole words only
         (plain str.replace used to match substrings — the rule Luis→Lluis
         turned "Luisa" into "Lluisa").
         """
-        return apply_rules(text, self.replacements)
+        return apply_rules(
+            text, list(self.replacements) + list(self.learned_replacements)
+        )

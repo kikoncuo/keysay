@@ -6,6 +6,7 @@ main thread via a Qt signal. Touching a widget from the watcher thread
 segfaulted the app once already.
 """
 
+from .commit import commit_rule
 from .learner import (
     apply_rules,
     classify_rule,
@@ -17,6 +18,7 @@ from .learner import (
 __all__ = [
     "apply_rules",
     "classify_rule",
+    "commit_rule",
     "derive_rules",
     "merge_rules",
     "rule_kind",
