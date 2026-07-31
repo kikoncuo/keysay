@@ -7,10 +7,12 @@ segfaulted the app once already.
 """
 
 from .commit import commit_rule
+from .diag import set_sink as set_diag_sink
 from .learner import (
     apply_rules,
     classify_rule,
     derive_rules,
+    derive_rules_explained,
     merge_rules,
     rule_kind,
 )
@@ -20,6 +22,8 @@ __all__ = [
     "classify_rule",
     "commit_rule",
     "derive_rules",
+    "derive_rules_explained",
     "merge_rules",
     "rule_kind",
+    "set_diag_sink",
 ]

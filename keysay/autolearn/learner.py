@@ -144,13 +144,42 @@ def derive_rules(pasted: str, later: str) -> list[tuple[str, str]]:
     or [] when learning would be wrong (rewrite, insertion/deletion,
     punctuation-only edit, ambiguous or unsafe rule).
     """
+    rules, _gate = derive_rules_explained(pasted, later)
+    return rules
+
+
+def derive_rules_explained(
+    pasted: str, later: str
+) -> tuple[list[tuple[str, str]], str]:
+    """derive_rules, plus the NAME of the gate that rejected the edit.
+
+    The real implementation; derive_rules is the thin wrapper. Split this way
+    on purpose rather than duplicated into a diagnostic twin: a second copy of
+    these gates would drift from the one the app actually runs, and the whole
+    point of the name is to be believed.
+
+    The gate name is a fixed identifier, never anything derived from the user's
+    text — it is written to debug.log (see autolearn/diag.py). One of:
+
+      no-words     one side tokenised to nothing (the field was emptied — in
+                   Slack that is what pressing Enter to send does)
+      no-word-edit only punctuation or whitespace changed
+      span-mismatch  a replaced run of words changed length: a rewrite
+      unrelated-word a word was swapped for a different word, not corrected
+      rewrite-threshold  too little of the text survived the edit
+      insert-delete-only  words were added or removed, nothing was corrected
+      ambiguous    the same find-side maps to two replacements in one edit
+      idempotence  the candidate rules do not reproduce the edit exactly
+      unsafe-find  every candidate's find-side is a stopword or too short
+      ok           rules were derived
+    """
     p_words = _tokenize(pasted)
     l_words = _tokenize(later)
     if not p_words or not l_words:
-        return []
+        return [], "no-words"
     if p_words == l_words:
         # Punctuation/whitespace-only edit — not worth a rule.
-        return []
+        return [], "no-word-edit"
 
     # Align on folded forms so a pure accent/case fix still aligns as "equal"
     # and counts toward similarity instead of against it.
@@ -172,33 +201,33 @@ def derive_rules(pasted: str, later: str) -> list[tuple[str, str]]:
         elif tag == "replace":
             if (i2 - i1) != (j2 - j1):
                 # Unequal span sizes: can't form 1:1 word rules — rewrite.
-                return []
+                return [], "span-mismatch"
             for k in range(i2 - i1):
                 pw, lw = p_words[i1 + k], l_words[j1 + k]
                 sim = _char_similarity(_fold(pw), _fold(lw))
                 if sim < WORD_SIM_THRESHOLD:
                     # Word swapped for an unrelated word — content change,
                     # not a transcription fix. Don't learn anything.
-                    return []
+                    return [], "unrelated-word"
                 aligned += 1
                 candidates.append((pw, lw))
         # insert / delete: style or new content, never vocabulary — no rule.
 
     # Heavy-rewrite gate: too little of the text survived the edit.
     if aligned / max(len(p_words), len(l_words)) < TEXT_SIM_THRESHOLD:
-        return []
+        return [], "rewrite-threshold"
 
     if not candidates:
         # Only insertions/deletions happened (word added/removed, or a new
         # sentence typed after ours) — nothing to learn.
-        return []
+        return [], "insert-delete-only"
 
     # Deduplicate; a find mapping to two different replacements in the same
     # edit is ambiguous — refuse to learn.
     rule_map: dict[str, str] = {}
     for find, repl in candidates:
         if find in rule_map and rule_map[find] != repl:
-            return []
+            return [], "ambiguous"
         rule_map[find] = repl
 
     # Idempotence gate: the candidate set must fully explain the edit.
@@ -208,7 +237,7 @@ def derive_rules(pasted: str, later: str) -> list[tuple[str, str]]:
     # an unedited occurrence of the same word elsewhere in the text.
     reproduced = [rule_map.get(w, w) for w in p_words]
     if reproduced != l_words:
-        return []
+        return [], "idempotence"
 
     # Safety guard: drop rules whose find-side is a short/common word.
     rules = [
@@ -216,7 +245,7 @@ def derive_rules(pasted: str, later: str) -> list[tuple[str, str]]:
         for find, repl in rule_map.items()
         if find != repl and _find_side_is_safe(find)
     ]
-    return rules
+    return (rules, "ok") if rules else ([], "unsafe-find")
 
 
 def rule_kind(find: str, replace: str) -> str:

@@ -102,6 +102,7 @@ class KeysayApp(QObject):
 
         # Auto-learn: at most one watcher alive at a time (see _cancel_autolearn)
         self._autolearn_watcher = None
+        self._wire_autolearn_diagnostics()
         # The rule currently counting down on the pill: (find, replace, app).
         # It is only written to the config when the countdown expires, so this
         # is the whole of the feature's pending state.
@@ -158,6 +159,27 @@ class KeysayApp(QObject):
         with open(path, "a") as f:
             f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
             f.flush()
+
+    def _wire_autolearn_diagnostics(self):
+        """Send keysay.autolearn's diagnostics to the log that reaches disk.
+
+        keysay/autolearn/* reports through logger.debug, and the packaged .app
+        is never launched with --verbose, so __main__ installs no FileHandler
+        and every one of those lines was dropped. The watcher therefore ran
+        completely blind: a dictation that learned nothing left no evidence of
+        which step declined, and the first phase of real usage produced a
+        journal that did not exist.
+
+        A sink handed down rather than an import in the other direction: nothing
+        in keysay.autolearn may import app.py or PyQt6 (the watcher thread calls
+        into it, and touching Qt off the main thread segfaulted the app).
+        """
+        try:
+            from keysay.autolearn.diag import set_sink
+
+            set_sink(self._dbg)
+        except Exception as exc:
+            logger.debug("Auto-learn diagnostics not wired: %s", exc)
 
     def run(self) -> int:
         self._dbg("=== keysay starting ===")
@@ -849,12 +871,15 @@ class KeysayApp(QObject):
         password field or the Google Docs canvas.
         """
         if not getattr(self._config, "autolearn_enabled", True):
+            self._dbg("autolearn: off in settings")
             return
         try:
             from keysay.paste.paster import get_last_capture
 
             capture = get_last_capture()
             if capture is None:
+                # ax.capture already said which of its gates declined.
+                self._dbg("autolearn: no capture — not watching")
                 return
 
             from keysay.autolearn.ax import make_reader
@@ -880,6 +905,7 @@ class KeysayApp(QObject):
             self._dbg(f"autolearn: watching {app_name}")
         except Exception as exc:
             logger.debug("Auto-learn watcher not started: %s", exc)
+            self._dbg(f"autolearn: watcher not started ({type(exc).__name__})")
 
     def _cancel_autolearn(self):
         """Drop the current learning window. Safe to call when there is none."""

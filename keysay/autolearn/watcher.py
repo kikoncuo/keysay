@@ -19,6 +19,13 @@ The reader is injected rather than built here so the whole pipeline is testable
 without the Accessibility API — and so a target that cannot be read is simply a
 watcher that is never started.
 
+Every poll and every way a watch can end is reported through autolearn.diag,
+which app.py points at debug.log. Before that existed this loop reported
+through logger.debug, which the packaged app discards, so a watch that never
+fired left NO evidence: we could not tell a dead element from an unchanging
+window from a rejected edit. Lengths, booleans and gate names only — the window
+content is the user's document and never leaves this thread.
+
 KNOWN LIMITATION, to be judged from the journal this phase produces: firing on
 the first learnable change can catch a word mid-retype. If the user selects
 "Luis" and types "Lluis", the poll may land on "Ll", and ("Luis", "Ll") clears
@@ -35,7 +42,8 @@ import threading
 import time
 from typing import Callable
 
-from keysay.autolearn.learner import _fold, _tokenize, derive_rules
+from keysay.autolearn.diag import dbg
+from keysay.autolearn.learner import _fold, _tokenize, derive_rules_explained
 
 logger = logging.getLogger(__name__)
 
@@ -94,6 +102,25 @@ class EditWatcher(threading.Thread):
 
     def run(self) -> None:
         deadline = time.monotonic() + self._ceiling_s
+        started = time.monotonic()
+        polls = 0
+
+        def _end(reason: str) -> None:
+            """One line per watch, naming why it stopped.
+
+            Without this the only observable outcome was a journal line, so a
+            watch that ended for any of the other four reasons left no trace at
+            all and the four were indistinguishable.
+            """
+            dbg(
+                f"watch end: reason={reason} polls={polls} "
+                f"elapsed={time.monotonic() - started:.1f}s"
+            )
+
+        dbg(
+            f"watch start: pasted_len={len(self._pasted)} "
+            f"ceiling={self._ceiling_s:.0f}s poll={self._poll_interval_s:.1f}s"
+        )
 
         # The baseline is taken on the FIRST POLL, not at start: a Cmd+V into a
         # Chromium app is applied asynchronously (~0.6 s measured), so a
@@ -105,28 +132,48 @@ class EditWatcher(threading.Thread):
         while not self._cancel.is_set():
             remaining = deadline - time.monotonic()
             if remaining <= 0:
+                _end("ceiling")
                 return
             if self._cancel.wait(min(self._poll_interval_s, remaining)):
+                _end("cancelled")
                 return
 
             current = self._reader()
+            polls += 1
             if current is None:
-                # Element died, app quit, or the text became unreadable.
+                # Element died, app quit, or the text became unreadable. ax.py
+                # has already said which on its way out.
+                dbg(f"poll {polls}: read=None")
+                _end("unreadable")
                 return
 
             if baseline is None:
                 baseline = current
+                dbg(f"poll {polls}: baseline len={len(current)}")
                 continue
             if current == baseline:
+                dbg(f"poll {polls}: read=ok len={len(current)} changed=False")
                 continue
 
             try:
-                rules = rules_from_pasted(
-                    derive_rules(baseline, current), self._pasted
-                )
+                derived, gate = derive_rules_explained(baseline, current)
+                rules = rules_from_pasted(derived, self._pasted)
             except Exception as exc:
                 logger.debug("rule derivation failed: %s", exc)
+                dbg(f"poll {polls}: derivation raised {type(exc).__name__}")
+                _end("error")
                 return
+
+            # `gate` names which of the learner's gates rejected the edit;
+            # "not-in-pasted" is this module's own gate (rules_from_pasted),
+            # and it is the only one that can turn a derived rule into none.
+            if derived and not rules:
+                gate = "not-in-pasted"
+            dbg(
+                f"poll {polls}: read=ok len={len(current)} changed=True "
+                f"baseline_len={len(baseline)} derive={gate} "
+                f"rules={len(rules)}"
+            )
 
             if rules:
                 self._fired = True
@@ -134,8 +181,11 @@ class EditWatcher(threading.Thread):
                     self._on_rules(rules)
                 except Exception as exc:
                     logger.debug("autolearn callback failed: %s", exc)
+                _end("fired")
                 return
             # Changed but nothing learnable (the user typed a new sentence, or
             # is mid-word). Keep the ORIGINAL baseline — it is the state right
             # after our paste, and the finished edit still has to be derived
             # from that, not from a half-typed intermediate state.
+
+        _end("cancelled")

@@ -19,9 +19,17 @@ Measured facts that shaped it:
     next one — a 3 s blocking wait on the paste path is not affordable.
 
   - Google Docs renders text to a canvas: its web area exposes only zero-width
-    spaces (AXNumberOfCharacters <= 2) with an AXDescription of "Document
-    content". Nothing readable is ever there, so it is never watched — silently,
-    because there is nothing the user could do about it.
+    spaces with an AXDescription of "Document content". Nothing readable is ever
+    there, so it is never watched — silently, because there is nothing the user
+    could do about it.
+
+  - An empty Slack composer answers AXNumberOfCharacters with 1, and an empty
+    Chromium contenteditable with 0. Neither is a Google Docs signature; both
+    mean the paste has not landed yet. See is_google_docs / paste_is_visible.
+
+Every exit from capture(), and every failed read, is reported through
+autolearn.diag — the channel app.py points at debug.log. logger.debug is not
+enough: the packaged app installs no file handler, so this module ran blind.
 
 Privacy contract: reads are bounded as above, the text is returned to the
 watcher and held in memory for at most 20 s, and nothing read here is ever
@@ -36,6 +44,8 @@ from __future__ import annotations
 import logging
 from dataclasses import dataclass
 from typing import Callable
+
+from keysay.autolearn.diag import dbg
 
 logger = logging.getLogger(__name__)
 
@@ -63,10 +73,10 @@ _DEAD_ERRORS = frozenset({
 # Roles that must never be watched, whatever else they expose.
 _SECURE_ROLES = frozenset({"AXSecureTextField"})
 
-# Google Docs' canvas editor. The web area answers AXNumberOfCharacters with
-# 1-2 (zero-width spaces) no matter how long the document is.
+# Google Docs' canvas editor, identified by its web area's AXDescription. The
+# character count it reports is NOT a usable second signature — see
+# is_google_docs.
 _GDOCS_DESCRIPTIONS = ("document content",)
-_GDOCS_MAX_CHARS = 2
 
 
 def _ax():
@@ -262,18 +272,31 @@ def make_reader(capture: AXCapture) -> Callable[[], str | None]:
     """Build the zero-argument reader the watcher polls.
 
     Returns None for "stop watching": either the element died or its text can
-    no longer be read, and the watcher cannot tell those apart usefully.
+    no longer be read, and the watcher cannot tell those apart usefully — but
+    the log now can, which is the whole point of the three lines below.
+
+    An empty window stops the watch here while capture() accepts one. That is
+    not an inconsistency: at capture time an empty field means the paste has not
+    been applied yet (normal in Chromium, and the window is sized for it),
+    whereas a field that empties DURING a watch has lost our paste for good —
+    the user sent the Slack message, or closed the document.
     """
 
     def read() -> str | None:
         if not element_alive(capture.element):
+            dbg("read: element is gone (AXRole refused)")
             return None
         window = read_window(capture)
-        # An empty window means our paste is gone — nothing can be learned from
-        # it any more. This is not covered by the liveness probe: measured on
-        # TextEdit, closing the document leaves the element answering AXRole
-        # happily while AXNumberOfCharacters drops to 0.
-        return window or None
+        if window is None:
+            dbg("read: window unreadable (AXStringForRange failed)")
+            return None
+        if not window:
+            # Not covered by the liveness probe: measured on TextEdit, closing
+            # the document leaves the element answering AXRole happily while
+            # AXNumberOfCharacters drops to 0.
+            dbg("read: window empty (the field no longer holds any text)")
+            return None
+        return window
 
     return read
 
@@ -288,24 +311,53 @@ def is_secure(element) -> bool:
     return role in _SECURE_ROLES or subrole in _SECURE_ROLES
 
 
-def is_google_docs(element, pasted_len: int) -> bool:
+def is_google_docs(element) -> bool:
     """Detect the Google Docs canvas editor, which exposes no real text.
 
-    Two independent signatures, either is enough: the web area's AXDescription
-    is "Document content", and AXNumberOfCharacters is 1-2 (the zero-width
-    spaces Docs uses as a hidden input) regardless of document length. The
-    character count is only trusted when we pasted more than that ourselves,
-    so a genuinely tiny field is not mistaken for Docs.
+    Its web area answers AXDescription "Document content" and holds only the
+    zero-width spaces Docs uses as a hidden input, so there is never anything
+    readable there and it is never watched.
+
+    This used to accept a second signature — AXNumberOfCharacters <= 2 while we
+    pasted more than that — and that signature was wrong. MEASURED on this
+    machine: Slack's empty message composer answers AXNumberOfCharacters with 1
+    and an empty Chromium contenteditable answers 0. So every Electron or Chrome
+    target that had not applied our Cmd+V by the time capture() ran was filed as
+    the Google Docs canvas and dropped, silently and for good — while the run
+    that was about to become readable a few hundred ms later was exactly the run
+    we wanted.
+
+    Docs is now recognised by its description alone. If a Docs build ever hides
+    that too, the cost is one watcher reading two zero-width spaces for 20 s and
+    learning nothing, which the log names ("derive=no-words"); the cost of the
+    old signature was the whole feature in Slack.
     """
     desc = (_str_attr(element, "AXDescription") or "").casefold()
-    if any(marker in desc for marker in _GDOCS_DESCRIPTIONS):
-        return True
+    return any(marker in desc for marker in _GDOCS_DESCRIPTIONS)
+
+
+def paste_is_visible(element, pasted_len: int) -> bool:
+    """Is the text we just pasted in the field yet? REPORTED, never enforced.
+
+    A field holding fewer characters than we pasted cannot be holding our paste
+    — in a Chromium app that is the normal state for the first few hundred ms
+    after Cmd+V, since the keystroke is posted and applied asynchronously while
+    capture() runs on the paste path where it must not block.
+
+    It is deliberately not a reason to refuse the capture. The read window is
+    already sized to survive a caret that is one paste-length stale (see
+    window_bounds), so a capture taken this early still covers the text once it
+    lands, and the watcher's baseline is taken a second later anyway — by which
+    time it has. Refusing here would throw away a perfectly usable capture; that
+    is precisely the mistake is_google_docs used to make.
+
+    What it is for is the log: "capture ok but the field is shorter than the
+    paste" and "capture ok and the paste is already there" are different
+    situations, and a watch that then learns nothing means different things in
+    each.
+    """
     n_chars = _int_attr(element, "AXNumberOfCharacters")
-    return (
-        n_chars is not None
-        and n_chars <= _GDOCS_MAX_CHARS
-        and pasted_len > _GDOCS_MAX_CHARS
-    )
+    return n_chars is None or n_chars >= pasted_len
 
 
 def _enable_manual_accessibility(ax_app) -> None:
@@ -329,8 +381,14 @@ def capture(target_app, pasted_text: str) -> AXCapture | None:
     handful of AX round trips (~0.1 ms each) with no sleeps.
 
     Returns None when the field is secure, is the Google Docs canvas, exposes no
-    caret, or cannot be read yet (Electron before its tree exists — the
+    caret, or cannot be read at all (Electron before its tree exists — the
     AXManualAccessibility flag set here makes the *next* dictation work).
+
+    A field that is merely still EMPTY is captured anyway: see paste_is_visible.
+
+    Every one of those exits is reported through autolearn.diag. They all used
+    to look identical from outside: no capture, no watcher, no log line, and no
+    way to tell "password field" from "Slack had not applied the paste yet".
     """
     if not pasted_text:
         return None
@@ -343,6 +401,7 @@ def capture(target_app, pasted_text: str) -> AXCapture | None:
         if app is None:
             app = NSWorkspace.sharedWorkspace().frontmostApplication()
         if app is None:
+            dbg("capture: no target app")
             return None
 
         pid = app.processIdentifier()
@@ -352,17 +411,21 @@ def capture(target_app, pasted_text: str) -> AXCapture | None:
         ax_app = AXCreate(pid)
         err, element = _get(ax_app, "AXFocusedUIElement")
         if err != 0 or element is None:
+            dbg(f"capture: no focused element in {app_name} (err={err})")
             return None
 
         if is_secure(element):
+            dbg(f"capture: secure field in {app_name} — never watched")
             return None
-        if is_google_docs(element, len(pasted_text)):
+        if is_google_docs(element):
+            dbg(f"capture: Google Docs canvas in {app_name} — nothing readable")
             return None
 
         caret = caret_location(element)
         if caret is None:
             # No caret means no anchor for the bounded read, and a whole-value
             # read is not on the table. Nothing to watch.
+            dbg(f"capture: no caret in {app_name}")
             return None
 
         found = AXCapture(
@@ -372,11 +435,26 @@ def capture(target_app, pasted_text: str) -> AXCapture | None:
             bundle_id=bundle_id,
             app_name=app_name,
         )
-        if read_window(found) is None:
+        window = read_window(found)
+        if window is None:
+            # Electron before its tree exists. Nothing to anchor on, so this
+            # dictation is lost and the flag buys the next one.
+            dbg(
+                f"capture: window unreadable in {app_name} — "
+                f"enabling AXManualAccessibility"
+            )
             _enable_manual_accessibility(ax_app)
             return None
+        start, length = window_bounds(caret[0], len(pasted_text))
+        dbg(
+            f"capture: ok app={app_name} caret={caret[0]} "
+            f"pasted_len={len(pasted_text)} window=({start},{length}) "
+            f"window_len={len(window)} "
+            f"paste_visible={paste_is_visible(element, len(pasted_text))}"
+        )
         return found
 
     except Exception as exc:
         logger.debug("autolearn capture failed: %s", exc)
+        dbg(f"capture: raised {type(exc).__name__}")
         return None

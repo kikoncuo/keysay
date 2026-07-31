@@ -126,6 +126,18 @@ a = Analysis(
         'keysay.llm.presets',
         'keysay.paste',
         'keysay.paste.paster',
+        # Reached only through imports inside functions (app.py starts the
+        # watcher lazily, paster records the capture lazily). Static analysis
+        # does find them today — verified by reading the PYZ of a build — but a
+        # missing one here would take out auto-learn's diagnostics, which are
+        # the only evidence we have that any of it ran.
+        'keysay.autolearn',
+        'keysay.autolearn.ax',
+        'keysay.autolearn.commit',
+        'keysay.autolearn.diag',
+        'keysay.autolearn.journal',
+        'keysay.autolearn.learner',
+        'keysay.autolearn.watcher',
         'keysay.ui',
         'keysay.ui.theme',
         'keysay.ui.pill',
