@@ -183,6 +183,63 @@ def test_poll_verify_reports_unknown_when_reads_never_work():
     assert _with_fast_budget(lambda: paster._poll_verify(TEXT, lambda: None)) == "unknown"
 
 
+# --- the broken-app cache --------------------------------------------------
+
+class _FakeApp:
+    """Just enough NSRunningApplication for _insert_via_accessibility."""
+
+    def __init__(self, bundle):
+        self._bundle = bundle
+
+    def processIdentifier(self):  # noqa: N802
+        return 99999
+
+    def localizedName(self):  # noqa: N802
+        return "FakeApp"
+
+    def bundleIdentifier(self):  # noqa: N802
+        return self._bundle
+
+
+def test_known_broken_app_is_skipped_without_touching_ax():
+    # Once an app has been caught lying, the next paste must not pay the
+    # verification budget again — it should bail out before ANY AX call.
+    real_import_ax = paster._import_ax
+
+    def tripwire():
+        raise AssertionError("AX machinery touched despite known-broken app")
+
+    paster._import_ax = tripwire
+    paster._AX_INSERT_BROKEN.add("com.test.liar")
+    try:
+        assert paster._insert_via_accessibility(
+            "hola", target_app=_FakeApp("com.test.liar")) is False
+    finally:
+        paster._import_ax = real_import_ax
+        paster._AX_INSERT_BROKEN.discard("com.test.liar")
+
+
+def test_unknown_app_still_attempts_ax():
+    # The cache must only short-circuit apps that actually earned it. For
+    # everyone else the AX path runs — here _import_ax raising proves it was
+    # reached, and the function's blanket except turns that into False.
+    real_import_ax = paster._import_ax
+    reached = []
+
+    def tracer():
+        reached.append(True)
+        raise RuntimeError("stop here — reaching AX is the point")
+
+    paster._import_ax = tracer
+    try:
+        assert paster._insert_via_accessibility(
+            "hola", target_app=_FakeApp("com.test.honest")) is False
+        assert reached, "AX path was never attempted for an unknown app"
+    finally:
+        paster._import_ax = real_import_ax
+        paster._AX_INSERT_BROKEN.discard("com.test.honest")
+
+
 # --- plain runner ----------------------------------------------------------
 
 if __name__ == "__main__":

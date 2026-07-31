@@ -433,6 +433,96 @@ class _ReplacementsEditor(QWidget):
 
 
 # ---------------------------------------------------------------------------
+# Learned rules view
+# ---------------------------------------------------------------------------
+
+class _LearnedRulesView(QWidget):
+    """The auto-learned rules: deletable, never editable.
+
+    A learned rule records an edit the user actually made, so its value is
+    that it is a record — letting the user type into it would turn the record
+    into a guess. Anything they want to hand-tune belongs in Replacements;
+    this list only answers "what has keysay learned, and can I remove it".
+    """
+
+    changed = pyqtSignal()
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self._pairs: list[list[str]] = []
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(6)
+        self._rows_layout = QVBoxLayout()
+        self._rows_layout.setSpacing(6)
+        outer.addLayout(self._rows_layout)
+        self._empty_hint = QLabel("Rules keysay learns from your edits appear here.")
+        self._empty_hint.setFont(sans(11))
+        self._empty_hint.setStyleSheet(
+            f"color: {LT_TEXT_MUTED}; border: none; background: transparent;"
+        )
+        outer.addWidget(self._empty_hint)
+
+    def set_pairs(self, pairs: list[list[str]]) -> None:
+        self._pairs = [list(p) for p in pairs if len(p) == 2]
+        self._rebuild()
+
+    def get_pairs(self) -> list[list[str]]:
+        return [list(p) for p in self._pairs]
+
+    def clear_all(self) -> None:
+        if not self._pairs:
+            return
+        self._pairs = []
+        self._rebuild()
+        self.changed.emit()
+
+    def _remove(self, index: int) -> None:
+        del self._pairs[index]
+        self._rebuild()
+        self.changed.emit()
+
+    def _rebuild(self) -> None:
+        # Rows are plain labels rebuilt from self._pairs — the list itself is
+        # the model, so there is no layout-scraping to get out of sync.
+        while self._rows_layout.count():
+            item = self._rows_layout.takeAt(0)
+            if item.layout():
+                while item.layout().count():
+                    sub = item.layout().takeAt(0)
+                    if sub.widget():
+                        sub.widget().deleteLater()
+        self._empty_hint.setVisible(not self._pairs)
+        for i, (find, replace) in enumerate(self._pairs):
+            row = QHBoxLayout()
+            row.setSpacing(6)
+            fl = QLabel(find)
+            fl.setFont(mono(12))
+            fl.setStyleSheet(f"color: {LT_TEXT}; border: none; background: transparent;")
+            arrow = QLabel("→")
+            arrow.setFont(sans(13))
+            arrow.setStyleSheet(f"color: {LT_TEXT_MUTED};")
+            arrow.setFixedWidth(18)
+            arrow.setAlignment(Qt.AlignmentFlag.AlignCenter)
+            rl = QLabel(replace)
+            rl.setFont(mono(12))
+            rl.setStyleSheet(f"color: {LT_TEXT}; border: none; background: transparent;")
+            rm = QPushButton("×")
+            rm.setFixedSize(26, 26)
+            rm.setStyleSheet(f"""
+                QPushButton {{ color: {LT_TEXT_MUTED}; background: transparent; border: none; font-size: 15px; }}
+                QPushButton:hover {{ color: {LT_ACCENT}; }}
+            """)
+            rm.clicked.connect(lambda _checked=False, idx=i: self._remove(idx))
+            row.addWidget(fl)
+            row.addWidget(arrow)
+            row.addWidget(rl)
+            row.addStretch()
+            row.addWidget(rm)
+            self._rows_layout.addLayout(row)
+
+
+# ---------------------------------------------------------------------------
 # Sidebar button
 # ---------------------------------------------------------------------------
 
@@ -1115,6 +1205,58 @@ class SettingsWindow(QDialog):
         rep_l.addWidget(self._replacements)
         layout.addWidget(rep_card)
 
+        # Learned automatically
+        layout.addSpacing(4)
+        lr_row = QHBoxLayout()
+        lr_label = QLabel("Learned automatically")
+        lr_label.setFont(sans(13, QFont.Weight.DemiBold))
+        lr_label.setStyleSheet(f"color: {LT_TEXT};")
+        lr_row.addWidget(lr_label)
+        lr_row.addWidget(_info(
+            "When you correct a word within 20 seconds\n"
+            "of a dictation being pasted, keysay offers to\n"
+            "learn the fix — the pill shows it with a 5 s\n"
+            "countdown, and a click rejects it.\n\n"
+            "Accepted fixes become rules here and apply\n"
+            "to every future dictation. Respelled words\n"
+            "are also added to Context Words so the\n"
+            "recognizer itself improves."))
+        lr_row.addStretch()
+        layout.addLayout(lr_row)
+
+        lr_card = _card()
+        lr_l = QVBoxLayout(lr_card)
+        lr_l.setSpacing(10)
+        lr_l.setContentsMargins(16, 16, 16, 16)
+
+        al_row = QHBoxLayout()
+        al_desc = QLabel("Learn from my edits")
+        al_desc.setFont(sans(12))
+        al_desc.setStyleSheet(f"color: {LT_TEXT_SEC}; border: none; background: transparent;")
+        al_row.addWidget(al_desc)
+        al_row.addStretch()
+        self._autolearn_toggle = _Toggle()
+        self._autolearn_toggle.toggled.connect(self._auto_save)
+        al_row.addWidget(self._autolearn_toggle)
+        lr_l.addLayout(al_row)
+
+        self._learned_rules = _LearnedRulesView()
+        self._learned_rules.changed.connect(self._on_learned_rules_changed)
+        lr_l.addWidget(self._learned_rules)
+
+        self._learned_clear_btn = QPushButton("Clear all")
+        self._learned_clear_btn.setFont(sans(10))
+        self._learned_clear_btn.setFixedHeight(28)
+        self._learned_clear_btn.setStyleSheet(
+            f"QPushButton {{ background: {LT_INPUT_BG}; color: {LT_TEXT_SEC}; "
+            f"border: 1px solid {LT_BORDER}; border-radius: 4px; padding: 0 12px; }}"
+            f"QPushButton:hover {{ background: {LT_HOVER}; }}"
+        )
+        self._learned_clear_btn.clicked.connect(self._learned_rules.clear_all)
+        lr_l.addWidget(self._learned_clear_btn, alignment=Qt.AlignmentFlag.AlignRight)
+
+        layout.addWidget(lr_card)
+
         # Developer mode
         dev_card = _card()
         dev_l = QVBoxLayout(dev_card)
@@ -1482,6 +1624,30 @@ class SettingsWindow(QDialog):
         self._update_ram_bar()
         self._tag_input.set_tags(cfg.context_words)
         self._replacements.set_pairs(cfg.replacements)
+        self._autolearn_toggle.set_on(cfg.autolearn_enabled)
+        self._learned_rules.set_pairs(cfg.learned_replacements)
+        self._learned_clear_btn.setEnabled(bool(cfg.learned_replacements))
+
+    def _on_learned_rules_changed(self) -> None:
+        self._learned_clear_btn.setEnabled(bool(self._learned_rules.get_pairs()))
+        self._auto_save()
+
+    def refresh_learned(self, learned: list, context_words: list) -> None:
+        """Absorb a rule the app committed while this dialog is open.
+
+        The dialog rebuilds the whole Config from its widgets on every
+        auto-save, so a rule saved behind its back (the global hotkey still
+        works during exec()) would be erased the next time the user touched
+        any control. The app calls this right after a commit so the widgets —
+        and therefore the next rebuild — already contain it.
+        """
+        self._populating = True
+        self._learned_rules.set_pairs(learned)
+        self._tag_input.set_tags(context_words)
+        self._populating = False
+        self._learned_clear_btn.setEnabled(bool(learned))
+        self._config.learned_replacements = [list(p) for p in learned]
+        self._config.context_words = list(context_words)
 
     def _read_config(self) -> Config:
         hotkey_idx = self._hotkey_combo.currentIndex()
@@ -1493,13 +1659,8 @@ class SettingsWindow(QDialog):
             mic_device=mic_data if mic_data is not None else -1,
             context_words=self._tag_input.get_tags(),
             replacements=self._replacements.get_pairs(),
-            # Carried, not read from a widget: this dialog rebuilds the whole
-            # Config from its controls, so any field without one is silently
-            # reset to its default. Auto-learned rules have no control (yet),
-            # and dropping them would erase everything the app has learned the
-            # first time the user touches any other setting.
-            learned_replacements=self._config.learned_replacements,
-            autolearn_enabled=self._config.autolearn_enabled,
+            learned_replacements=self._learned_rules.get_pairs(),
+            autolearn_enabled=self._autolearn_toggle.is_on(),
             model_id=self._model_combo.currentData(),
             hotkey_keycode=hk_keycode,
             hotkey_name=hk_name,

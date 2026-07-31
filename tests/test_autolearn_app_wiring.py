@@ -18,6 +18,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from PyQt6.QtCore import QObject
+
 import keysay.autolearn.journal as journal
 from keysay.app import KeysayApp
 from keysay.config import Config
@@ -42,6 +44,13 @@ class Harness:
 
     def __init__(self):
         self.app = KeysayApp.__new__(KeysayApp)
+        # Initialize the QObject base only — KeysayApp.__init__ stays skipped
+        # (see module docstring), but the slots under test emit signals
+        # (_sig_learned_committed), and PyQt refuses to emit on an instance
+        # whose QObject.__init__ never ran. With no connections the emit is a
+        # no-op, which is exactly what the real app does when Settings is
+        # closed.
+        QObject.__init__(self.app)
         self.app._pending_rule = None
         self.app._autolearn_watcher = None
         self.app._config = Config()

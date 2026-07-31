@@ -31,6 +31,10 @@ class KeysayApp(QObject):
     # derived rules onto the main thread — the watcher must never touch a
     # widget itself (that segfaulted the app during development).
     _sig_autolearn_rules = pyqtSignal(list, str)
+    # A rule was committed. Only the open Settings dialog cares: it rebuilds
+    # Config from its widgets on every auto-save, so without this it would
+    # erase a rule saved while it was open. (learned_replacements, context_words)
+    _sig_learned_committed = pyqtSignal(list, list)
 
     def __init__(self):
         super().__init__()
@@ -860,6 +864,10 @@ class KeysayApp(QObject):
             return
         logger.info("Auto-learn saved %r → %r", find, replace)
         self._journal_autolearn(app_name, (find, replace), "saved")
+        self._sig_learned_committed.emit(
+            [list(p) for p in self._config.learned_replacements],
+            list(self._config.context_words),
+        )
 
     @pyqtSlot()
     def _on_learn_cancelled(self):
@@ -924,8 +932,10 @@ class KeysayApp(QObject):
         dialog.settings_changed.connect(self._apply_settings)
         dialog.quit_requested.connect(self._quit)
         self._sig_history_updated.connect(dialog.refresh_history)
+        self._sig_learned_committed.connect(dialog.refresh_learned)
         dialog.exec()
         self._sig_history_updated.disconnect(dialog.refresh_history)
+        self._sig_learned_committed.disconnect(dialog.refresh_learned)
         # Re-assert pill window level after dialog closes
         if self._pill.isVisible() and hasattr(self._pill, '_ns_window') and self._pill._ns_window:
             try:

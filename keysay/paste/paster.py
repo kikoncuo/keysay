@@ -251,6 +251,16 @@ def _poll_verify(text: str, reader, before: str | None = None) -> str:
         time.sleep(_VERIFY_POLL_S)
 
 
+# Apps where an AX insert reported success while inserting nothing. The
+# Chromium lie is a property of the app, not of the moment, so once it has
+# been caught every later AX attempt there would spend the full verification
+# budget (~0.5 s, on the Qt main thread) only to fall back to Cmd+V again —
+# a half-second freeze added to every paste into Chrome or Slack. Remember
+# the bundle and skip straight to the fallback. Session-scoped on purpose:
+# an app update between launches could fix its accessibility tree.
+_AX_INSERT_BROKEN: set[str] = set()
+
+
 def _insert_via_accessibility(text: str, target_app=None) -> bool:
     """Try to insert text at the cursor using the Accessibility API.
 
@@ -259,18 +269,27 @@ def _insert_via_accessibility(text: str, target_app=None) -> bool:
     """
     try:
         from AppKit import NSWorkspace
-        AXCreate, AXCopy, AXSet = _import_ax()
 
         # Use target app if provided, otherwise try frontmost
         if target_app is not None:
-            pid = target_app.processIdentifier()
-            app_name = target_app.localizedName() or "unknown"
+            running = target_app
         else:
-            app = NSWorkspace.sharedWorkspace().frontmostApplication()
-            if app is None:
+            running = NSWorkspace.sharedWorkspace().frontmostApplication()
+            if running is None:
                 return False
-            pid = app.processIdentifier()
-            app_name = app.localizedName() or "unknown"
+        pid = running.processIdentifier()
+        app_name = running.localizedName() or "unknown"
+        try:
+            bundle_id = running.bundleIdentifier()
+        except Exception:
+            bundle_id = None
+
+        if bundle_id and bundle_id in _AX_INSERT_BROKEN:
+            _dbg(f"AX: skipping insert in {app_name} — read-back already "
+                 f"caught {bundle_id} claiming success without inserting")
+            return False
+
+        AXCreate, AXCopy, AXSet = _import_ax()
 
         _dbg(f"AX: targeting {app_name} (pid={pid})")
 
@@ -319,6 +338,8 @@ def _insert_via_accessibility(text: str, target_app=None) -> bool:
                 # duplicate the text and put the copy in the wrong place. Cmd+V
                 # inserts at the caret and is the safe fallback.
                 _dbg(f"AX: AXSelectedText lied (err=0, nothing inserted) in {app_name}")
+                if bundle_id:
+                    _AX_INSERT_BROKEN.add(bundle_id)
                 return False
 
         # Try setting AXValue directly as alternative (some fields support this)
@@ -340,6 +361,8 @@ def _insert_via_accessibility(text: str, target_app=None) -> bool:
                     _dbg(f"AX: insertion OK via AXValue in {app_name}")
                     return True
                 _dbg(f"AX: AXValue set reported success but text is absent in {app_name}")
+                if bundle_id:
+                    _AX_INSERT_BROKEN.add(bundle_id)
                 return False
 
         _dbg(f"AX: all methods failed for {app_name} (role={role_str})")
