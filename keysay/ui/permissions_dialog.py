@@ -106,6 +106,14 @@ class PermissionsDialog(QDialog):
         self._missing = list(missing)
         self._cards: dict[str, dict] = {}  # key -> {dot, btn, desc_label, granted}
 
+        # Granting a permission to a running app makes macOS terminate it, and
+        # only a fresh launch picks the grant up. Showing this dialog is the
+        # one thing that reliably precedes that, so it is what arms the
+        # relaunch-on-SIGTERM — without it, `kill` would resurrect the app too.
+        from keysay.relaunch import expect_reopen
+
+        expect_reopen(f"permissions dialog shown for {', '.join(missing)}")
+
         outer = QVBoxLayout(self)
         outer.setSpacing(16)
         outer.setContentsMargins(28, 24, 28, 24)
@@ -353,24 +361,17 @@ class PermissionsDialog(QDialog):
         else — the app vanished and the user had to find it again, which reads
         as a crash at exactly the moment they expect it to come back.
 
-        The relaunch has to outlive this process, so it is handed to a detached
-        shell that waits for exit before reopening. `open -n` forces a new
-        instance rather than reactivating the one that is shutting down.
+        This used to be `sleep 2; open -n`, which had two ways to go wrong:
+        the sleep is a guess (unloading three MLX models can take longer than
+        2 s) and -n starts a second instance regardless. When it fired early
+        the new copy would now lose the single-instance lock and exit, leaving
+        no keysay at all. relaunch.reopen_after_exit waits for this pid instead
+        of guessing, and never passes -n.
         """
         self._poll_timer.stop()
-        target = _bundle_path()
-        try:
-            if target:
-                cmd = f'sleep 2; open -n "{target}"'
-            else:
-                # Running from source: re-exec the same interpreter and module.
-                import shlex
-                exe = shlex.quote(sys.executable)
-                cmd = f'sleep 2; {exe} -m keysay'
-            subprocess.Popen(["/bin/sh", "-c", cmd], start_new_session=True,
-                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        except Exception as exc:
-            logger.error("Relaunch failed, quitting without reopening: %s", exc)
+        from keysay.relaunch import reopen_after_exit
+
+        reopen_after_exit(source_fallback=True)
         self._quit_app()
 
     @staticmethod
@@ -396,16 +397,6 @@ class PermissionsDialog(QDialog):
         subprocess.Popen([
             "open", "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent"
         ])
-
-
-def _bundle_path() -> str | None:
-    """Path to the enclosing .app bundle, or None when running from source."""
-    import os
-    exe = os.path.realpath(sys.executable)
-    marker = ".app/Contents/"
-    if marker in exe:
-        return exe[: exe.index(marker) + len(".app")]
-    return None
 
 
 def _is_bundled_app() -> bool:

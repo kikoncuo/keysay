@@ -108,7 +108,11 @@ a = Analysis(
         'keysay.config',
         'keysay.history',
         'keysay.models',
+        'keysay.relaunch',
         'keysay.screenshot',
+        # Imported inside main() before anything else; if the freeze misses it
+        # the guard raises at startup instead of preventing a second instance.
+        'keysay.single_instance',
         'keysay.asr',
         'keysay.asr.engine',
         'keysay.audio',

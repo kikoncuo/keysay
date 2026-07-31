@@ -80,23 +80,73 @@ def main():
 
     # -- GUI mode (default) -------------------------------------------------
     if not args.no_gui:
-        import atexit, signal, subprocess, os
+        import atexit, signal, os
 
-        # Find .app bundle path (for relaunch after macOS "Quit & Reopen")
-        _bundle_path = None
-        if getattr(sys, 'frozen', False):
-            exe = os.path.realpath(sys.executable)
-            idx = exe.find('.app/Contents/')
-            if idx > 0:
-                _bundle_path = exe[:idx + 4]
+        from keysay import relaunch, single_instance
 
-        # Only relaunch when macOS sends SIGTERM ("Quit & Reopen")
+        # One hotkey listener per machine. Two instances each grabbed the
+        # hotkey and each pasted, which is how a single dictation landed twice
+        # in Slack. See keysay/single_instance.py for why it is an flock.
+        lock = None
+        if not os.environ.get("KEYSAY_ALLOW_MULTIPLE"):
+            lock = single_instance.acquire()
+            if lock is None:
+                # Exiting without a word looks like a crash to whoever just
+                # double-clicked the icon, so hand them the copy that is
+                # already running.
+                single_instance.activate_running_instance()
+                logger.info("keysay is already running (pid %s).",
+                            single_instance.read_lock_pid())
+                return
+            atexit.register(lock.release)
+
+        # Set by the SIGTERM handler. A handler cannot see the sender (Darwin
+        # has no sigwaitinfo, so no si_pid), so this alone cannot tell macOS's
+        # "Quit & Reopen" from a plain `kill` — the two conditions below are
+        # what keeps an ordinary kill from resurrecting the app.
         _sigterm_received = False
+        # Logout, restart and shut down SIGTERM every running app. Coming back
+        # from the dead during a shutdown is never what was meant.
+        _powering_off = False
+
+        def _note_power_off(_notification=None):
+            nonlocal _powering_off
+            _powering_off = True
+
+        try:
+            from AppKit import NSWorkspace
+            # Kept in this frame on purpose: the observer token has to outlive
+            # the call or the notification is never delivered.
+            _power_off_observer = (
+                NSWorkspace.sharedWorkspace().notificationCenter()
+                .addObserverForName_object_queue_usingBlock_(
+                    "NSWorkspaceWillPowerOffNotification", None, None,
+                    lambda note: _note_power_off()))
+        except Exception as exc:
+            logger.debug("Power-off observer unavailable: %s", exc)
 
         def _relaunch():
-            if _sigterm_received and _bundle_path and os.path.isdir(_bundle_path):
-                subprocess.Popen(['open', '-n', _bundle_path])
+            """Reopen when macOS terminated us for a permission change.
 
+            The reopen itself lives in keysay/relaunch.py — it is shared with
+            the dialog's "Quit & Reopen" button and no longer uses `open -n`,
+            which is what allowed two instances to be alive at once.
+
+            Everything here is about NOT firing: a SIGTERM is also what a plain
+            `kill`, a logout and a shutdown look like, and each of those means
+            "stay gone". Only a session in which keysay put a permissions
+            dialog on screen can plausibly end in a TCC-driven restart.
+            """
+            if not _sigterm_received or _powering_off:
+                return
+            if os.environ.get("KEYSAY_NO_RELAUNCH"):
+                return
+            if not relaunch.reopen_expected():
+                return
+            relaunch.reopen_after_exit()
+
+        # atexit order against lock.release does not matter: the spawned shell
+        # waits for this pid to die, and the kernel drops the flock when it does.
         atexit.register(_relaunch)
 
         def _handle_term(signum, frame):
@@ -106,6 +156,10 @@ def main():
             qapp = QApplication.instance()
             if qapp:
                 qapp.quit()
+            else:
+                # SIGTERM before the event loop exists. Without this the signal
+                # is swallowed and the process cannot be killed politely at all.
+                sys.exit(0)
 
         signal.signal(signal.SIGTERM, _handle_term)
 
@@ -114,6 +168,24 @@ def main():
         sys.exit(app.run())
 
     # -- Terminal mode (--no-gui) -------------------------------------------
+    # Same guard as the GUI path: this mode installs a hotkey listener and
+    # pastes too, so running it beside the .app produced the same double paste.
+    # KEYSAY_ALLOW_MULTIPLE is the escape hatch for developing against a copy
+    # that is already running.
+    import atexit
+    import os
+
+    from keysay import single_instance
+
+    if not os.environ.get("KEYSAY_ALLOW_MULTIPLE"):
+        cli_lock = single_instance.acquire()
+        if cli_lock is None:
+            print(f"keysay is already running (pid "
+                  f"{single_instance.read_lock_pid()}). Quit it first, or set "
+                  f"KEYSAY_ALLOW_MULTIPLE=1 to run a second copy anyway.")
+            return
+        atexit.register(cli_lock.release)
+
     cfg = Config.load()
     if args.model:
         cfg.model_id = args.model
