@@ -14,12 +14,18 @@ nothing from the rest of keysay and nothing from PyQt6 (see the package
 docstring — the watcher thread calls into here, and touching Qt off the main
 thread segfaulted the app).
 
-Privacy contract, which is stricter than the journal's: these lines land in a
-file the user never sees and may be pasted into a bug report, so they carry
-LENGTHS, BOOLEANS, COUNTS and GATE NAMES only. No window content, no document
-text, ever. The one exception is a derived rule pair, which the journal already
-records for the same reason: it is the smallest thing that can still say
-whether the derivation was right.
+Privacy contract for the lines THIS module emits, which is stricter than the
+journal's: they carry LENGTHS, BOOLEANS, COUNTS and GATE NAMES only. No window
+content, no document text, ever. The one exception is a derived rule pair,
+which the journal already records for the same reason: it is the smallest thing
+that can still say whether the derivation was right.
+
+That contract covers the ``[autolearn]`` lines and nothing else. debug.log as a
+whole is NOT safe to paste anywhere: app.py has written up to 80 characters of
+each transcription to the same file since long before this module existed
+(``TRANSCRIBE result``, ``PASTE: ... text=``). Anyone about to share the file
+has to read it first — the guarantee here is that auto-learn adds nothing to
+that problem, not that the problem is gone.
 """
 
 from __future__ import annotations
@@ -36,10 +42,13 @@ logger = logging.getLogger(__name__)
 # called from paster on the paste path.
 _sink: Callable[[str], None] | None = None
 
-# The watcher thread and the Qt main thread both write. The sink app.py hands
-# us opens the file per call with no lock of its own, so serialise here — an
-# interleaved diagnostic line is worse than no line, because it reads as a
-# different fact.
+# The watcher thread and the Qt main thread both call dbg(), and the sink
+# app.py hands us opens the file per call with no lock of its own, so serialise
+# the calls that come through HERE. It is not a guarantee about the file: the
+# same sink is called directly from app.py, and paster.py and
+# single_instance.py have writers of their own. What keeps those from tearing
+# is that each line is one small write to a descriptor opened O_APPEND, not
+# this lock.
 _lock = threading.Lock()
 
 

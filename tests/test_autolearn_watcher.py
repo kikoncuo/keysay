@@ -192,6 +192,37 @@ def test_dead_on_the_first_read_stops_immediately():
     assert got.calls == []
 
 
+# --- the paste that has not landed yet -------------------------------------
+
+def test_an_empty_read_waits_instead_of_ending_the_watch():
+    """"" is "readable, but our paste is not there yet" — keep polling.
+
+    MEASURED: a Chromium Cmd+V is applied ~0.6 s after the keystroke and the
+    first poll is at 1.0 s, so a cold Slack composer can still be empty on poll
+    1. Ending there (which is what an empty read used to do) means auto-learn
+    can never fire in Slack at all.
+    """
+    pasted = "tell Luis about it"
+    reader = FakeReader(["", "", pasted, "tell Lluis about it"])
+    got = Collector()
+    _run(EditWatcher(pasted, reader, got, POLL, CEILING))
+    assert got.calls == [[("Luis", "Lluis")]], got.calls
+
+
+def test_an_empty_read_never_becomes_the_baseline():
+    """The reason "" cannot simply be compared like any other window.
+
+    With "" as the baseline, our own paste reads as an insertion on the next
+    poll, and every real edit afterwards is derived against the wrong starting
+    text — no rule could ever come out.
+    """
+    pasted = "tell Luis about it"
+    reader = FakeReader(["", pasted])
+    got = Collector()
+    _run(EditWatcher(pasted, reader, got, POLL, CEILING))
+    assert got.calls == [], "an arriving paste is not an edit"
+
+
 def test_ceiling_stops_the_watcher():
     pasted = "tell Luis about it"
     reader = FakeReader([pasted])

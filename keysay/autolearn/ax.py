@@ -271,18 +271,33 @@ def read_window(capture: AXCapture) -> str | None:
 def make_reader(capture: AXCapture) -> Callable[[], str | None]:
     """Build the zero-argument reader the watcher polls.
 
-    Returns None for "stop watching": either the element died or its text can
-    no longer be read, and the watcher cannot tell those apart usefully — but
-    the log now can, which is the whole point of the three lines below.
+    Three return values, and the watcher treats each differently:
 
-    An empty window stops the watch here while capture() accepts one. That is
-    not an inconsistency: at capture time an empty field means the paste has not
-    been applied yet (normal in Chromium, and the window is sized for it),
-    whereas a field that empties DURING a watch has lost our paste for good —
-    the user sent the Slack message, or closed the document.
+      * text   — a window to compare;
+      * ""     — nothing there YET; poll again (see below);
+      * None   — stop watching, for good.
+
+    An empty window means opposite things before and after the first successful
+    read. The first poll happens at POLL_INTERVAL_S = 1.0 s and a Chromium Cmd+V
+    is applied asynchronously ~0.6 s after the keystroke (measured, see
+    watcher.py) — margin enough on a warm composer, not obviously enough on a
+    cold one. Treating that first empty read as terminal, which this reader used
+    to do, ends the watch at poll 1 and auto-learn can never fire in Slack.
+    Once text HAS been seen, an empty window is the opposite situation: the
+    field lost our paste (the user sent the message, or closed the document) and
+    no later poll can recover it.
+
+    Returning None for a dead element or a failed read is unchanged: the watcher
+    cannot tell those apart usefully — but the log now can, which is the whole
+    point of the four lines below.
     """
+    # Closure state rather than a flag on the capture: the capture is a record
+    # of the paste and outlives no more than one reader, but it is also handed
+    # around (paster keeps it), and this is nobody else's business.
+    seen_text = False
 
     def read() -> str | None:
+        nonlocal seen_text
         if not element_alive(capture.element):
             dbg("read: element is gone (AXRole refused)")
             return None
@@ -291,11 +306,15 @@ def make_reader(capture: AXCapture) -> Callable[[], str | None]:
             dbg("read: window unreadable (AXStringForRange failed)")
             return None
         if not window:
+            if not seen_text:
+                dbg("read: window still empty — the paste has not landed yet")
+                return ""
             # Not covered by the liveness probe: measured on TextEdit, closing
             # the document leaves the element answering AXRole happily while
             # AXNumberOfCharacters drops to 0.
             dbg("read: window empty (the field no longer holds any text)")
             return None
+        seen_text = True
         return window
 
     return read

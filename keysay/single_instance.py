@@ -16,9 +16,22 @@ the owner's pid as its content. Why this mechanism, for a PyInstaller .app:
   bricked startup, worse than the bug being fixed.
 * it needs no process scan. The bundle's helper children run the SAME
   executable path, so `ps | grep keysay` counts several processes for a single
-  instance and would refuse a legitimate launch. Those children are invisible
-  to the lock: they never call acquire(), and a descriptor inherited across
-  fork shares our open file description rather than competing with it.
+  instance and would refuse a legitimate launch. Those children never call
+  acquire(), and they are all spawned through subprocess, i.e. fork+exec, so
+  FD_CLOEXEC drops the descriptor at the exec and the lock dies with us.
+
+The exec half of that matters and is not a detail. A child that inherits the
+descriptor across a BARE fork shares our open file description, and an flock
+lives on the description, not the process — so the lock stays held after we die
+and the next launch is refused until that child exits. MEASURED: parent
+acquires, forks, exits; the next acquire() is refused. That is the permanently
+bricked startup this module exists to avoid, so nothing keysay runs may fork
+without exec while holding this lock. Today nothing does: keysay/ contains no
+os.fork, os.exec*, os.posix_spawn or multiprocessing, only subprocess, and the
+bundle is PyInstaller onedir, whose bootloader does not fork. The dependencies
+are not silent either — a packaged run spawns a multiprocessing.resource_tracker
+(observed in a frozen build's stderr) — but that one re-execs the interpreter,
+which is exactly the case FD_CLOEXEC covers.
 
 The pid in the file is deliberately NOT the authority. It exists so a duplicate
 launch can bring the live instance to the front instead of vanishing silently,
@@ -84,6 +97,36 @@ def read_lock_pid(lock_path: str = LOCK_PATH) -> int | None:
             return int(f.read().strip())
     except (OSError, ValueError):
         return None
+
+
+# How long a refused launch waits for the winner to record its pid. acquire()
+# takes the flock and writes the pid as two separate steps, so a launch that
+# loses the race in that gap reads whatever the file still holds — usually the
+# pid of a PREVIOUS run, long dead. It costs twice: debug.log is the one channel
+# a future double-paste report is read from, and activate_running_instance()
+# gives up on a dead pid, so the user's double-click brings nothing forward.
+# The gap is two syscalls wide; half a second is far more than it needs, and it
+# is only ever paid by a process that is about to exit anyway.
+_HOLDER_WAIT_S = 0.5
+_HOLDER_POLL_S = 0.01
+
+
+def wait_for_lock_pid(lock_path: str = LOCK_PATH,
+                      timeout_s: float = _HOLDER_WAIT_S) -> int | None:
+    """The pid of the LIVE instance holding the lock, or None if none appears.
+
+    A dead pid in the file is treated as "not written yet" rather than as an
+    answer: the only situation this is called in is one where somebody else
+    definitely holds the lock, so a dead pid can only be a stale record.
+    """
+    deadline = time.monotonic() + timeout_s
+    while True:
+        pid = read_lock_pid(lock_path)
+        if pid is not None and pid != os.getpid() and _pid_alive(pid):
+            return pid
+        if time.monotonic() >= deadline:
+            return None
+        time.sleep(_HOLDER_POLL_S)
 
 
 class InstanceLock:
@@ -160,7 +203,9 @@ def acquire(lock_path: str = LOCK_PATH) -> InstanceLock | None:
     except OSError as exc:
         if exc.errno in (errno.EWOULDBLOCK, errno.EAGAIN, errno.EACCES):
             os.close(fd)
-            _dbg(f"duplicate launch refused — pid {read_lock_pid(lock_path)} "
+            holder = wait_for_lock_pid(lock_path)
+            _dbg(f"duplicate launch refused — "
+                 f"{'pid ' + str(holder) if holder else 'an unnamed instance'} "
                  f"holds the lock", lock_path)
             return None
         # flock is unsupported here (some network filesystems answer ENOTSUP).
@@ -196,9 +241,13 @@ def activate_running_instance(lock_path: str = LOCK_PATH) -> bool:
     Targets the recorded pid through NSRunningApplication rather than
     `open <bundle>`: activating a pid cannot start a process, so a duplicate
     launch can never bounce back into launching yet another copy.
+
+    Waits out the flock/pid-write gap (see wait_for_lock_pid) rather than
+    reading once: the pid on disk in that gap belongs to a previous run, and
+    activating a dead pid is the silent launch this function exists to prevent.
     """
-    pid = read_lock_pid(lock_path)
-    if pid is None or pid == os.getpid() or not _pid_alive(pid):
+    pid = wait_for_lock_pid(lock_path)
+    if pid is None:
         return False
     try:
         from AppKit import (

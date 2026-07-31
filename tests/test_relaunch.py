@@ -5,8 +5,12 @@ an atexit hook armed by ANY SIGTERM. That is how two keysay processes ended up
 alive at once, each with a hotkey listener, pasting every dictation twice.
 
 Two properties are locked down here: the command never contains -n and never
-launches before the old process is gone, and the arming flag is only set by
-something that genuinely precedes a TCC restart.
+launches before the old process is gone, and the relaunch only fires for
+something that genuinely looks like a TCC restart. There are two discriminators
+for that second part, because the first one alone missed the commonest case —
+an app with every permission already granted never shows the dialog that arms
+it, and that is exactly the app the user removes and re-adds in System
+Settings.
 
 Runs under the offscreen QPA — one test builds the real PermissionsDialog,
 which is where the arming happens.
@@ -155,6 +159,71 @@ def test_arming_sticks():
     relaunch._reopen_expected = False
     expect_reopen("test")
     assert reopen_expected() is True
+
+
+def test_a_grant_that_changed_under_us_arms_the_relaunch_with_no_dialog():
+    """The hole the dialog-only discriminator left, and the regression it was.
+
+    A fully-permitted keysay never builds the permissions dialog (check_and_prompt
+    returns early when nothing is missing), so nothing was ever armed — and that
+    is the steady state, every run after the first. The user then performs the
+    documented ritual (System Settings > Accessibility, remove with (–), add
+    with (+)), macOS SIGTERMs the app for the TCC change, and it stayed dead.
+    """
+    relaunch._reopen_expected = False
+    relaunch.note_accessibility(True)
+    assert relaunch.accessibility_changed(lambda: False) is True
+
+
+def test_regaining_a_grant_counts_as_a_change_too():
+    # The other half of the same ritual: re-adding kills the app a second time.
+    relaunch.note_accessibility(False)
+    assert relaunch.accessibility_changed(lambda: True) is True
+
+
+def test_an_unchanged_grant_is_not_a_reason_to_come_back():
+    # This is what keeps a plain `kill` from resurrecting an app that never
+    # showed the dialog: nothing about the permissions moved.
+    relaunch.note_accessibility(True)
+    assert relaunch.accessibility_changed(lambda: True) is False
+
+
+def test_no_snapshot_makes_no_claim():
+    relaunch._accessibility_at_start = None
+    assert relaunch.accessibility_changed(lambda: True) is False
+
+
+def test_a_trust_read_that_fails_is_not_read_as_a_change():
+    # The exit hook must not resurrect the app because the AX API refused to
+    # answer while the process was on its way out.
+    relaunch.note_accessibility(True)
+
+    def broken():
+        raise OSError("AX API unavailable")
+
+    assert relaunch.accessibility_changed(broken) is False
+
+
+def test_a_fully_permitted_startup_still_records_the_baseline():
+    """check_and_prompt is the only place that already reads the grant.
+
+    Without the snapshot taken there, accessibility_changed can never answer
+    anything but False and the regression above comes straight back.
+    """
+    from keysay.ui import permissions_dialog as pd
+
+    real = (pd.check_accessibility, pd.check_microphone, pd.check_screen_recording)
+    pd.check_accessibility = lambda: True
+    pd.check_microphone = lambda: True
+    pd.check_screen_recording = lambda: True
+    relaunch._accessibility_at_start = None
+    try:
+        assert pd.check_and_prompt() is True, "nothing missing: no dialog"
+        assert relaunch._accessibility_at_start is True
+        assert relaunch.accessibility_changed(lambda: False) is True
+    finally:
+        (pd.check_accessibility, pd.check_microphone,
+         pd.check_screen_recording) = real
 
 
 def test_showing_the_permissions_dialog_arms_the_relaunch():

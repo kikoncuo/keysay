@@ -20,6 +20,25 @@ Two rules follow, and this module exists so both callers obey them:
   what -n was working around — and the single-instance lock would turn an
   early replacement into no app at all.
 
+Whether the SIGTERM path fires at all is decided by two discriminators kept
+here: expect_reopen (a permissions dialog was shown) and accessibility_changed
+(the grant is not what it was at startup). What they honestly buy, so nobody
+reads more into them than is there:
+
+* a plain `kill` of a source run never reopens anything — there is no bundle,
+  and reopen_after_exit refuses without one;
+* a plain `kill` of the packaged app stays dead only in a session that neither
+  showed the dialog nor saw a grant change. Arming is permanent once set, and
+  every rebuild changes the code signature, which makes AXIsProcessTrusted
+  false, which shows the dialog — so in the session a developer works in
+  straight after a build, `kill` DOES bring keysay back. `kill -9`, or Quit
+  from the tray, is what stops it for good.
+
+That resurrection is a nuisance, never BUG A: the reopen waits for this pid to
+die and uses plain `open`, and single_instance.py refuses a second copy anyway.
+Failing to come back after a real permission change is the expensive direction,
+so both discriminators are ORed and both err towards firing.
+
 Stdlib only, no PyQt: the atexit hook that calls this runs after Qt is gone.
 """
 
@@ -28,6 +47,7 @@ import os
 import shlex
 import subprocess
 import sys
+from typing import Callable
 
 logger = logging.getLogger(__name__)
 
@@ -59,6 +79,58 @@ def expect_reopen(reason: str) -> None:
 def reopen_expected() -> bool:
     """Has anything in this session made a TCC-driven restart plausible?"""
     return _reopen_expected
+
+
+# Accessibility trust as it was at startup, or None when nobody recorded it.
+_accessibility_at_start: bool | None = None
+
+
+def note_accessibility(trusted: bool) -> None:
+    """Snapshot the Accessibility grant at startup, for accessibility_changed."""
+    global _accessibility_at_start
+    _accessibility_at_start = bool(trusted)
+
+
+def accessibility_changed(read_trusted: Callable[[], bool] | None = None) -> bool:
+    """Did the Accessibility grant change while we were running?
+
+    The second discriminator, and the one that covers the case expect_reopen
+    cannot. expect_reopen is armed by the permissions dialog, which is only
+    built when a permission was MISSING at startup — so in the steady state
+    (everything already granted, no dialog, which is every run after the first)
+    nothing was armed, and the user performing the documented ritual "remove
+    keysay with (–) and add it again with (+)" got a SIGTERM from macOS and an
+    app that stayed dead.
+
+    This is observable instead of predicted: keysay is terminated for a TCC
+    change, and a TCC change is exactly what this reads. AXIsProcessTrusted is
+    live within a running process — the permissions dialog polls it once a
+    second and its cards turn green as grants happen — so the value at exit is
+    the current one, not the one we launched with.
+
+    Only Accessibility is compared. The other two checks in permissions_dialog
+    cannot be run from an exit hook at all: check_microphone opens an audio
+    stream, and check_screen_recording asks the system for access when preflight
+    fails, i.e. it can raise a prompt on an app that is quitting.
+
+    Returns False when nothing was snapshotted, so a caller that never recorded
+    a baseline makes no claim either way.
+    """
+    if _accessibility_at_start is None:
+        return False
+    try:
+        if read_trusted is None:
+            from keysay.paste.paster import ax_trusted
+
+            # force=True: the cached value could be from before the change we
+            # are trying to detect.
+            def read_trusted():
+                return ax_trusted(force=True)
+
+        return bool(read_trusted()) != _accessibility_at_start
+    except Exception as exc:
+        logger.debug("Could not re-read Accessibility trust: %s", exc)
+        return False
 
 
 def bundle_path() -> str | None:

@@ -173,13 +173,28 @@ class KeysayApp(QObject):
         A sink handed down rather than an import in the other direction: nothing
         in keysay.autolearn may import app.py or PyQt6 (the watcher thread calls
         into it, and touching Qt off the main thread segfaulted the app).
+
+        Both outcomes are written to debug.log rather than reported through
+        logger: a log holding "autolearn: watching Slack" (written by _dbg
+        directly) and no "[autolearn]" line at all would otherwise be ambiguous
+        between "the wiring failed" and "the watcher never said anything", and
+        logger.debug is precisely the channel this method exists because the
+        packaged app discards.
         """
         try:
             from keysay.autolearn.diag import set_sink
 
             set_sink(self._dbg)
+            note = "autolearn: diagnostics wired to debug.log"
         except Exception as exc:
             logger.debug("Auto-learn diagnostics not wired: %s", exc)
+            note = f"autolearn: diagnostics NOT wired ({type(exc).__name__})"
+        try:
+            # _dbg is the writer under discussion, so it cannot be trusted to
+            # report its own failure — and startup must not die over a log line.
+            self._dbg(note)
+        except Exception:
+            pass
 
     def run(self) -> int:
         self._dbg("=== keysay starting ===")
@@ -920,13 +935,21 @@ class KeysayApp(QObject):
         The journal keeps the app name, the rule pair and the outcome, and
         nothing else; see autolearn/journal.py for why that list is exactly
         this short.
+
+        Both outcomes are reported through _dbg. The symptom this whole phase
+        exists to explain is "autolearn.jsonl does not exist at all", so a
+        write that was attempted and failed has to look different in the log
+        from a write that was never reached — journal.py swallows its own
+        errors, and logger.debug is discarded by the packaged app.
         """
         try:
             from keysay.autolearn.journal import append_decision
 
             append_decision(app=app_name, rules=[rule], decision=decision)
+            self._dbg(f"autolearn: journalled {decision} for {app_name}")
         except Exception as exc:
             logger.debug("Auto-learn journal failed: %s", exc)
+            self._dbg(f"autolearn: journal FAILED ({type(exc).__name__})")
 
     @pyqtSlot(list, str)
     def _on_autolearn_rules(self, rules: list, app_name: str):
@@ -938,8 +961,14 @@ class KeysayApp(QObject):
         """
         self._autolearn_watcher = None
         if not rules:
+            self._dbg("autolearn: slot reached with no rules")
             return
         find, replace = rules[0][0], rules[0][1]
+        # Counts, not the pair: the watcher's "reason=fired" line is the last
+        # thing the log used to say, so the hop from the watcher thread to this
+        # slot was invisible — and it crosses a Qt signal, which is exactly the
+        # kind of step that can silently not happen.
+        self._dbg(f"autolearn: rules offered n={len(rules)} app={app_name}")
         logger.info("Auto-learn detected rule in %s: %r → %r", app_name, find, replace)
         self._journal_autolearn(app_name, (find, replace), "detected")
         self._pending_rule = (find, replace, app_name)

@@ -95,8 +95,11 @@ def main():
                 # double-clicked the icon, so hand them the copy that is
                 # already running.
                 single_instance.activate_running_instance()
+                # wait_for_lock_pid, not read_lock_pid: the file can still name
+                # a dead pid from a previous run for as long as the winner
+                # takes to write its own.
                 logger.info("keysay is already running (pid %s).",
-                            single_instance.read_lock_pid())
+                            single_instance.wait_for_lock_pid())
                 return
             atexit.register(lock.release)
 
@@ -134,14 +137,22 @@ def main():
 
             Everything here is about NOT firing: a SIGTERM is also what a plain
             `kill`, a logout and a shutdown look like, and each of those means
-            "stay gone". Only a session in which keysay put a permissions
-            dialog on screen can plausibly end in a TCC-driven restart.
+            "stay gone".
+
+            Two discriminators, ORed, because either one alone leaves a hole:
+            a session that showed the permissions dialog is one a TCC restart
+            is plausible in, but a fully-permitted app never shows it — and
+            that is the steady state, in which the user removing keysay from
+            Accessibility killed it and left it dead. A grant that is not what
+            it was at startup is the change itself, observed rather than
+            predicted. See keysay/relaunch.py for what this does and does not
+            buy against an ordinary `kill`.
             """
             if not _sigterm_received or _powering_off:
                 return
             if os.environ.get("KEYSAY_NO_RELAUNCH"):
                 return
-            if not relaunch.reopen_expected():
+            if not (relaunch.reopen_expected() or relaunch.accessibility_changed()):
                 return
             relaunch.reopen_after_exit()
 
@@ -180,9 +191,10 @@ def main():
     if not os.environ.get("KEYSAY_ALLOW_MULTIPLE"):
         cli_lock = single_instance.acquire()
         if cli_lock is None:
-            print(f"keysay is already running (pid "
-                  f"{single_instance.read_lock_pid()}). Quit it first, or set "
-                  f"KEYSAY_ALLOW_MULTIPLE=1 to run a second copy anyway.")
+            holder = single_instance.wait_for_lock_pid()
+            print(f"keysay is already running"
+                  f"{f' (pid {holder})' if holder else ''}. Quit it first, or "
+                  f"set KEYSAY_ALLOW_MULTIPLE=1 to run a second copy anyway.")
             return
         atexit.register(cli_lock.release)
 

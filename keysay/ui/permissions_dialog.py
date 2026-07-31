@@ -421,8 +421,19 @@ def check_and_prompt() -> bool:
     Shows a dialog with live-polling — cards turn green as permissions
     are granted. Auto-dismisses when all are granted.
     """
+    accessibility = check_accessibility()
+
+    # Snapshot for keysay/relaunch.py's second discriminator. macOS terminates
+    # keysay when a TCC grant changes, and a fully-permitted app never builds
+    # the dialog that arms the first discriminator — so without this baseline,
+    # the user removing and re-adding keysay in Accessibility (the documented
+    # ritual after a rebuild) kills it and it stays dead.
+    from keysay.relaunch import note_accessibility
+
+    note_accessibility(accessibility)
+
     missing = []
-    if not check_accessibility():
+    if not accessibility:
         missing.append("accessibility")
     if not check_microphone():
         missing.append("microphone")

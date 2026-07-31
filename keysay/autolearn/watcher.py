@@ -17,7 +17,9 @@ leave the thread.
 
 The reader is injected rather than built here so the whole pipeline is testable
 without the Accessibility API — and so a target that cannot be read is simply a
-watcher that is never started.
+watcher that is never started. Its three answers are: text (compare it), ""
+(readable but our paste has not appeared yet — poll again), None (stop, for
+good). See ax.make_reader for why the empty case cannot be terminal.
 
 Every poll and every way a watch can end is reported through autolearn.diag,
 which app.py points at debug.log. Before that existed this loop reported
@@ -146,6 +148,15 @@ class EditWatcher(threading.Thread):
                 dbg(f"poll {polls}: read=None")
                 _end("unreadable")
                 return
+            if not current:
+                # "" is the reader saying "readable, but our paste is not there
+                # yet" — a Chromium composer that has not applied the Cmd+V.
+                # It must never become the baseline: every later poll would then
+                # see the paste itself as an insertion and no edit could be
+                # derived. Waiting costs one poll and buys the whole feature in
+                # Slack; see ax.make_reader.
+                dbg(f"poll {polls}: read=empty (waiting for the paste)")
+                continue
 
             if baseline is None:
                 baseline = current

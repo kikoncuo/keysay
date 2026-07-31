@@ -19,25 +19,31 @@ What it does, in the order the app does it:
 
   1. waits while you click into the field you want watched (--focus-delay),
   2. sets AXManualAccessibility and waits out the Chromium warm-up,
-  3. reads the field once — that reading stands in for "the text keysay just
-     pasted", so the read window and the rule filter are sized exactly as they
-     would be after a real dictation,
+  3. reads ONE dictation's worth of text around the caret (--pasted-len, the
+     length of a typical dictation) — that reading stands in for "the text
+     keysay just pasted", so the read window is sized exactly as it would be
+     after a real dictation,
   4. runs keysay.autolearn.ax.capture() with the real gates,
   5. polls the bounded window once per interval while you edit the text,
      printing what the reader returned, whether it changed, and which of the
      learner's gates rejected the edit.
 
-Differences from the app, both deliberate:
+Differences from the app, all deliberate:
 
   - it does not stop at the first learnable edit or the first failed read; it
     marks what the app WOULD have done and keeps polling to the ceiling, since
     a diagnostic that stops at the first surprise hides the second one,
+  - its "not-in-pasted" gate is an APPROXIMATION. The app filters candidate
+    rules against the words the ASR produced; here there is no dictation, so
+    the stand-in is the text already in the field. An edit this script counts
+    as learnable can therefore still be dropped by the real app,
   - it prints. Nothing here is written to disk.
 
-Privacy: lengths, booleans and gate names only. The field's text is held in
-memory for the run and never printed — the sole exception is a derived rule
-pair, which is what the feature exists to produce and what the journal already
-records.
+Privacy: lengths, booleans, counts and gate names only — the same contract as
+keysay/autolearn/diag.py. The field's text is held in memory for the run and
+never printed, and neither are derived rule pairs: the journal may record those
+because they come from words keysay itself pasted, whereas every word this
+script could print comes out of the user's own document.
 """
 
 from __future__ import annotations
@@ -58,6 +64,13 @@ from keysay.autolearn.watcher import CEILING_S, POLL_INTERVAL_S, rules_from_past
 # needs about this long to finish building it. The app cannot afford the wait on
 # the paste path; a diagnostic can.
 WARMUP_S = 3.0
+
+# Stand-in length for "what keysay just pasted". It has to be a DICTATION's
+# length, not the field's: ax.window_bounds reads pasted_len + 2 * READ_MARGIN
+# characters, so passing the whole field here would make this script read far
+# more of the user's document than the app ever does. 80 characters is a
+# sentence of dictated speech.
+PASTED_LEN = 80
 
 
 def _trusted() -> bool:
@@ -108,6 +121,11 @@ def main() -> int:
         "--warmup", type=float, default=WARMUP_S,
         help=f"Chromium AX warm-up wait (default: {WARMUP_S:.0f})",
     )
+    parser.add_argument(
+        "--pasted-len", type=int, default=PASTED_LEN,
+        help=f"Dictation length to size the read window with "
+             f"(default: {PASTED_LEN}). Bounds how much of the field is read.",
+    )
     args = parser.parse_args()
 
     # The instrumentation the app writes to debug.log goes to the terminal here,
@@ -154,11 +172,14 @@ def main() -> int:
         print("no caret: capture() would stop here (nothing to anchor a read on)")
         return 1
 
-    # Stand-in for "the text keysay just pasted": whatever is in the field now.
-    # Read through the same bounded window the watcher uses, so nothing wider
-    # than the app itself would look at is ever touched.
+    # Stand-in for "the text keysay just pasted": one dictation's worth of the
+    # text around the caret. Sizing this off AXNumberOfCharacters instead would
+    # make window_bounds ask for the WHOLE field plus 400 characters, i.e. this
+    # diagnostic would read far more of the user's document than the app it is
+    # diagnosing ever does.
+    pasted_len = max(1, args.pasted_len)
     probe = axmod.AXCapture(
-        element=element, caret_range=caret, pasted_text="x" * max(n_chars or 1, 1),
+        element=element, caret_range=caret, pasted_text="x" * pasted_len,
         bundle_id=app.bundleIdentifier(), app_name=args.app,
     )
     pasted = axmod.read_window(probe)
@@ -166,16 +187,17 @@ def main() -> int:
         print(f"the field reads as {'unreadable' if pasted is None else 'empty'} "
               f"— type something into it first, then run this again")
         return 1
-    print(f"standing in for the pasted text: {len(pasted)} chars\n")
+    print(f"read {len(pasted)} chars around the caret; the rule filter will "
+          f"stand in for a {pasted_len}-char dictation\n")
 
     print("running the real capture gates:")
-    capture = axmod.capture(app, pasted)
+    capture = axmod.capture(app, probe.pasted_text)
     if capture is None:
         print("\ncapture declined (reason above). The app would not watch this "
               "field.")
         return 1
 
-    start, length = axmod.window_bounds(capture.caret_range[0], len(pasted))
+    start, length = axmod.window_bounds(capture.caret_range[0], pasted_len)
     print(f"\nwatching for {args.seconds:.0f}s, window=({start},{length}). "
           f"EDIT THE TEXT NOW — fix a word the way you would after a dictation.\n")
 
@@ -198,6 +220,12 @@ def main() -> int:
             would_have_stopped = would_have_stopped or f"poll {polls}: unreadable"
             print(f"poll {polls:>2}: read=None{note}")
             continue
+        if not current:
+            # Same as the watcher: "" is "readable, our paste is not there
+            # yet", and it must not become the baseline or the paste itself
+            # would read as an edit on the next poll.
+            print(f"poll {polls:>2}: read=empty (waiting for the paste)")
+            continue
         if baseline is None:
             baseline = current
             print(f"poll {polls:>2}: read=ok len={len(current)} (baseline)")
@@ -214,13 +242,18 @@ def main() -> int:
         if rules and not fired:
             fired = rules
             note = "   <-- the app would offer this on the pill and stop"
+        # Counts and gate names only, never the pairs themselves: unlike the
+        # journal's rules, every word in these came out of the user's own text.
         print(f"poll {polls:>2}: read=ok len={len(current)} changed=True "
-              f"baseline_len={len(baseline)} derive={gate} rules={rules}{note}")
+              f"baseline_len={len(baseline)} derive={gate} "
+              f"rules={len(rules)}{note}")
 
     print(f"\n{polls} polls in {args.seconds:.0f}s.")
     if fired:
-        print(f"VERDICT: an edit was seen and turned into {fired}. Auto-learn "
-              f"works against this field.")
+        print(f"VERDICT: an edit was seen and turned into {len(fired)} rule(s). "
+              f"Auto-learn works against this field. (The rules themselves are "
+              f"not printed — see the privacy note at the top; the app filters "
+              f"them against the dictation, this script cannot.)")
     elif would_have_stopped:
         print(f"VERDICT: the read failed ({would_have_stopped}). The app stops "
               f"watching at the first failed read, so nothing could be learned "

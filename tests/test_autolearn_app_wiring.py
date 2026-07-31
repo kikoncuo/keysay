@@ -57,6 +57,12 @@ class Harness:
         self.app._pill = FakePill()
         self.saves = 0
         self.journal = []
+        self.dbg = []
+        # Not decoration: the real _dbg appends to the user's actual
+        # ~/Library/Application Support/keysay/debug.log, and these slots now
+        # write to it. A test suite must not put lines in the file a bug report
+        # is read from.
+        self.app._dbg = self.dbg.append
 
 
 @contextlib.contextmanager
@@ -107,6 +113,49 @@ def test_an_empty_rule_list_offers_nothing():
         assert h.app._pill.shown == []
         assert h.app._pending_rule is None
         assert h.journal == []
+
+
+# --- what debug.log can be asked afterwards --------------------------------
+
+def test_reaching_this_slot_and_writing_the_journal_are_both_visible():
+    """The step between "watch end: reason=fired" and a journal file.
+
+    The reported symptom was an autolearn.jsonl that did not exist at all, and
+    every candidate on this side of the watcher reported through logger, which
+    the packaged app discards: the Qt signal hop into this slot, and
+    append_decision, which swallows its own errors.
+    """
+    with _harness() as h:
+        h.app._on_autolearn_rules([["Luis", "Lluis"]], "Slack")
+        log = "\n".join(h.dbg)
+        assert "rules offered n=1 app=Slack" in log, log
+        assert "journalled detected for Slack" in log, log
+
+
+def test_a_journal_that_cannot_be_written_says_so_instead_of_going_quiet():
+    with _harness() as h:
+        def explode(**kwargs):
+            raise OSError("read-only file system")
+
+        journal.append_decision = explode
+        h.app._on_autolearn_rules([["Luis", "Lluis"]], "Slack")
+        log = "\n".join(h.dbg)
+        assert "journal FAILED (OSError)" in log, log
+        # The offer still stands: a journal is diagnostics, not the feature.
+        assert h.app._pending_rule == ("Luis", "Lluis", "Slack")
+
+
+def test_the_diagnostics_carry_no_rule_text():
+    """debug.log's privacy line: counts and app names, never the words.
+
+    The journal may record the pair — those are words keysay pasted, and the
+    file exists to be read back. debug.log is the one a user is asked to send.
+    """
+    with _harness() as h:
+        h.app._on_autolearn_rules([["Zaragoza", "Zarautz"]], "Slack")
+        log = "\n".join(h.dbg)
+        for word in ("Zaragoza", "Zarautz"):
+            assert word not in log, log
 
 
 # --- expiry = save ---------------------------------------------------------

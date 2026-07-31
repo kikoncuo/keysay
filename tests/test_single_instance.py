@@ -16,6 +16,7 @@ Two macOS facts the tests lean on, both measured on this machine:
 Run: python3 tests/test_single_instance.py
 """
 
+import fcntl
 import os
 import subprocess
 import sys
@@ -249,6 +250,82 @@ def test_a_helper_child_cannot_hold_the_lock_after_its_parent_dies():
             os.kill(child_pid, 9)
         except OSError:
             pass
+
+
+def test_the_lock_descriptor_is_closed_on_exec():
+    """FD_CLOEXEC is the entire mechanism behind the test above.
+
+    An flock lives on the open file description, not on the process, so a child
+    that keeps the descriptor keeps the LOCK — startup bricked until it exits.
+    exec drops it because of this flag; a bare fork would not, which is why the
+    module docstring says nothing keysay runs may fork without exec while
+    holding this lock.
+    """
+    path = _lock_path()
+    lock = acquire(path)
+    try:
+        assert lock is not None and lock._fd is not None
+        assert fcntl.fcntl(lock._fd, fcntl.F_GETFD) & fcntl.FD_CLOEXEC
+    finally:
+        lock.release()
+
+
+# --- naming the holder -----------------------------------------------------
+
+def test_a_dead_pid_is_never_reported_as_the_holder():
+    # acquire() takes the flock and writes its pid as two separate syscalls.
+    # A launch refused in that gap reads whatever is still on disk — usually a
+    # previous run's pid. Reporting it would send activate_running_instance()
+    # after a process that no longer exists, i.e. a double-click that brings
+    # nothing forward.
+    path = _lock_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(f"{_dead_pid()}\n")
+    assert single_instance.wait_for_lock_pid(path, timeout_s=0.05) is None
+
+
+def test_the_holders_pid_is_waited_for_rather_than_read_once():
+    path = _lock_path()
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w") as f:
+        f.write(f"{_dead_pid()}\n")  # the stale record the race exposes
+    holder = subprocess.Popen(
+        [sys.executable, "-c",
+         f"import sys, time; sys.path.insert(0, {REPO!r});"
+         f"time.sleep(0.2);"
+         f"from keysay.single_instance import acquire;"
+         f"lock = acquire({path!r});"
+         f"assert lock is not None;"
+         f"time.sleep(5)"])
+    try:
+        assert single_instance.wait_for_lock_pid(path, timeout_s=3.0) == holder.pid
+    finally:
+        holder.kill()
+        holder.wait(timeout=10)
+
+
+def test_a_refused_launch_names_the_live_holder_in_the_log():
+    # debug.log is the channel the next double-paste report will be read from,
+    # so the pid in it has to be the one that owns the hotkey.
+    path = _lock_path()
+    holder = subprocess.Popen(
+        [sys.executable, "-c",
+         f"import sys, time; sys.path.insert(0, {REPO!r});"
+         f"from keysay.single_instance import acquire;"
+         f"lock = acquire({path!r});"
+         f"assert lock is not None;"
+         f"print('ready', flush=True); time.sleep(5)"],
+        stdout=subprocess.PIPE, text=True)
+    try:
+        assert holder.stdout.readline().strip() == "ready"
+        assert acquire(path) is None
+        with open(os.path.join(os.path.dirname(path), "debug.log")) as f:
+            log = f.read()
+        assert f"duplicate launch refused — pid {holder.pid} holds the lock" in log, log
+    finally:
+        holder.kill()
+        holder.wait(timeout=10)
 
 
 # --- pid liveness ----------------------------------------------------------

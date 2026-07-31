@@ -65,6 +65,36 @@ def _fake_ax():
 
 
 @contextlib.contextmanager
+def _fake_window(sequence):
+    """Script what ax.read_window returns, one value per call.
+
+    make_reader's other read (element_alive) goes through ax._get and is
+    covered by _fake_ax; AXStringForRange is not, because it needs the real
+    parameterised-attribute API.
+    """
+    real = ax.read_window
+    calls = [0]
+
+    def fake(_capture):
+        value = sequence[min(calls[0], len(sequence) - 1)]
+        calls[0] += 1
+        return value
+
+    ax.read_window = fake
+    try:
+        yield
+    finally:
+        ax.read_window = real
+
+
+def _capture(element):
+    return ax.AXCapture(
+        element=element, caret_range=(20, 0), pasted_text="tell Luis about it",
+        bundle_id="com.tinyspeck.slackmacgap", app_name="Slack",
+    )
+
+
+@contextlib.contextmanager
 def _sink():
     """Collect diagnostic lines instead of writing them anywhere."""
     lines = []
@@ -131,7 +161,43 @@ def test_app_py_wires_the_sink_to_its_own_debug_writer():
     try:
         app._wire_autolearn_diagnostics()
         diag.dbg("from the watcher thread")
-        assert written == ["[autolearn] from the watcher thread"], written
+        assert written[-1] == "[autolearn] from the watcher thread", written
+    finally:
+        diag.set_sink(None)
+
+
+def test_the_wiring_says_so_in_the_log_either_way():
+    """A log with no [autolearn] line at all must not be ambiguous.
+
+    "the sink was never wired" and "the watcher never said anything" are
+    different diagnoses, and the failure branch used to report through
+    logger.debug — the one channel the packaged app is known to discard.
+    """
+    from keysay.app import KeysayApp
+
+    app = KeysayApp.__new__(KeysayApp)
+    written = []
+    app._dbg = written.append
+    try:
+        app._wire_autolearn_diagnostics()
+        assert any("wired" in line for line in written), written
+    finally:
+        diag.set_sink(None)
+
+    broken = KeysayApp.__new__(KeysayApp)
+    failed = []
+
+    def dbg(line):
+        # The sink is set from inside the try, so raising here is how the
+        # failure branch is reached without breaking the import.
+        failed.append(line)
+        raise RuntimeError("nowhere to write")
+
+    broken._dbg = dbg
+    try:
+        broken._wire_autolearn_diagnostics()
+    except Exception as exc:  # must not escape
+        raise AssertionError(f"wiring raised: {exc}")
     finally:
         diag.set_sink(None)
 
@@ -279,6 +345,41 @@ def test_google_docs_is_still_recognised_by_its_description():
             AXNumberOfCharacters=2,
         )
         assert ax.is_google_docs(docs)
+
+
+def test_an_empty_window_before_any_text_is_read_as_not_yet_not_as_gone():
+    """The same asynchrony, one step later than is_google_docs.
+
+    A Chromium Cmd+V is applied ~0.6 s after the keystroke and the watcher's
+    first poll is at 1.0 s, so a cold Slack composer can still read empty
+    there. Returning None would end the watch at poll 1, for good — which is
+    what the char-count Google Docs signature did at capture time, moved into
+    the reader.
+    """
+    with _fake_ax(), _fake_window(["", "", "tell Luis about it"]):
+        read = ax.make_reader(_capture(FakeElement(AXRole="AXTextArea")))
+        assert read() == ""
+        assert read() == ""
+        assert read() == "tell Luis about it"
+
+
+def test_a_window_that_empties_after_our_paste_was_seen_ends_the_watch():
+    # The opposite situation, and it needs the opposite answer: the field held
+    # our text and no longer does, so the user sent the message or closed the
+    # document and no later poll can recover it.
+    with _fake_ax(), _fake_window(["tell Luis about it", ""]):
+        read = ax.make_reader(_capture(FakeElement(AXRole="AXTextArea")))
+        assert read() == "tell Luis about it"
+        assert read() is None
+
+
+def test_the_two_empty_windows_are_told_apart_in_the_log():
+    with _fake_ax(), _fake_window(["", "tell Luis about it", ""]), _sink() as lines:
+        read = ax.make_reader(_capture(FakeElement(AXRole="AXTextArea")))
+        read(), read(), read()
+    text = _joined(lines)
+    assert "the paste has not landed yet" in text, text
+    assert "no longer holds any text" in text, text
 
 
 def test_a_field_holding_less_than_we_pasted_has_not_got_our_paste_yet():
