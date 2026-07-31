@@ -78,6 +78,10 @@ class KeysayApp(QObject):
         self._last_duration: float = 0.0
         self._last_raw_text: str = ""
         self._target_app = None  # NSRunningApplication captured at hotkey press
+        # A denied paste repeats on every single dictation until the user fixes
+        # the permission, so the dialog is shown once per session. See
+        # _on_paste_denied.
+        self._paste_denied_shown = False
 
         # VLM context extraction
         from keysay.llm.context_extractor import ContextExtractor
@@ -458,7 +462,7 @@ class KeysayApp(QObject):
         if not self._last_transcription:
             return
         self._dbg(f"Fn+V: pasting '{self._last_transcription[:40]}'")
-        from keysay.paste.paster import paste_from_buffer
+        from keysay.paste.paster import ax_trusted, paste_from_buffer
         import threading
         text = self._last_transcription
 
@@ -466,7 +470,14 @@ class KeysayApp(QObject):
             paste_from_buffer(text)
 
         threading.Thread(target=_do_paste, daemon=True).start()
-        self._pill.show_notification("Pasted")
+        # The paste runs on a thread, so its status arrives too late to caption
+        # the pill. Trust is the only thing that decides between the two
+        # outcomes and it is readable here on the main thread — asking now
+        # cannot disagree with the thread's own check a millisecond later.
+        if ax_trusted():
+            self._pill.show_notification("Pasted")
+        else:
+            self._on_paste_denied()
 
     def _handle_press(self):
         self._dbg(f"PRESS: recording={self._recording}, model_ready={self._model_ready}, dynamic={self._config.dynamic_loading}")
@@ -737,7 +748,9 @@ class KeysayApp(QObject):
                 target_app=self._target_app,
             )
             self._dbg(f"PASTE result: {status}")
-            if status == "clipboard" and self._config.preserve_clipboard:
+            if status == "no_permission":
+                self._on_paste_denied()
+            elif status == "clipboard" and self._config.preserve_clipboard:
                 logger.info("Stored for Fn+V paste.")
                 self._pill.show_notification("Fn+V to paste")
             elif status == "clipboard":
@@ -763,6 +776,66 @@ class KeysayApp(QObject):
 
         if self._config.dynamic_loading:
             self._unload_all_models()
+
+    # ------------------------------------------------------------------
+    # Paste denied (Accessibility trust lost)
+    # ------------------------------------------------------------------
+
+    def _on_paste_denied(self):
+        """Nothing was inserted: this process is not trusted for Accessibility.
+
+        macOS reports that nowhere — the synthetic Cmd+V is discarded by the
+        window server with no error — so before this existed the app logged
+        "PASTE result: pasted" and showed its success state while every
+        dictation only ever reached the clipboard.
+
+        The pill gets the actionable half (the text IS on the clipboard, so
+        Cmd+V still works by hand) and the log gets the reason, because the fix
+        is not the obvious one: the Accessibility toggle is usually already ON.
+        A grant is bound to the code signature it was added with, so a rebuilt
+        or replaced bundle leaves a stale entry that looks enabled and is not
+        honoured. It has to be removed with − and added again with +.
+        """
+        # "Use Cmd+V" measures 81 px in the pill's 11 px font, against 84 px of
+        # usable width in the notify capsule — anything longer is clipped
+        # mid-word (see short_line() in startup_progress.py for the same trap).
+        self._pill.show_notification("Use Cmd+V")
+        if self._paste_denied_shown:
+            # Every later dictation still fails, and still says so on the pill,
+            # but one dialog per dictation would be worse than the bug.
+            return
+        self._paste_denied_shown = True
+        self._dbg("PASTE denied: process is not Accessibility-trusted")
+        logger.error(
+            "Paste blocked: keysay is not trusted for Accessibility, so macOS "
+            "silently dropped the paste keystroke. The text is on the "
+            "clipboard. Fix: System Settings > Privacy & Security > "
+            "Accessibility, REMOVE keysay with the − button, add it again with "
+            "+, then restart keysay. Turning the existing switch on is not "
+            "enough — a stale entry points at the previous code signature."
+        )
+        # Let the current slot finish before a modal dialog takes over the
+        # event loop: this runs inside the transcription-done handler, which
+        # still has the auto-learn watcher to start.
+        QTimer.singleShot(0, self._show_accessibility_dialog)
+
+    def _show_accessibility_dialog(self):
+        """Reuse the startup permissions dialog — it already says the right thing.
+
+        Its accessibility card carries the remove-and-re-add hint for bundled
+        builds and the which-binary hint when running from source, polls trust
+        live, and offers "Quit & Reopen" — which is required either way, since
+        macOS only reads a process's TCC grants at launch.
+        """
+        try:
+            from keysay.ui.permissions_dialog import (
+                PermissionsDialog, _is_bundled_app,
+            )
+
+            dialog = PermissionsDialog(["accessibility"], bundled=_is_bundled_app())
+            dialog.exec()
+        except Exception as exc:
+            logger.error("Could not show the permissions dialog: %s", exc)
 
     # ------------------------------------------------------------------
     # Auto-learn

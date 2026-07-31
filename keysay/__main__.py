@@ -125,13 +125,17 @@ def main():
         cfg.hotkey_keycode = args.hotkey_keycode
 
     # -- Check accessibility ------------------------------------------------
-    from keysay.hotkey.cgevent_listener import _check_accessibility
+    # This asked for `_check_accessibility`, which no module ever defined, so
+    # --no-gui died with an ImportError right here. Same trust reader the paste
+    # path uses, so a warning cannot disagree with what pasting then does.
+    from keysay.paste.paster import ax_trusted
 
-    if not _check_accessibility():
+    if not ax_trusted():
         logger.warning(
             "Accessibility permission not granted. The hotkey listener may "
-            "not work. Go to System Settings > Privacy & Security > "
-            "Accessibility and add your terminal / Python."
+            "not work and pasting will be silently dropped. Go to System "
+            "Settings > Privacy & Security > Accessibility and add your "
+            "terminal / Python."
         )
 
     # -- Load ASR model -----------------------------------------------------
@@ -190,7 +194,19 @@ def main():
                 if text:
                     print(f">>> {text}")
                     from keysay.paste.paster import paste_text
-                    paste_text(text)
+                    if paste_text(text) == "no_permission":
+                        # macOS drops the paste keystroke without an error when
+                        # the process is not Accessibility-trusted, so this is
+                        # the only place the user can learn it happened.
+                        print("(!) Not trusted for Accessibility - nothing was "
+                              "pasted. The text is on the clipboard: press "
+                              "Cmd+V.")
+                        print("    System Settings > Privacy & Security > "
+                              "Accessibility: remove this entry with the minus "
+                              "button and add it again with plus, then "
+                              "restart. A grant is tied to the code signature "
+                              "it was added with, so an entry that is already "
+                              "switched on can still be dead.")
                 else:
                     print("(no speech detected)")
             except Exception as exc:

@@ -7,7 +7,11 @@ An AX insert is only believed once it has been read back: the Chromium family
 returns success without inserting anything, which lost whole dictations. See
 insertion_verdict().
 
-Returns status: "pasted", "clipboard", or "failed".
+Neither insertion path works without Accessibility trust, and macOS reports
+that failure nowhere — see ax_trusted(). Every path therefore checks trust
+first and says "no_permission" rather than "pasted".
+
+Returns status: "pasted", "clipboard", "no_permission", or "failed".
 """
 
 import logging
@@ -46,6 +50,67 @@ def _import_ax():
             AXUIElementSetAttributeValue,
         )
         return AXUIElementCreateApplication, AXUIElementCopyAttributeValue, AXUIElementSetAttributeValue
+
+
+# How long a trust answer is reused. Deliberately short: trust is read once per
+# paste and the TCC lookup is not free, but the failure this whole check exists
+# for is trust going from true to FALSE inside a running session — replacing a
+# running app's bundle with a differently-signed build invalidates its grant
+# while System Settings still shows the toggle on — so the answer must be able
+# to change without a restart.
+_TRUST_TTL_S = 1.0
+
+# (monotonic timestamp, answer) of the last real lookup, or None.
+_trust_cache: tuple[float, bool] | None = None
+
+
+def _ax_is_process_trusted() -> bool:
+    """Read AXIsProcessTrusted() with no caching.
+
+    The symbol lives in ApplicationServices on most pyobjc builds and in Quartz
+    on others, so both are tried — the same two-source import the permissions
+    dialog needs, which is why check_accessibility() there now calls this.
+
+    When neither import works we answer True. "Trusted" is what every caller
+    assumed before this check existed, so a pyobjc build we cannot query costs
+    nothing; answering False would refuse to paste on evidence we do not have.
+    """
+    try:
+        from ApplicationServices import AXIsProcessTrusted
+        return bool(AXIsProcessTrusted())
+    except ImportError as exc:
+        logger.debug("ApplicationServices.AXIsProcessTrusted unavailable: %s", exc)
+    try:
+        from Quartz import AXIsProcessTrusted
+        return bool(AXIsProcessTrusted())
+    except ImportError as exc:
+        logger.debug("Quartz.AXIsProcessTrusted unavailable: %s", exc)
+    logger.debug("AXIsProcessTrusted unreachable — assuming trusted")
+    return True
+
+
+def ax_trusted(force: bool = False) -> bool:
+    """Is this process trusted for Accessibility right now?
+
+    This is the one thing the paste path cannot find out any other way.
+    CGEventPost returns nothing, and the window server discards a synthetic
+    Cmd+V from an untrusted process without an error, a log line or a failed
+    return code — the app spent a whole session reporting "pasted" while
+    nothing was ever inserted and every dictation only reached the clipboard.
+
+    Args:
+        force: Skip the cache. Callers that poll for a permission being granted
+            (the permissions dialog) need the live value, not a second-old one.
+    """
+    global _trust_cache
+    now = time.monotonic()
+    if not force and _trust_cache is not None:
+        stamped, cached = _trust_cache
+        if now - stamped < _TRUST_TTL_S:
+            return cached
+    value = _ax_is_process_trusted()
+    _trust_cache = (now, value)
+    return value
 
 
 def _activate_app(app) -> None:
@@ -374,7 +439,14 @@ def _insert_via_accessibility(text: str, target_app=None) -> bool:
 
 
 def _simulate_cmd_v():
-    """Simulate Cmd+V keystroke via CGEvent (hardware-level tap)."""
+    """Simulate Cmd+V keystroke via CGEvent (hardware-level tap).
+
+    The trust state is logged next to the post because it is the only evidence
+    the log can carry about whether this keystroke existed: posting to
+    kCGHIDEventTap from an untrusted process is a silent no-op, so a line
+    saying "Cmd+V sent" means nothing on its own. Callers check trust before
+    getting here; this line is what makes a stale debug.log diagnosable.
+    """
     from Quartz import (
         CGEventCreateKeyboardEvent,
         CGEventPost,
@@ -383,7 +455,9 @@ def _simulate_cmd_v():
         kCGEventFlagMaskCommand,
     )
 
-    logger.debug("Sending Cmd+V via kCGHIDEventTap")
+    trusted = ax_trusted()
+    logger.debug("Sending Cmd+V via kCGHIDEventTap (ax_trusted=%s)", trusted)
+    _dbg(f"posting Cmd+V to kCGHIDEventTap (ax_trusted={trusted})")
 
     down = CGEventCreateKeyboardEvent(None, 0x09, True)
     CGEventSetFlags(down, kCGEventFlagMaskCommand)
@@ -471,9 +545,12 @@ def paste_text(
         target_app: NSRunningApplication captured at hotkey press time.
 
     Returns:
-        "pasted"    — text was inserted via Cmd+V
-        "clipboard" — text copied to clipboard only (preserve mode)
-        "failed"    — nothing worked
+        "pasted"        — text was inserted (AX or Cmd+V)
+        "clipboard"     — text copied to clipboard only (preserve mode)
+        "no_permission" — nothing was inserted because this process is not
+                          trusted for Accessibility. The text IS on the
+                          clipboard so the user can press Cmd+V themselves.
+        "failed"        — nothing worked
     """
     global _last_capture
     _last_capture = None
@@ -484,6 +561,22 @@ def paste_text(
     app_name = target_app.localizedName() if target_app else "none"
     _dbg(f"activating target: {app_name}")
     _activate_app(target_app)
+
+    if not ax_trusted():
+        # Covers both branches below, because without trust neither can insert:
+        # an AX write into another process's element fails outright, and the
+        # synthetic Cmd+V is dropped by the window server with no error. The
+        # clipboard is the one channel that needs no permission, so the
+        # dictation goes there and the status says what really happened.
+        #
+        # preserve_clipboard loses here on purpose. Its alternative is the
+        # internal buffer, which is reached with Fn+V — and Fn+V pastes through
+        # the same dropped Cmd+V, so preserving the clipboard would mean
+        # discarding the dictation to protect a copied URL.
+        _copy_to_clipboard(text)
+        _dbg(f"NOT Accessibility-trusted — no paste attempted into {app_name}; "
+             f"{len(text)} chars left on the clipboard for a manual Cmd+V")
+        return "no_permission"
 
     if preserve_clipboard:
         # Try AX insertion first — it never touches the clipboard at all.
@@ -534,14 +627,26 @@ def paste_from_buffer(text: str, target_app=None) -> str:
 
     Called when user presses Fn+V to paste from keysay's internal buffer.
     Saves clipboard, pastes, restores after a delay.
+
+    Returns the same statuses as paste_text.
     """
     if not text:
         return "failed"
 
+    _activate_app(target_app)
+
+    if not ax_trusted():
+        # Same silent drop as paste_text, with one extra way to lose the text:
+        # the restore below would wipe the clipboard 1.5 s later, which is the
+        # only copy left once the keystroke goes nowhere. Leave it there.
+        _copy_to_clipboard(text)
+        _dbg("Fn+V: NOT Accessibility-trusted — text left on the clipboard, "
+             "no restore scheduled")
+        return "no_permission"
+
     saved = _get_clipboard()
     _dbg(f"Fn+V: saved clipboard ({len(saved or '')} chars)")
 
-    _activate_app(target_app)
     _copy_to_clipboard(text)
     time.sleep(0.05)
     _simulate_cmd_v()

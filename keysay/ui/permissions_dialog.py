@@ -30,24 +30,21 @@ logger = logging.getLogger(__name__)
 
 
 def check_accessibility() -> bool:
+    """Accessibility trust, read live.
+
+    Delegates to the paste path's ax_trusted() so there is one implementation:
+    a dialog that judged trust differently from the code doing the pasting
+    could tell the user everything was fine while every paste was being
+    dropped. force=True because this dialog polls once a second waiting for the
+    permission to be granted, and a cached answer would lag that.
+    """
+    from keysay.paste.paster import ax_trusted
+
     logger.info("Checking accessibility... (pid=%s, exe=%s, frozen=%s)",
                 __import__('os').getpid(), sys.executable, getattr(sys, 'frozen', False))
-    try:
-        from ApplicationServices import AXIsProcessTrusted
-        result = AXIsProcessTrusted()
-        logger.info("ApplicationServices.AXIsProcessTrusted() = %r (bool=%s)", result, bool(result))
-        return bool(result)
-    except ImportError as e:
-        logger.info("ApplicationServices import failed: %s", e)
-    try:
-        from Quartz import AXIsProcessTrusted
-        result = AXIsProcessTrusted()
-        logger.info("Quartz.AXIsProcessTrusted() = %r (bool=%s)", result, bool(result))
-        return bool(result)
-    except ImportError as e:
-        logger.info("Quartz import failed: %s", e)
-    logger.info("All AX checks failed, returning True as fallback")
-    return True
+    result = ax_trusted(force=True)
+    logger.info("AXIsProcessTrusted() = %s", result)
+    return result
 
 
 def check_microphone() -> bool:
