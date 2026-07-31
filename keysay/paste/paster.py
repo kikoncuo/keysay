@@ -71,20 +71,27 @@ def _ax_is_process_trusted() -> bool:
     on others, so both are tried — the same two-source import the permissions
     dialog needs, which is why check_accessibility() there now calls this.
 
-    When neither import works we answer True. "Trusted" is what every caller
+    When neither source answers we return True. "Trusted" is what every caller
     assumed before this check existed, so a pyobjc build we cannot query costs
     nothing; answering False would refuse to paste on evidence we do not have.
+
+    The catch is deliberately Exception, not ImportError. This function is read
+    on every paste from _on_transcription_done, a queued pyqtSlot with no
+    try/except around it, and an exception escaping a queued slot aborts the
+    process (SIGABRT, exit 134) rather than degrading the paste. A broken
+    pyobjc build, an objc.error from the bridge or a future signature change
+    must cost us the trust answer, never the app.
     """
     try:
         from ApplicationServices import AXIsProcessTrusted
         return bool(AXIsProcessTrusted())
-    except ImportError as exc:
-        logger.debug("ApplicationServices.AXIsProcessTrusted unavailable: %s", exc)
+    except Exception as exc:
+        logger.debug("ApplicationServices.AXIsProcessTrusted unusable: %s", exc)
     try:
         from Quartz import AXIsProcessTrusted
         return bool(AXIsProcessTrusted())
-    except ImportError as exc:
-        logger.debug("Quartz.AXIsProcessTrusted unavailable: %s", exc)
+    except Exception as exc:
+        logger.debug("Quartz.AXIsProcessTrusted unusable: %s", exc)
     logger.debug("AXIsProcessTrusted unreachable — assuming trusted")
     return True
 
@@ -574,8 +581,33 @@ def paste_text(
         # the same dropped Cmd+V, so preserving the clipboard would mean
         # discarding the dictation to protect a copied URL.
         _copy_to_clipboard(text)
-        _dbg(f"NOT Accessibility-trusted — no paste attempted into {app_name}; "
-             f"{len(text)} chars left on the clipboard for a manual Cmd+V")
+
+        if clipboard_fallback and not preserve_clipboard:
+            # Post the keystroke anyway. That is the whole premise of this
+            # check: from an untrusted process the post to kCGHIDEventTap is a
+            # silent no-op, so attempting costs nothing — while NOT attempting
+            # would downgrade a working paste to a manual Cmd+V the moment
+            # AXIsProcessTrusted() disagrees with what the window server
+            # actually honours (stale TCC attribution, or the responsible
+            # process owning the grant when keysay runs from source).
+            #
+            # The status stays "no_permission" either way. We never had
+            # evidence the keystroke landed — that is precisely the bug — so
+            # the honest answer does not depend on whether we posted it.
+            #
+            # The reasoning does not carry to the other configs: in preserve
+            # mode attempting means clobbering the clipboard and scheduling a
+            # restore that would wipe the dictation 1.5 s later, and with
+            # clipboard_fallback off no keystroke is posted even when trusted.
+            time.sleep(0.05)
+            _simulate_cmd_v()
+            _dbg(f"NOT Accessibility-trusted — Cmd+V posted into {app_name} "
+                 f"anyway (a dropped post is free), but nothing confirms it "
+                 f"landed; {len(text)} chars left on the clipboard")
+        else:
+            _dbg(f"NOT Accessibility-trusted — no paste attempted into "
+                 f"{app_name}; {len(text)} chars left on the clipboard for a "
+                 f"manual Cmd+V")
         return "no_permission"
 
     if preserve_clipboard:

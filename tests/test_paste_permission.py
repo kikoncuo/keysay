@@ -47,6 +47,10 @@ logging.getLogger("keysay").addHandler(logging.NullHandler())
 TEXT = "tell Luis about the meeting"
 OTHER = "something the user copied earlier"
 
+# Grabbed before any test swaps it out, so the tests that exercise the real
+# reader's failure handling cannot pick up a fake left behind by another one.
+_REAL_TRUST_READER = paster._ax_is_process_trusted
+
 
 # --- harness ---------------------------------------------------------------
 
@@ -175,13 +179,43 @@ def test_unreachable_ax_api_reports_trusted():
         assert paster._ax_is_process_trusted() is True
 
 
+def test_a_broken_ax_api_reports_trusted_instead_of_raising():
+    # Not only ImportError. The trust read happens inside _on_transcription_done,
+    # a queued pyqtSlot with no try/except, and an exception escaping a queued
+    # slot aborts the process (SIGABRT) instead of degrading the paste — so a
+    # pyobjc build that raises anything at all must cost us the answer, not the
+    # app.
+    with _no_ax_api(RuntimeError):
+        assert paster._ax_is_process_trusted() is True
+
+
+def test_a_raising_ax_call_reports_trusted_instead_of_raising():
+    # The import can succeed and the call still blow up (objc bridge error, a
+    # changed signature). Same rule: fail open, never propagate.
+    with _raising_ax_call():
+        assert paster._ax_is_process_trusted() is True
+
+
+def test_paste_survives_an_ax_api_that_raises():
+    # End to end, because the crash this guards against was measured in
+    # paste_text: a raise from the trust reader propagated straight out of it.
+    with _paster(trusted=True) as f:
+        paster._ax_is_process_trusted = _REAL_TRUST_READER
+        paster._trust_cache = None
+        with _no_ax_api(RuntimeError):
+            status = paster.paste_text(TEXT, clipboard_fallback=True,
+                                       preserve_clipboard=False)
+    assert status == "pasted", status
+    assert f.cmd_v == 1
+
+
 @contextlib.contextmanager
-def _no_ax_api():
+def _no_ax_api(exc_type=ImportError):
     real_import = builtins.__import__
 
     def fake_import(name, *args, **kwargs):
         if name in ("ApplicationServices", "Quartz"):
-            raise ImportError(f"{name} unavailable in this test")
+            raise exc_type(f"{name} unavailable in this test")
         return real_import(name, *args, **kwargs)
 
     builtins.__import__ = fake_import
@@ -189,6 +223,30 @@ def _no_ax_api():
         yield
     finally:
         builtins.__import__ = real_import
+
+
+@contextlib.contextmanager
+def _raising_ax_call():
+    """Both modules import fine; AXIsProcessTrusted() itself explodes."""
+    import types
+
+    def _boom():
+        raise TypeError("AXIsProcessTrusted signature changed under us")
+
+    saved = {}
+    for name in ("ApplicationServices", "Quartz"):
+        saved[name] = sys.modules.get(name)
+        stub = types.ModuleType(name)
+        stub.AXIsProcessTrusted = _boom
+        sys.modules[name] = stub
+    try:
+        yield
+    finally:
+        for name, module in saved.items():
+            if module is None:
+                del sys.modules[name]
+            else:
+                sys.modules[name] = module
 
 
 # --- paste_text with trust denied ------------------------------------------
@@ -200,7 +258,18 @@ def test_clipboard_branch_reports_no_permission():
         status = paster.paste_text(TEXT, clipboard_fallback=True,
                                    preserve_clipboard=False)
     assert status == "no_permission", status
-    assert f.cmd_v == 0, "posted a keystroke macOS was going to drop"
+
+
+def test_clipboard_branch_still_posts_the_keystroke_without_trust():
+    # Honest status, but do not skip the attempt: a post from an untrusted
+    # process is a silent no-op, so it costs nothing, while skipping it turns a
+    # paste that would have worked into a manual Cmd+V the moment
+    # AXIsProcessTrusted() disagrees with what the window server honours.
+    with _paster(trusted=False) as f:
+        status = paster.paste_text(TEXT, clipboard_fallback=True,
+                                   preserve_clipboard=False)
+    assert status == "no_permission", status
+    assert f.cmd_v == 1, "gave up on a keystroke that was free to attempt"
 
 
 def test_preserve_branch_reports_no_permission():
@@ -209,6 +278,8 @@ def test_preserve_branch_reports_no_permission():
                                    preserve_clipboard=True)
     assert status == "no_permission", status
     assert f.ax_attempts == 0, "AX write into another process needs the same trust"
+    # The one config where attempting is NOT free: it would clobber the
+    # clipboard and schedule a restore that wipes the dictation 1.5 s later.
     assert f.cmd_v == 0
 
 
