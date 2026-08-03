@@ -30,24 +30,21 @@ logger = logging.getLogger(__name__)
 
 
 def check_accessibility() -> bool:
+    """Accessibility trust, read live.
+
+    Delegates to the paste path's ax_trusted() so there is one implementation:
+    a dialog that judged trust differently from the code doing the pasting
+    could tell the user everything was fine while every paste was being
+    dropped. force=True because this dialog polls once a second waiting for the
+    permission to be granted, and a cached answer would lag that.
+    """
+    from keysay.paste.paster import ax_trusted
+
     logger.info("Checking accessibility... (pid=%s, exe=%s, frozen=%s)",
                 __import__('os').getpid(), sys.executable, getattr(sys, 'frozen', False))
-    try:
-        from ApplicationServices import AXIsProcessTrusted
-        result = AXIsProcessTrusted()
-        logger.info("ApplicationServices.AXIsProcessTrusted() = %r (bool=%s)", result, bool(result))
-        return bool(result)
-    except ImportError as e:
-        logger.info("ApplicationServices import failed: %s", e)
-    try:
-        from Quartz import AXIsProcessTrusted
-        result = AXIsProcessTrusted()
-        logger.info("Quartz.AXIsProcessTrusted() = %r (bool=%s)", result, bool(result))
-        return bool(result)
-    except ImportError as e:
-        logger.info("Quartz import failed: %s", e)
-    logger.info("All AX checks failed, returning True as fallback")
-    return True
+    result = ax_trusted(force=True)
+    logger.info("AXIsProcessTrusted() = %s", result)
+    return result
 
 
 def check_microphone() -> bool:
@@ -108,6 +105,14 @@ class PermissionsDialog(QDialog):
 
         self._missing = list(missing)
         self._cards: dict[str, dict] = {}  # key -> {dot, btn, desc_label, granted}
+
+        # Granting a permission to a running app makes macOS terminate it, and
+        # only a fresh launch picks the grant up. Showing this dialog is the
+        # one thing that reliably precedes that, so it is what arms the
+        # relaunch-on-SIGTERM — without it, `kill` would resurrect the app too.
+        from keysay.relaunch import expect_reopen
+
+        expect_reopen(f"permissions dialog shown for {', '.join(missing)}")
 
         outer = QVBoxLayout(self)
         outer.setSpacing(16)
@@ -200,7 +205,7 @@ class PermissionsDialog(QDialog):
 
         self._cont_btn = QPushButton("Quit & Reopen")
         self._cont_btn.setFont(sans(13))
-        self._cont_btn.clicked.connect(self._quit_app)
+        self._cont_btn.clicked.connect(self._quit_and_reopen)
         btn_row.addWidget(self._cont_btn)
 
         outer.addLayout(btn_row)
@@ -347,6 +352,28 @@ class PermissionsDialog(QDialog):
             app.quit()
         sys.exit(0)
 
+    def _quit_and_reopen(self):
+        """Relaunch the app after quitting.
+
+        macOS caches an app's TCC grants against its code signature and only
+        re-reads them on a fresh launch, so a restart is genuinely required
+        after granting. Previously this button called _quit_app and nothing
+        else — the app vanished and the user had to find it again, which reads
+        as a crash at exactly the moment they expect it to come back.
+
+        This used to be `sleep 2; open -n`, which had two ways to go wrong:
+        the sleep is a guess (unloading three MLX models can take longer than
+        2 s) and -n starts a second instance regardless. When it fired early
+        the new copy would now lose the single-instance lock and exit, leaving
+        no keysay at all. relaunch.reopen_after_exit waits for this pid instead
+        of guessing, and never passes -n.
+        """
+        self._poll_timer.stop()
+        from keysay.relaunch import reopen_after_exit
+
+        reopen_after_exit(source_fallback=True)
+        self._quit_app()
+
     @staticmethod
     def _open_accessibility():
         subprocess.Popen([
@@ -394,8 +421,19 @@ def check_and_prompt() -> bool:
     Shows a dialog with live-polling — cards turn green as permissions
     are granted. Auto-dismisses when all are granted.
     """
+    accessibility = check_accessibility()
+
+    # Snapshot for keysay/relaunch.py's second discriminator. macOS terminates
+    # keysay when a TCC grant changes, and a fully-permitted app never builds
+    # the dialog that arms the first discriminator — so without this baseline,
+    # the user removing and re-adding keysay in Accessibility (the documented
+    # ritual after a rebuild) kills it and it stays dead.
+    from keysay.relaunch import note_accessibility
+
+    note_accessibility(accessibility)
+
     missing = []
-    if not check_accessibility():
+    if not accessibility:
         missing.append("accessibility")
     if not check_microphone():
         missing.append("microphone")

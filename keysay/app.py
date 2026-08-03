@@ -27,6 +27,14 @@ class KeysayApp(QObject):
     _sig_corrector_error = pyqtSignal(str)
     _sig_download_started = pyqtSignal(str)
     _sig_history_updated = pyqtSignal()
+    # Emitted from the auto-learn watcher THREAD. Its only job is to get the
+    # derived rules onto the main thread — the watcher must never touch a
+    # widget itself (that segfaulted the app during development).
+    _sig_autolearn_rules = pyqtSignal(list, str)
+    # A rule was committed. Only the open Settings dialog cares: it rebuilds
+    # Config from its widgets on every auto-save, so without this it would
+    # erase a rule saved while it was open. (learned_replacements, context_words)
+    _sig_learned_committed = pyqtSignal(list, list)
 
     def __init__(self):
         super().__init__()
@@ -70,6 +78,10 @@ class KeysayApp(QObject):
         self._last_duration: float = 0.0
         self._last_raw_text: str = ""
         self._target_app = None  # NSRunningApplication captured at hotkey press
+        # A denied paste repeats on every single dictation until the user fixes
+        # the permission, so the dialog is shown once per session. See
+        # _on_paste_denied.
+        self._paste_denied_shown = False
 
         # VLM context extraction
         from keysay.llm.context_extractor import ContextExtractor
@@ -88,11 +100,31 @@ class KeysayApp(QObject):
         # GPU lock — prevent concurrent MLX operations (Metal crashes)
         self._gpu_lock = threading.Lock()
 
+        # Auto-learn: at most one watcher alive at a time (see _cancel_autolearn)
+        self._autolearn_watcher = None
+        self._wire_autolearn_diagnostics()
+        # The rule currently counting down on the pill: (find, replace, app).
+        # It is only written to the config when the countdown expires, so this
+        # is the whole of the feature's pending state.
+        self._pending_rule: tuple[str, str, str] | None = None
+
+        # What startup is doing, surfaced in the pill tooltip. A first run
+        # downloads several GB and then loads it; without this the pill said
+        # "loading" for minutes and said the same thing after a hard failure.
+        from keysay.startup_progress import StartupProgress
+        self._progress = StartupProgress()
+        self._progress.define("asr", "Speech recognition")
+        if self._config.correction_preset != "none":
+            self._progress.define("corrector", "Message cleanup")
+        if self._config.vlm_enabled:
+            self._progress.define("vlm", "Screen context")
+
         # UI
         from keysay.ui.pill import FloatingPill
         from keysay.ui.tray import TrayIcon
 
         self._pill = FloatingPill()
+        self._pill.set_startup_progress(self._progress)
         self._tray = TrayIcon(active=self._config.active)
 
         # Single poll timer: hotkey transitions + RMS forwarding (60fps)
@@ -110,12 +142,15 @@ class KeysayApp(QObject):
         self._sig_corrector_loaded.connect(self._on_corrector_loaded)
         self._sig_corrector_error.connect(self._on_corrector_error)
         self._sig_download_started.connect(self._on_download_started)
+        self._sig_autolearn_rules.connect(self._on_autolearn_rules)
 
         # UI signals
         self._tray.open_settings.connect(self._show_settings)
         self._tray.toggle_active.connect(self._set_active)
         self._tray.quit_app.connect(self._quit)
         self._pill.settings_requested.connect(self._show_settings)
+        self._pill.learn_expired.connect(self._on_learn_expired)
+        self._pill.learn_cancelled.connect(self._on_learn_cancelled)
 
     def _dbg(self, msg: str):
         """Write directly to a debug log file (bypasses logging framework)."""
@@ -124,6 +159,42 @@ class KeysayApp(QObject):
         with open(path, "a") as f:
             f.write(f"{time.strftime('%H:%M:%S')} {msg}\n")
             f.flush()
+
+    def _wire_autolearn_diagnostics(self):
+        """Send keysay.autolearn's diagnostics to the log that reaches disk.
+
+        keysay/autolearn/* reports through logger.debug, and the packaged .app
+        is never launched with --verbose, so __main__ installs no FileHandler
+        and every one of those lines was dropped. The watcher therefore ran
+        completely blind: a dictation that learned nothing left no evidence of
+        which step declined, and the first phase of real usage produced a
+        journal that did not exist.
+
+        A sink handed down rather than an import in the other direction: nothing
+        in keysay.autolearn may import app.py or PyQt6 (the watcher thread calls
+        into it, and touching Qt off the main thread segfaulted the app).
+
+        Both outcomes are written to debug.log rather than reported through
+        logger: a log holding "autolearn: watching Slack" (written by _dbg
+        directly) and no "[autolearn]" line at all would otherwise be ambiguous
+        between "the wiring failed" and "the watcher never said anything", and
+        logger.debug is precisely the channel this method exists because the
+        packaged app discards.
+        """
+        try:
+            from keysay.autolearn.diag import set_sink
+
+            set_sink(self._dbg)
+            note = "autolearn: diagnostics wired to debug.log"
+        except Exception as exc:
+            logger.debug("Auto-learn diagnostics not wired: %s", exc)
+            note = f"autolearn: diagnostics NOT wired ({type(exc).__name__})"
+        try:
+            # _dbg is the writer under discussion, so it cannot be trusted to
+            # report its own failure — and startup must not die over a log line.
+            self._dbg(note)
+        except Exception:
+            pass
 
     def run(self) -> int:
         self._dbg("=== keysay starting ===")
@@ -197,6 +268,49 @@ class KeysayApp(QObject):
     # ASR model loading
     # ------------------------------------------------------------------
 
+    def _estimated_bytes(self, model_id: str) -> int:
+        """Rough download size, from the RAM estimates already in config.
+
+        Only used to give the progress bar a denominator; the HF API does not
+        expose a cheap total up front, and a slightly-wrong denominator still
+        beats an unbounded spinner.
+        """
+        from keysay.config import (ASR_RAM_ESTIMATES, CORRECTION_RAM_ESTIMATE,
+                                    VLM_MODELS)
+        vlm_ram = {mid: ram for mid, _label, ram in VLM_MODELS}
+        gb = (ASR_RAM_ESTIMATES.get(model_id)
+              or vlm_ram.get(model_id)
+              or CORRECTION_RAM_ESTIMATE)
+        return int(gb * 1e9)
+
+    def _watch_download(self, model_id: str, key: str):
+        """Poll the HuggingFace cache directory and report bytes downloaded.
+
+        huggingface_hub offers no callback we can hook from here, so the size on
+        disk is the honest signal — it is what the user is actually waiting for.
+        """
+        import os, threading as _t
+        from keysay.startup_progress import State
+
+        def _poll():
+            repo_dir = os.path.expanduser(
+                "~/.cache/huggingface/hub/models--" + model_id.replace("/", "--"))
+            while not self._loading_cancelled:
+                cur = self._progress.current
+                if cur is None or cur.key != key or cur.state is not State.DOWNLOADING:
+                    return
+                total = 0
+                for root, _d, files in os.walk(repo_dir):
+                    for f in files:
+                        try:
+                            total += os.path.getsize(os.path.join(root, f))
+                        except OSError:
+                            pass
+                self._progress.update(key, bytes_done=total)
+                _t.Event().wait(1.0)
+
+        _t.Thread(target=_poll, daemon=True, name=f"dl-watch-{key}").start()
+
     def _load_model_async(self):
         self._model_ready = False
         self._loading_cancelled = False
@@ -206,19 +320,30 @@ class KeysayApp(QObject):
         model_id = self._config.model_id
 
         def _load():
+            from keysay.startup_progress import State
             try:
                 self._dbg("ASR load thread started")
                 from keysay.models import is_model_cached
-                if not is_model_cached(model_id):
+                cached = is_model_cached(model_id)
+                if not cached:
                     self._sig_download_started.emit(model_id)
+                    self._progress.update("asr", state=State.DOWNLOADING,
+                                          bytes_total=self._estimated_bytes(model_id))
+                    self._watch_download(model_id, "asr")
+                else:
+                    self._progress.update("asr", state=State.LOADING)
                 if self._loading_cancelled:
                     return
+                self._progress.update("asr", state=State.LOADING)
                 self._engine.load_model(model_id)
                 if self._loading_cancelled:
                     return
                 self._dbg("ASR model loaded OK")
+                self._progress.update("asr", state=State.READY)
                 self._sig_model_loaded.emit()
             except Exception as exc:
+                from keysay.startup_progress import State as _S
+                self._progress.update("asr", state=_S.FAILED, error=str(exc)[:80])
                 if self._loading_cancelled:
                     return
                 self._dbg(f"ASR load FAILED: {exc}")
@@ -275,18 +400,32 @@ class KeysayApp(QObject):
 
             if self._config.correction_preset != "none":
                 try:
-                    if not is_model_cached(self._config.correction_model):
-                        self._sig_download_started.emit(self._config.correction_model)
+                    from keysay.startup_progress import State
+                    from keysay.llm.presets import preset_model
+                    _cm = preset_model(self._config.correction_preset,
+                                       self._config.correction_model)
+                    if not is_model_cached(_cm):
+                        self._sig_download_started.emit(_cm)
+                        self._progress.update("corrector", state=State.DOWNLOADING,
+                                              bytes_total=self._estimated_bytes(_cm))
+                        self._watch_download(_cm, "corrector")
+                    else:
+                        self._progress.update("corrector", state=State.LOADING)
                     if self._loading_cancelled:
                         return
                     from keysay.llm.presets import preset_model
                     self._corrector.load_model(preset_model(
                         self._config.correction_preset, self._config.correction_model))
                     if not self._loading_cancelled:
+                        from keysay.startup_progress import State as _S
+                        self._progress.update("corrector", state=_S.READY)
                         self._sig_corrector_loaded.emit()
                 except Exception as exc:
                     if not self._loading_cancelled:
                         logger.error("Failed to load corrector: %s", exc)
+                        from keysay.startup_progress import State as _S
+                        self._progress.update("corrector", state=_S.FAILED,
+                                              error=str(exc)[:80])
                         self._sig_corrector_error.emit(str(exc))
 
         threading.Thread(target=_load_both, daemon=True).start()
@@ -360,7 +499,7 @@ class KeysayApp(QObject):
         if not self._last_transcription:
             return
         self._dbg(f"Fn+V: pasting '{self._last_transcription[:40]}'")
-        from keysay.paste.paster import paste_from_buffer
+        from keysay.paste.paster import ax_trusted, paste_from_buffer
         import threading
         text = self._last_transcription
 
@@ -368,12 +507,26 @@ class KeysayApp(QObject):
             paste_from_buffer(text)
 
         threading.Thread(target=_do_paste, daemon=True).start()
-        self._pill.show_notification("Pasted")
+        # The paste runs on a thread, so its status arrives too late to caption
+        # the pill. Trust is the only thing that decides between the two
+        # outcomes and it is readable here on the main thread — asking now
+        # cannot disagree with the thread's own check a millisecond later.
+        if ax_trusted():
+            self._pill.show_notification("Pasted")
+        else:
+            self._on_paste_denied()
 
     def _handle_press(self):
         self._dbg(f"PRESS: recording={self._recording}, model_ready={self._model_ready}, dynamic={self._config.dynamic_loading}")
         if self._recording:
             return
+
+        # A new dictation ends the previous one's learning window: whatever the
+        # user is about to do belongs to the new paste, not the old one. Any
+        # rule still counting down on the pill goes with it — the user is
+        # dictating, not reading a countdown, so it cannot be taken as consent.
+        self._cancel_autolearn()
+        self._discard_pending_rule()
 
         # Capture the frontmost app BEFORE we do anything — this is where
         # the transcribed text will be pasted after recording.
@@ -632,7 +785,9 @@ class KeysayApp(QObject):
                 target_app=self._target_app,
             )
             self._dbg(f"PASTE result: {status}")
-            if status == "clipboard" and self._config.preserve_clipboard:
+            if status == "no_permission":
+                self._on_paste_denied()
+            elif status == "clipboard" and self._config.preserve_clipboard:
                 logger.info("Stored for Fn+V paste.")
                 self._pill.show_notification("Fn+V to paste")
             elif status == "clipboard":
@@ -641,6 +796,8 @@ class KeysayApp(QObject):
             else:
                 logger.info("Pasted.")
                 self._pill.set_state("idle")
+
+            self._start_autolearn_watcher()
         else:
             logger.info("No speech detected.")
             self._pill.set_state("idle")
@@ -656,6 +813,213 @@ class KeysayApp(QObject):
 
         if self._config.dynamic_loading:
             self._unload_all_models()
+
+    # ------------------------------------------------------------------
+    # Paste denied (Accessibility trust lost)
+    # ------------------------------------------------------------------
+
+    def _on_paste_denied(self):
+        """Nothing was inserted: this process is not trusted for Accessibility.
+
+        macOS reports that nowhere — the synthetic Cmd+V is discarded by the
+        window server with no error — so before this existed the app logged
+        "PASTE result: pasted" and showed its success state while every
+        dictation only ever reached the clipboard.
+
+        The pill gets the actionable half (the text IS on the clipboard, so
+        Cmd+V still works by hand) and the log gets the reason, because the fix
+        is not the obvious one: the Accessibility toggle is usually already ON.
+        A grant is bound to the code signature it was added with, so a rebuilt
+        or replaced bundle leaves a stale entry that looks enabled and is not
+        honoured. It has to be removed with − and added again with +.
+        """
+        # "Use Cmd+V" measures 81 px in the pill's 11 px font, against 84 px of
+        # usable width in the notify capsule — anything longer is clipped
+        # mid-word (see short_line() in startup_progress.py for the same trap).
+        self._pill.show_notification("Use Cmd+V")
+        if self._paste_denied_shown:
+            # Every later dictation still fails, and still says so on the pill,
+            # but one dialog per dictation would be worse than the bug.
+            return
+        self._paste_denied_shown = True
+        self._dbg("PASTE denied: process is not Accessibility-trusted")
+        logger.error(
+            "Paste blocked: keysay is not trusted for Accessibility, so macOS "
+            "silently dropped the paste keystroke. The text is on the "
+            "clipboard. Fix: System Settings > Privacy & Security > "
+            "Accessibility, REMOVE keysay with the − button, add it again with "
+            "+, then restart keysay. Turning the existing switch on is not "
+            "enough — a stale entry points at the previous code signature."
+        )
+        # Let the current slot finish before a modal dialog takes over the
+        # event loop: this runs inside the transcription-done handler, which
+        # still has the auto-learn watcher to start.
+        QTimer.singleShot(0, self._show_accessibility_dialog)
+
+    def _show_accessibility_dialog(self):
+        """Reuse the startup permissions dialog — it already says the right thing.
+
+        Its accessibility card carries the remove-and-re-add hint for bundled
+        builds and the which-binary hint when running from source, polls trust
+        live, and offers "Quit & Reopen" — which is required either way, since
+        macOS only reads a process's TCC grants at launch.
+        """
+        try:
+            from keysay.ui.permissions_dialog import (
+                PermissionsDialog, _is_bundled_app,
+            )
+
+            dialog = PermissionsDialog(["accessibility"], bundled=_is_bundled_app())
+            dialog.exec()
+        except Exception as exc:
+            logger.error("Could not show the permissions dialog: %s", exc)
+
+    # ------------------------------------------------------------------
+    # Auto-learn
+    # ------------------------------------------------------------------
+
+    def _start_autolearn_watcher(self):
+        """Watch the text we just pasted for a correction, if we may.
+
+        There is nothing to watch unless the paste landed somewhere readable —
+        paster only records a capture for a real text field that is not a
+        password field or the Google Docs canvas.
+        """
+        if not getattr(self._config, "autolearn_enabled", True):
+            self._dbg("autolearn: off in settings")
+            return
+        try:
+            from keysay.paste.paster import get_last_capture
+
+            capture = get_last_capture()
+            if capture is None:
+                # ax.capture already said which of its gates declined.
+                self._dbg("autolearn: no capture — not watching")
+                return
+
+            from keysay.autolearn.ax import make_reader
+            from keysay.autolearn.watcher import EditWatcher
+
+            self._cancel_autolearn()
+            app_name = capture.app_name
+
+            def _on_rules(rules):
+                # Runs on the watcher thread. Emitting a signal is the only Qt
+                # call that is legal here; everything else waits for the slot.
+                self._sig_autolearn_rules.emit(
+                    [[find, replace] for find, replace in rules], app_name
+                )
+
+            watcher = EditWatcher(
+                pasted_text=capture.pasted_text,
+                reader=make_reader(capture),
+                on_rules=_on_rules,
+            )
+            self._autolearn_watcher = watcher
+            watcher.start()
+            self._dbg(f"autolearn: watching {app_name}")
+        except Exception as exc:
+            logger.debug("Auto-learn watcher not started: %s", exc)
+            self._dbg(f"autolearn: watcher not started ({type(exc).__name__})")
+
+    def _cancel_autolearn(self):
+        """Drop the current learning window. Safe to call when there is none."""
+        watcher = self._autolearn_watcher
+        self._autolearn_watcher = None
+        if watcher is not None:
+            watcher.cancel()
+
+    def _journal_autolearn(self, app_name: str, rule, decision: str):
+        """Record what auto-learning decided. Never raises — it is diagnostics.
+
+        The journal keeps the app name, the rule pair and the outcome, and
+        nothing else; see autolearn/journal.py for why that list is exactly
+        this short.
+
+        Both outcomes are reported through _dbg. The symptom this whole phase
+        exists to explain is "autolearn.jsonl does not exist at all", so a
+        write that was attempted and failed has to look different in the log
+        from a write that was never reached — journal.py swallows its own
+        errors, and logger.debug is discarded by the packaged app.
+        """
+        try:
+            from keysay.autolearn.journal import append_decision
+
+            append_decision(app=app_name, rules=[rule], decision=decision)
+            self._dbg(f"autolearn: journalled {decision} for {app_name}")
+        except Exception as exc:
+            logger.debug("Auto-learn journal failed: %s", exc)
+            self._dbg(f"autolearn: journal FAILED ({type(exc).__name__})")
+
+    @pyqtSlot(list, str)
+    def _on_autolearn_rules(self, rules: list, app_name: str):
+        """Main thread. Offer the rule on the pill; save nothing yet.
+
+        Only the first rule is surfaced — one edit teaches one thing, and a
+        single caption with a single cancel target is the only thing a 30 px
+        capsule can ask about honestly.
+        """
+        self._autolearn_watcher = None
+        if not rules:
+            self._dbg("autolearn: slot reached with no rules")
+            return
+        find, replace = rules[0][0], rules[0][1]
+        # Counts, not the pair: the watcher's "reason=fired" line is the last
+        # thing the log used to say, so the hop from the watcher thread to this
+        # slot was invisible — and it crosses a Qt signal, which is exactly the
+        # kind of step that can silently not happen.
+        self._dbg(f"autolearn: rules offered n={len(rules)} app={app_name}")
+        logger.info("Auto-learn detected rule in %s: %r → %r", app_name, find, replace)
+        self._journal_autolearn(app_name, (find, replace), "detected")
+        self._pending_rule = (find, replace, app_name)
+        self._pill.show_learned(find, replace)
+
+    @pyqtSlot()
+    def _on_learn_expired(self):
+        """The countdown ran out: silence is consent, so the rule is saved."""
+        pending = self._pending_rule
+        self._pending_rule = None
+        if pending is None:
+            return
+        find, replace, app_name = pending
+        try:
+            from keysay.autolearn.commit import commit_rule
+
+            self._config = commit_rule(self._config, find, replace)
+            self._config.save()
+        except Exception as exc:
+            logger.error("Auto-learn commit failed: %s", exc)
+            return
+        logger.info("Auto-learn saved %r → %r", find, replace)
+        self._journal_autolearn(app_name, (find, replace), "saved")
+        self._sig_learned_committed.emit(
+            [list(p) for p in self._config.learned_replacements],
+            list(self._config.context_words),
+        )
+
+    @pyqtSlot()
+    def _on_learn_cancelled(self):
+        """The user clicked the pill during the countdown: drop the rule."""
+        pending = self._pending_rule
+        self._pending_rule = None
+        if pending is None:
+            return
+        logger.info("Auto-learn cancelled %r → %r", pending[0], pending[1])
+        self._journal_autolearn(pending[2], (pending[0], pending[1]), "cancelled")
+
+    def _discard_pending_rule(self):
+        """Forget a rule still on the pill without saving or cancelling it.
+
+        Distinct from a cancel: the user never answered, so the journal records
+        that the offer was withdrawn rather than refused.
+        """
+        pending = self._pending_rule
+        self._pending_rule = None
+        self._pill.interrupt_learned()
+        if pending is not None:
+            self._journal_autolearn(
+                pending[2], (pending[0], pending[1]), "discarded"
+            )
 
     # ------------------------------------------------------------------
     # Model unloading
@@ -696,8 +1060,10 @@ class KeysayApp(QObject):
         dialog.settings_changed.connect(self._apply_settings)
         dialog.quit_requested.connect(self._quit)
         self._sig_history_updated.connect(dialog.refresh_history)
+        self._sig_learned_committed.connect(dialog.refresh_learned)
         dialog.exec()
         self._sig_history_updated.disconnect(dialog.refresh_history)
+        self._sig_learned_committed.disconnect(dialog.refresh_learned)
         # Re-assert pill window level after dialog closes
         if self._pill.isVisible() and hasattr(self._pill, '_ns_window') and self._pill._ns_window:
             try:
@@ -769,6 +1135,10 @@ class KeysayApp(QObject):
                     self._load_vlm_and_corrector_async()
         else:
             self._loading_cancelled = True  # Stop any in-flight model loads
+            self._cancel_autolearn()
+            # The pill is about to be hidden; a countdown nobody can see must
+            # not go on to save a rule behind the user's back.
+            self._discard_pending_rule()
             self._config.pill_x, self._config.pill_y = self._pill.save_position()
             self._config.save()
             self._poll_timer.stop()
@@ -782,6 +1152,7 @@ class KeysayApp(QObject):
 
     def _quit(self):
         self._poll_timer.stop()
+        self._cancel_autolearn()
         if self._pill.isVisible():
             self._config.pill_x, self._config.pill_y = self._pill.save_position()
             self._config.save()

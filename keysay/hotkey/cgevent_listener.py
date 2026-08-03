@@ -5,8 +5,6 @@ polls this boolean to detect transitions. This eliminates all threading
 race conditions.
 """
 
-import ctypes
-import ctypes.util
 import logging
 import threading
 
@@ -45,16 +43,10 @@ _MODIFIER_FLAG_BITS: dict[int, int] = {
 }
 
 
-def check_accessibility() -> bool:
-    try:
-        path = ctypes.util.find_library("ApplicationServices")
-        if path:
-            lib = ctypes.cdll.LoadLibrary(path)
-            lib.AXIsProcessTrusted.restype = ctypes.c_bool
-            return lib.AXIsProcessTrusted()
-    except Exception:
-        pass
-    return True
+# The third copy of an AXIsProcessTrusted() reader used to live here, via
+# ctypes. It had no callers — __main__ asked for `_check_accessibility`, a name
+# that never existed — so terminal mode raised ImportError before it could use
+# it. Trust is now read in one place, keysay.paste.paster.ax_trusted().
 
 
 class HotkeyListener:

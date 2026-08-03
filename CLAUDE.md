@@ -39,8 +39,23 @@ open dist/keysay.app        # Launch the built app
 After any UI or code change, rebuild and test the app before pushing:
 
 ```bash
+pkill -9 keysay                                  # see below — do not skip
 rm -rf dist build && bash scripts/build_app.sh && open dist/keysay.app
 ```
+
+**Kill the running instance first.** Only one keysay may run at a time
+(`keysay/single_instance.py` — two hotkey listeners is what pasted every
+dictation twice). `open dist/keysay.app` while a copy is running does not
+launch the new build: the new process is refused the lock, brings the OLD one
+to the front and exits, and the only evidence is one `duplicate launch refused`
+line in `~/Library/Application Support/keysay/debug.log`. You would then be
+testing the previous binary while believing otherwise.
+
+Use `pkill -9`, not `kill`: a packaged keysay relaunches itself on SIGTERM
+whenever a permission change is plausible (`keysay/relaunch.py`), and after a
+rebuild it always is, because the new code signature invalidates the
+Accessibility grant. `KEYSAY_ALLOW_MULTIPLE=1` deliberately runs a second copy
+instead — for testing the lock, not for daily use.
 
 ## Releasing
 

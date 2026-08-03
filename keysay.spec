@@ -7,26 +7,83 @@ import sys
 block_cipher = None
 
 # Find MLX metallib (required for Metal GPU operations)
+from PyInstaller.utils.hooks import collect_submodules
 import importlib.util
+
+# mlx_lm and mlx_vlm resolve model architectures at runtime via importlib, keyed
+# on config.json's model_type. PyInstaller cannot trace that, so without an
+# explicit sweep the bundle ships zero model modules and every load fails with
+# "Model type <x> not supported" — even though the top-level package is present.
+# mlx_lm also resolves tool parsers and tokenizer helpers dynamically, not just
+# models — collecting only mlx_lm.models missed mlx_lm.tool_parsers.
+dynamic_hidden = (
+    collect_submodules('mlx_lm')
+    + collect_submodules('mlx_vlm.models')
+    + collect_submodules('mlx_audio.stt')
+    + collect_submodules('mlx_audio.codec')
+)
+
+# transformers resolves model classes by name at runtime. Collecting all of
+# transformers.models would add 2275 modules for architectures keysay never
+# touches, so take only the families it actually loads. Anything missed now
+# surfaces by name in the pill tooltip rather than as a silent hang.
+for _family in ('qwen3_asr', 'qwen3', 'qwen2', 'qwen2_audio', 'whisper'):
+    try:
+        dynamic_hidden += collect_submodules(f'transformers.models.{_family}')
+    except Exception:
+        pass
+
+# soundfile is a ctypes wrapper around libsndfile. The .dylib lives in a data
+# directory and is loaded by path at runtime, so nothing in the import graph
+# points at it — collect_dynamic_libs skips it because soundfile is a module
+# rather than a package. Locate it explicitly.
+sf_binaries = []
+_sf = importlib.util.find_spec('soundfile')
+if _sf and _sf.origin:
+    _sf_data = os.path.join(os.path.dirname(_sf.origin), '_soundfile_data')
+    if os.path.isdir(_sf_data):
+        for f in os.listdir(_sf_data):
+            if f.endswith('.dylib'):
+                sf_binaries.append((os.path.join(_sf_data, f),
+                                    os.path.join('_soundfile_data')))
+
 mlx_spec = importlib.util.find_spec('mlx')
 mlx_datas = []
+mlx_binaries = []
 if mlx_spec and mlx_spec.submodule_search_locations:
     mlx_dir = mlx_spec.submodule_search_locations[0]
     mlx_lib_dir = os.path.join(mlx_dir, 'lib')
     if os.path.isdir(mlx_lib_dir):
+        # Collect everything in mlx/lib, not just the metallib. libmlx.dylib
+        # loads libjaccl.dylib through @rpath, which PyInstaller's binary scan
+        # does not follow — the app then dies at import with
+        # "Library not loaded: @rpath/libjaccl.dylib" and the pill sits in
+        # 'loading' forever, because the ASR thread failed one second in.
         for f in os.listdir(mlx_lib_dir):
             if f.endswith('.metallib'):
+                # Metal shaders are data — loaded by path, never linked.
                 mlx_datas.append((os.path.join(mlx_lib_dir, f), os.path.join('mlx', 'lib')))
+            elif f.endswith('.dylib'):
+                # Ship dylibs as BINARIES, not datas. PyInstaller de-duplicates
+                # binaries against what its dependency scan already collected;
+                # copying them as datas produced a second libmlx.dylib, and two
+                # MLX runtimes have separate stream registries — transcription
+                # then failed with "There is no Stream(gpu, 1) in current
+                # thread" because the stream was created in the other copy.
+                mlx_binaries.append((os.path.join(mlx_lib_dir, f), os.path.join('mlx', 'lib')))
 
-# Find mlx_qwen3_asr asset files (mel filters, dictionaries)
-asr_spec = importlib.util.find_spec('mlx_qwen3_asr')
+# mlx_audio ships non-Python assets (mel filterbanks, tokenizer tables) that the
+# import graph does not reference — they are opened by path at runtime.
+asr_spec = importlib.util.find_spec('mlx_audio')
 asr_datas = []
 if asr_spec and asr_spec.submodule_search_locations:
     asr_dir = asr_spec.submodule_search_locations[0]
-    assets_dir = os.path.join(asr_dir, 'assets')
-    if os.path.isdir(assets_dir):
-        for f in os.listdir(assets_dir):
-            asr_datas.append((os.path.join(assets_dir, f), os.path.join('mlx_qwen3_asr', 'assets')))
+    for root, _dirs, files in os.walk(asr_dir):
+        for f in files:
+            if f.endswith(('.npz', '.json', '.txt', '.tiktoken', '.model', '.bin')):
+                src = os.path.join(root, f)
+                rel = os.path.relpath(root, os.path.dirname(asr_dir))
+                asr_datas.append((src, rel))
 
 # Find font files
 font_dir = os.path.join('keysay', 'ui', 'fonts')
@@ -39,7 +96,7 @@ if os.path.isdir(font_dir):
 a = Analysis(
     ['keysay/__main__.py'],
     pathex=[],
-    binaries=[],
+    binaries=sf_binaries + mlx_binaries,
     datas=[
         ('keysay/ui/icon.png', 'keysay/ui'),
         ('keysay/ui/icon_256.png', 'keysay/ui'),
@@ -51,7 +108,11 @@ a = Analysis(
         'keysay.config',
         'keysay.history',
         'keysay.models',
+        'keysay.relaunch',
         'keysay.screenshot',
+        # Imported inside main() before anything else; if the freeze misses it
+        # the guard raises at startup instead of preventing a second instance.
+        'keysay.single_instance',
         'keysay.asr',
         'keysay.asr.engine',
         'keysay.audio',
@@ -65,6 +126,18 @@ a = Analysis(
         'keysay.llm.presets',
         'keysay.paste',
         'keysay.paste.paster',
+        # Reached only through imports inside functions (app.py starts the
+        # watcher lazily, paster records the capture lazily). Static analysis
+        # does find them today — verified by reading the PYZ of a build — but a
+        # missing one here would take out auto-learn's diagnostics, which are
+        # the only evidence we have that any of it ran.
+        'keysay.autolearn',
+        'keysay.autolearn.ax',
+        'keysay.autolearn.commit',
+        'keysay.autolearn.diag',
+        'keysay.autolearn.journal',
+        'keysay.autolearn.learner',
+        'keysay.autolearn.watcher',
         'keysay.ui',
         'keysay.ui.theme',
         'keysay.ui.pill',
@@ -84,10 +157,9 @@ a = Analysis(
         'mlx._reprlib_fix',
         'mlx.core',
         'mlx.nn',
-        'mlx_qwen3_asr',
+        'mlx_audio',
+        'mlx_audio.stt',
         'mlx_vlm',
-        'mlx_vlm.models',
-        'mlx_vlm.models.qwen3_5',
         'mlx_lm',
         'transformers',
         'huggingface_hub',
@@ -99,7 +171,9 @@ a = Analysis(
         'ApplicationServices',
         'Cocoa',
         'Foundation',
-    ],
+        '_soundfile',
+        'cffi',
+    ] + dynamic_hidden,
     hookspath=[],
     hooksconfig={},
     runtime_hooks=[],

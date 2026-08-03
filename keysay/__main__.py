@@ -80,23 +80,84 @@ def main():
 
     # -- GUI mode (default) -------------------------------------------------
     if not args.no_gui:
-        import atexit, signal, subprocess, os
+        import atexit, signal, os
 
-        # Find .app bundle path (for relaunch after macOS "Quit & Reopen")
-        _bundle_path = None
-        if getattr(sys, 'frozen', False):
-            exe = os.path.realpath(sys.executable)
-            idx = exe.find('.app/Contents/')
-            if idx > 0:
-                _bundle_path = exe[:idx + 4]
+        from keysay import relaunch, single_instance
 
-        # Only relaunch when macOS sends SIGTERM ("Quit & Reopen")
+        # One hotkey listener per machine. Two instances each grabbed the
+        # hotkey and each pasted, which is how a single dictation landed twice
+        # in Slack. See keysay/single_instance.py for why it is an flock.
+        lock = None
+        if not os.environ.get("KEYSAY_ALLOW_MULTIPLE"):
+            lock = single_instance.acquire()
+            if lock is None:
+                # Exiting without a word looks like a crash to whoever just
+                # double-clicked the icon, so hand them the copy that is
+                # already running.
+                single_instance.activate_running_instance()
+                # wait_for_lock_pid, not read_lock_pid: the file can still name
+                # a dead pid from a previous run for as long as the winner
+                # takes to write its own.
+                logger.info("keysay is already running (pid %s).",
+                            single_instance.wait_for_lock_pid())
+                return
+            atexit.register(lock.release)
+
+        # Set by the SIGTERM handler. A handler cannot see the sender (Darwin
+        # has no sigwaitinfo, so no si_pid), so this alone cannot tell macOS's
+        # "Quit & Reopen" from a plain `kill` — the two conditions below are
+        # what keeps an ordinary kill from resurrecting the app.
         _sigterm_received = False
+        # Logout, restart and shut down SIGTERM every running app. Coming back
+        # from the dead during a shutdown is never what was meant.
+        _powering_off = False
+
+        def _note_power_off(_notification=None):
+            nonlocal _powering_off
+            _powering_off = True
+
+        try:
+            from AppKit import NSWorkspace
+            # Kept in this frame on purpose: the observer token has to outlive
+            # the call or the notification is never delivered.
+            _power_off_observer = (
+                NSWorkspace.sharedWorkspace().notificationCenter()
+                .addObserverForName_object_queue_usingBlock_(
+                    "NSWorkspaceWillPowerOffNotification", None, None,
+                    lambda note: _note_power_off()))
+        except Exception as exc:
+            logger.debug("Power-off observer unavailable: %s", exc)
 
         def _relaunch():
-            if _sigterm_received and _bundle_path and os.path.isdir(_bundle_path):
-                subprocess.Popen(['open', '-n', _bundle_path])
+            """Reopen when macOS terminated us for a permission change.
 
+            The reopen itself lives in keysay/relaunch.py — it is shared with
+            the dialog's "Quit & Reopen" button and no longer uses `open -n`,
+            which is what allowed two instances to be alive at once.
+
+            Everything here is about NOT firing: a SIGTERM is also what a plain
+            `kill`, a logout and a shutdown look like, and each of those means
+            "stay gone".
+
+            Two discriminators, ORed, because either one alone leaves a hole:
+            a session that showed the permissions dialog is one a TCC restart
+            is plausible in, but a fully-permitted app never shows it — and
+            that is the steady state, in which the user removing keysay from
+            Accessibility killed it and left it dead. A grant that is not what
+            it was at startup is the change itself, observed rather than
+            predicted. See keysay/relaunch.py for what this does and does not
+            buy against an ordinary `kill`.
+            """
+            if not _sigterm_received or _powering_off:
+                return
+            if os.environ.get("KEYSAY_NO_RELAUNCH"):
+                return
+            if not (relaunch.reopen_expected() or relaunch.accessibility_changed()):
+                return
+            relaunch.reopen_after_exit()
+
+        # atexit order against lock.release does not matter: the spawned shell
+        # waits for this pid to die, and the kernel drops the flock when it does.
         atexit.register(_relaunch)
 
         def _handle_term(signum, frame):
@@ -106,6 +167,10 @@ def main():
             qapp = QApplication.instance()
             if qapp:
                 qapp.quit()
+            else:
+                # SIGTERM before the event loop exists. Without this the signal
+                # is swallowed and the process cannot be killed politely at all.
+                sys.exit(0)
 
         signal.signal(signal.SIGTERM, _handle_term)
 
@@ -114,6 +179,25 @@ def main():
         sys.exit(app.run())
 
     # -- Terminal mode (--no-gui) -------------------------------------------
+    # Same guard as the GUI path: this mode installs a hotkey listener and
+    # pastes too, so running it beside the .app produced the same double paste.
+    # KEYSAY_ALLOW_MULTIPLE is the escape hatch for developing against a copy
+    # that is already running.
+    import atexit
+    import os
+
+    from keysay import single_instance
+
+    if not os.environ.get("KEYSAY_ALLOW_MULTIPLE"):
+        cli_lock = single_instance.acquire()
+        if cli_lock is None:
+            holder = single_instance.wait_for_lock_pid()
+            print(f"keysay is already running"
+                  f"{f' (pid {holder})' if holder else ''}. Quit it first, or "
+                  f"set KEYSAY_ALLOW_MULTIPLE=1 to run a second copy anyway.")
+            return
+        atexit.register(cli_lock.release)
+
     cfg = Config.load()
     if args.model:
         cfg.model_id = args.model
@@ -125,13 +209,17 @@ def main():
         cfg.hotkey_keycode = args.hotkey_keycode
 
     # -- Check accessibility ------------------------------------------------
-    from keysay.hotkey.cgevent_listener import _check_accessibility
+    # This asked for `_check_accessibility`, which no module ever defined, so
+    # --no-gui died with an ImportError right here. Same trust reader the paste
+    # path uses, so a warning cannot disagree with what pasting then does.
+    from keysay.paste.paster import ax_trusted
 
-    if not _check_accessibility():
+    if not ax_trusted():
         logger.warning(
             "Accessibility permission not granted. The hotkey listener may "
-            "not work. Go to System Settings > Privacy & Security > "
-            "Accessibility and add your terminal / Python."
+            "not work and pasting will be silently dropped. Go to System "
+            "Settings > Privacy & Security > Accessibility and add your "
+            "terminal / Python."
         )
 
     # -- Load ASR model -----------------------------------------------------
@@ -190,7 +278,19 @@ def main():
                 if text:
                     print(f">>> {text}")
                     from keysay.paste.paster import paste_text
-                    paste_text(text)
+                    if paste_text(text) == "no_permission":
+                        # macOS drops the paste keystroke without an error when
+                        # the process is not Accessibility-trusted, so this is
+                        # the only place the user can learn it happened.
+                        print("(!) Not trusted for Accessibility - nothing was "
+                              "pasted. The text is on the clipboard: press "
+                              "Cmd+V.")
+                        print("    System Settings > Privacy & Security > "
+                              "Accessibility: remove this entry with the minus "
+                              "button and add it again with plus, then "
+                              "restart. A grant is tied to the code signature "
+                              "it was added with, so an entry that is already "
+                              "switched on can still be dead.")
                 else:
                     print("(no speech detected)")
             except Exception as exc:

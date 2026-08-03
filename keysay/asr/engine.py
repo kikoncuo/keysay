@@ -1,53 +1,74 @@
-"""ASR engine using mlx-qwen3-asr (Qwen3-ASR on Apple MLX).
+"""ASR engine using mlx-audio (Qwen3-ASR on Apple MLX).
 
-Keeps the model session loaded between transcriptions so that only the
-first call incurs download / load latency.
+Two constraints shape this file.
+
+**Thread affinity.** From mlx 0.31.2 onward MLX streams are thread-local: a
+model loaded on one thread cannot be used from another, and doing so raises
+"There is no Stream(gpu, 1) in current thread". keysay loads models in a
+background loader and transcribes from the hotkey handler — different threads —
+so every MLX call here is funnelled onto one dedicated worker. Callers keep the
+same blocking API; the hop is internal. Loading on the main thread instead would
+freeze the UI for the whole load, and pinning mlx is a dead end (0.31.1 is the
+last version without the change, and mlx-lm requires >= 0.31.2).
+
+**No temp files.** mlx-audio accepts a numpy array directly, so audio no longer
+round-trips through a WAV on disk. That removes soundfile from the hot path — a
+missing soundfile silently broke every transcription while the microphone
+appeared to be working fine.
 """
 
 import logging
-import tempfile
-from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 
 import numpy as np
 
 logger = logging.getLogger(__name__)
 
+# 4-bit by default: 1.63 GB active vs 4.09 GB full precision, and faster with it
+# (81 ms vs 108 ms on 4 s of audio). On a machine also holding a VLM and a
+# correction model, the 2.5 GB saved matters more than the quality delta.
+DEFAULT_MODEL = "mlx-community/Qwen3-ASR-1.7B-4bit"
+
 
 class ASREngine:
-    """Wrapper around mlx_qwen3_asr.Session."""
+    """Wrapper around mlx-audio's Qwen3-ASR model."""
 
     def __init__(self):
-        self._session = None
+        self._model = None
         self._model_id: str | None = None
+        # max_workers=1 — all MLX work is serialised onto this single thread.
+        self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="asr-mlx")
+
+    def _run(self, fn, *args, **kwargs):
+        """Execute fn on the dedicated MLX thread and propagate its result."""
+        return self._pool.submit(fn, *args, **kwargs).result()
 
     @property
     def is_loaded(self) -> bool:
-        return self._session is not None
+        return self._model is not None
 
-    def load_model(self, model_id: str = "Qwen/Qwen3-ASR-1.7B"):
-        """Load (or reload) the ASR model.
+    @property
+    def model_id(self) -> str | None:
+        return self._model_id
 
-        Args:
-            model_id: HuggingFace model identifier. Use pre-quantized repos
-                      (e.g. mlx-community/Qwen3-ASR-1.7B-4bit) for smaller models.
+    def load_model(self, model_id: str = DEFAULT_MODEL):
+        """Load (or reload) the ASR model on the MLX worker thread."""
+        return self._run(self._load_model_impl, model_id)
 
-        The first call may take a while if the model needs to be downloaded.
-        """
-        if self._session is not None and self._model_id == model_id:
+    def _load_model_impl(self, model_id: str = DEFAULT_MODEL):
+        if self._model is not None and self._model_id == model_id:
             logger.debug("Model already loaded: %s", model_id)
             return
 
-        self.unload_model()
+        # Call the impl directly — we are already ON the worker, and the public
+        # unload_model() submits to that same single-worker pool, so going
+        # through it would make the thread wait on itself.
+        self._unload_model_impl()
 
-        logger.info(
-            "Loading ASR model %s — this may take a moment "
-            "on first run while the model downloads...",
-            model_id,
-        )
+        logger.info("Loading ASR model %s ...", model_id)
+        from mlx_audio.stt.generate import load_model
 
-        from mlx_qwen3_asr import Session
-
-        self._session = Session(model=model_id)
+        self._model = load_model(model_id)
         self._model_id = model_id
         logger.info("ASR model loaded successfully.")
 
@@ -64,52 +85,54 @@ class ASREngine:
             audio_array: float32 numpy array (mono).
             sample_rate: Sample rate of the audio (default 16 kHz).
             language: Language hint (e.g. "English"), or None for auto-detect.
-            context: Space-separated context/hint words, or None.
+            context: Space-separated hint words that bias recognition. keysay
+                feeds this from the VLM's reading of the screen, which is how
+                on-screen names and jargon get transcribed correctly.
 
         Returns:
             Transcribed text string.
-
-        Raises:
-            RuntimeError: If the model has not been loaded yet.
         """
-        if self._session is None:
-            raise RuntimeError(
-                "ASR model is not loaded. Call load_model() first."
-            )
+        return self._run(self._transcribe_impl, audio_array, sample_rate,
+                         language, context)
 
+    def _transcribe_impl(self, audio_array, sample_rate, language, context) -> str:
+        if self._model is None:
+            raise RuntimeError("ASR model is not loaded. Call load_model() first.")
         if audio_array.size == 0:
             logger.warning("Empty audio array — returning empty string.")
             return ""
 
-        import soundfile as sf
+        kwargs = {}
+        if language:
+            kwargs["language"] = language
+        if context:
+            # Qwen3-ASR takes recognition context through the system prompt.
+            kwargs["system_prompt"] = context
 
-        # Write audio to a temporary WAV file for the Session API.
-        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
-            tmp_path = Path(tmp.name)
-
-        try:
-            sf.write(str(tmp_path), audio_array, sample_rate)
-
-            kwargs: dict = {"language": language} if language else {}
-            if context:
-                kwargs["context"] = context
-
-            logger.debug(
-                "Transcribing %.2f s of audio (lang=%s, context=%s)...",
-                len(audio_array) / sample_rate,
-                language,
-                context,
-            )
-            result = self._session.transcribe(str(tmp_path), **kwargs)
-            text = result.text.strip()
-            logger.debug("Transcription result: %r", text)
-            return text
-        finally:
-            tmp_path.unlink(missing_ok=True)
+        logger.debug(
+            "Transcribing %.2f s of audio (lang=%s, context=%s)...",
+            len(audio_array) / sample_rate, language, bool(context),
+        )
+        result = self._model.generate(audio_array, **kwargs)
+        text = (getattr(result, "text", None) or "").strip()
+        logger.debug("Transcription result: %r", text)
+        return text
 
     def unload_model(self):
-        """Release the loaded model session and free memory."""
-        if self._session is not None:
+        """Release the model and free memory.
+
+        Runs on the MLX thread too: freeing arrays is an MLX operation and has
+        the same thread affinity as creating them.
+        """
+        return self._run(self._unload_model_impl)
+
+    def _unload_model_impl(self):
+        if self._model is not None:
             logger.info("Unloading ASR model.")
-            self._session = None
+            self._model = None
             self._model_id = None
+            try:
+                import mlx.core as mx
+                mx.clear_cache()
+            except Exception:
+                pass
